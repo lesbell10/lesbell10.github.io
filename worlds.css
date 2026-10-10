@@ -179,13 +179,13 @@ img.brand-mark {
 }
 
 .brand strong {
-  font-size: 15px;
+  font-size: calc(15px * var(--world-font-scale, 1));
 }
 
 .brand small {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(11px * var(--world-font-scale, 1));
 }
 
 .world-nav {
@@ -200,7 +200,7 @@ img.brand-mark {
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--world-font-scale, 1));
   font-weight: 700;
   transition:
     color var(--duration) var(--ease-soft),
@@ -311,7 +311,7 @@ img.brand-mark {
 .eyebrow {
   margin: 0 0 14px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: calc(12px * var(--world-font-scale, 1));
   font-weight: 900;
   letter-spacing: .19em;
   text-transform: uppercase;
@@ -320,7 +320,7 @@ img.brand-mark {
 .hero h1 {
   max-width: 850px;
   margin: 0 auto;
-  font-size: clamp(42px, 7vw, 82px);
+  font-size: clamp(calc(42px * var(--world-font-scale, 1)), calc(7vw * var(--world-font-scale, 1)), calc(82px * var(--world-font-scale, 1)));
   line-height: .98;
   letter-spacing: -.065em;
 }
@@ -329,7 +329,7 @@ img.brand-mark {
   max-width: 780px;
   margin: 24px auto 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: calc(18px * var(--world-font-scale, 1));
   line-height: 1.7;
 }
 
@@ -361,7 +361,7 @@ img.brand-mark {
   border: 0;
   color: var(--accent);
   background: transparent;
-  font-size: 27px;
+  font-size: calc(27px * var(--world-font-scale, 1));
   line-height: 1;
   cursor: pointer;
 }
@@ -373,7 +373,7 @@ img.brand-mark {
   outline: 0;
   color: var(--text);
   background: transparent;
-  font-size: 16px;
+  font-size: calc(16px * var(--world-font-scale, 1));
 }
 
 .search-wrap input::placeholder {
@@ -386,7 +386,7 @@ img.brand-mark {
   left: calc(100% + 16px);
   transform: translateY(-50%);
   color: #fff;
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
   font-weight: 400;
   white-space: nowrap;
 }
@@ -629,7 +629,7 @@ img.brand-mark {
 .team-menu-header small {
   display: block;
   color: var(--accent);
-  font-size: 11px;
+  font-size: calc(11px * var(--world-font-scale, 1));
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -638,7 +638,7 @@ img.brand-mark {
 .team-menu-header strong {
   display: block;
   margin-top: 4px;
-  font-size: 18px;
+  font-size: calc(18px * var(--world-font-scale, 1));
   letter-spacing: -.02em;
 }
 
@@ -657,7 +657,7 @@ img.brand-mark {
   display: block;
   margin: 0 6px 8px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -694,7 +694,7 @@ img.brand-mark {
 
 .team-menu-bar span {
   color: var(--accent);
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
   font-weight: 800;
   letter-spacing: .16em;
 }
@@ -721,7 +721,7 @@ img.brand-mark {
   background: transparent;
   text-align: left;
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--world-font-scale, 1));
   font-weight: 800;
   letter-spacing: .08em;
   cursor: pointer;
@@ -764,7 +764,7 @@ img.brand-mark {
   height: 53px;
   border-radius: 17px;
   background: var(--accent-soft);
-  font-size: 25px;
+  font-size: calc(25px * var(--world-font-scale, 1));
 }
 
 .category-card>span:nth-child(2) {
@@ -773,20 +773,20 @@ img.brand-mark {
 
 .category-card small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--world-font-scale, 1));
   text-transform: uppercase;
   letter-spacing: .08em;
 }
 
 .category-card strong {
   margin-top: 4px;
-  font-size: 19px;
+  font-size: calc(19px * var(--world-font-scale, 1));
 }
 
 .category-card em {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
   font-style: normal;
 }
 
@@ -797,7 +797,7 @@ img.brand-mark {
   color: var(--accent);
   background: var(--accent-soft);
   text-align: center;
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
 }
 
 .dashboard-actions {
@@ -835,7 +835,7 @@ img.brand-mark {
 .section-kicker {
   margin: 0 0 7px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: calc(12px * var(--world-font-scale, 1));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .12em;
@@ -843,7 +843,7 @@ img.brand-mark {
 
 .library-heading h2 {
   margin: 0;
-  font-size: clamp(30px, 4vw, 48px);
+  font-size: clamp(calc(30px * var(--world-font-scale, 1)), calc(4vw * var(--world-font-scale, 1)), calc(48px * var(--world-font-scale, 1)));
   letter-spacing: -.045em;
 }
 
@@ -860,7 +860,7 @@ img.brand-mark {
 
 .controls label {
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
 }
 
 .controls select {
@@ -957,7 +957,7 @@ img.brand-mark {
   bottom: 7px;
   padding: 3px 7px;
   border-radius: 7px;
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
   font-weight: 800;
   background: rgba(4, 10, 20, .82);
   backdrop-filter: blur(6px);
@@ -982,13 +982,13 @@ img.brand-mark {
   justify-content: space-between;
   gap: 7px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
 }
 
 .video-title {
   min-height: 0;
   margin: 4px 0 7px;
-  font-size: 11px;
+  font-size: calc(11px * var(--world-font-scale, 1));
   line-height: 1.25;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1005,7 +1005,7 @@ img.brand-mark {
   border-radius: 999px;
   color: var(--muted);
   background: rgba(255, 255, 255, .055);
-  font-size: 8px;
+  font-size: calc(8px * var(--world-font-scale, 1));
 }
 
 .watch-link {
@@ -1015,7 +1015,7 @@ img.brand-mark {
   padding-top: 8px;
   border-top: 1px solid var(--line);
   color: var(--accent);
-  font-size: 11px;
+  font-size: calc(11px * var(--world-font-scale, 1));
   font-weight: 800;
   transition: color var(--duration) var(--ease-soft);
 }
@@ -1029,7 +1029,7 @@ img.brand-mark {
 }
 
 .empty-state>span {
-  font-size: 40px;
+  font-size: calc(40px * var(--world-font-scale, 1));
   color: var(--accent);
 }
 
@@ -1077,7 +1077,7 @@ footer {
   flex-wrap: wrap;
   gap: 18px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
 }
 
 .portal-page {
@@ -1134,7 +1134,7 @@ footer {
 
 .portal-copy h1 {
   margin: 0;
-  font-size: clamp(52px, 8vw, 94px);
+  font-size: clamp(calc(52px * var(--world-font-scale, 1)), calc(8vw * var(--world-font-scale, 1)), calc(94px * var(--world-font-scale, 1)));
   letter-spacing: -.07em;
   line-height: .95;
 }
@@ -1143,7 +1143,7 @@ footer {
   max-width: 660px;
   margin: 22px auto 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: calc(18px * var(--world-font-scale, 1));
 }
 
 .portal-subscribe {
@@ -1172,7 +1172,7 @@ footer {
   width: 174px;
   color: var(--muted);
   text-align: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--world-font-scale, 1));
   font-weight: 700;
 }
 
@@ -1260,7 +1260,7 @@ footer {
   position: absolute;
   top: 24px;
   left: 24px;
-  font-size: 48px;
+  font-size: calc(48px * var(--world-font-scale, 1));
 }
 
 .world-card small {
@@ -1268,25 +1268,25 @@ footer {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .12em;
-  font-size: 11px;
+  font-size: calc(11px * var(--world-font-scale, 1));
 }
 
 .world-card h2 {
   margin: 6px 0 8px;
-  font-size: 32px;
+  font-size: calc(32px * var(--world-font-scale, 1));
   letter-spacing: -.04em;
 }
 
 .world-card p {
   color: var(--muted);
   line-height: 1.5;
-  font-size: 15px;
+  font-size: calc(15px * var(--world-font-scale, 1));
 }
 
 .world-card b {
   margin-top: 14px;
   color: var(--card-accent);
-  font-size: 14px;
+  font-size: calc(14px * var(--world-font-scale, 1));
 }
 
 .latest-videos {
@@ -1329,7 +1329,7 @@ footer {
 .latest-videos summary small {
   display: block;
   color: var(--accent);
-  font-size: 9px;
+  font-size: calc(9px * var(--world-font-scale, 1));
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1338,12 +1338,12 @@ footer {
 .latest-videos summary strong {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
 }
 
 .latest-videos-toggle {
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
   font-weight: 700;
 }
 
@@ -1353,7 +1353,7 @@ footer {
 
 .latest-videos[open] .latest-videos-toggle::after {
   content: "Hide";
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
 }
 
 .latest-videos-content {
@@ -1371,14 +1371,14 @@ footer {
 
 .latest-videos-heading a {
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(11px * var(--world-font-scale, 1));
   font-weight: 700;
   white-space: nowrap;
 }
 
 .latest-videos>p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--world-font-scale, 1));
 }
 
 #latestVideosList {
@@ -1414,7 +1414,7 @@ footer {
 .latest-video strong {
   display: -webkit-box;
   overflow: hidden;
-  font-size: 10px;
+  font-size: calc(10px * var(--world-font-scale, 1));
   line-height: 1.25;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1506,11 +1506,11 @@ footer {
   }
 
   .hero h1 {
-    font-size: 46px;
+    font-size: calc(46px * var(--world-font-scale, 1));
   }
 
   .hero-copy {
-    font-size: 15px;
+    font-size: calc(15px * var(--world-font-scale, 1));
   }
 
   .search-result-count {
@@ -1596,17 +1596,34 @@ footer {
   width: 100%;
 }
 /* Complete channel browser; the existing sports portal stays in place. */
-.world-library-count { position: absolute; top: 30px; right: 24px; color: var(--card-accent); font-size: 12px; font-weight: 700; }
+.world-library-count { position: absolute; top: 30px; right: 24px; color: var(--card-accent); font-size: calc(12px * var(--world-font-scale, 1)); font-weight: 700; }
 .latest-videos-heading { justify-content: space-between; align-items: center; }
-#showAllVideos, .channel-load-more { border: 0; border-radius: 7px; color: var(--accent); background: var(--accent-soft); font: inherit; font-size: 10px; font-weight: 700; padding: 7px 9px; cursor: pointer; }
+#showAllVideos, .channel-load-more { border: 0; border-radius: 7px; color: var(--accent); background: var(--accent-soft); font: inherit; font-size: calc(10px * var(--world-font-scale, 1)); font-weight: 700; padding: 7px 9px; cursor: pointer; }
 #showAllVideos:disabled { opacity: .5; cursor: default; }
 .channel-library-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; margin-bottom: 8px; }
-.channel-library-controls input, .channel-library-controls select { min-width: 0; width: 100%; border: 0; border-radius: 7px; padding: 9px 7px; font: inherit; font-size: 10px; color: var(--text); background: #101e33; }
+.channel-library-controls input, .channel-library-controls select { min-width: 0; width: 100%; border: 0; border-radius: 7px; padding: 9px 7px; font: inherit; font-size: calc(10px * var(--world-font-scale, 1)); color: var(--text); background: #101e33; }
 .channel-library-controls input:focus-visible { outline: 1px solid var(--accent); }
 .channel-library-controls select, .controls select, .channel-library-controls select:focus, .controls select:focus { border: 0; outline: none; box-shadow: none; }
 .channel-library-controls select:focus-visible, .controls select:focus-visible { background: #203650; }
 .all-channel-videos { max-height: min(430px, 52vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
-#latestVideosStatus { color: var(--muted); font-size: 10px; line-height: 1.5; }
+#latestVideosStatus { color: var(--muted); font-size: calc(10px * var(--world-font-scale, 1)); line-height: 1.5; }
 .channel-load-more { width: 100%; margin-top: 10px; padding: 10px; }
 .latest-videos[open] { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .latest-videos-content { animation: none; } }
+
+/* Modestly larger text with the original page layout. */
+body:is([data-world="fifa"], [data-world="nba"], [data-world="nhl"] ) {
+  --world-font-scale: 1.1;
+  font-size: 17.6px;
+}
+
+/* Keep sport navigation visible and reachable at every screen width. */
+body[data-world] .site-header { z-index: 100; isolation: isolate; }
+body[data-world] .top-nav { flex-wrap: wrap; padding-block: 12px; }
+body[data-world] .world-nav { position: static; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; flex-direction: row; min-width: 0; }
+body[data-world] .world-nav a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; pointer-events: auto; white-space: nowrap; }
+body[data-world] .mobile-toggle { display: none; }
+@media (max-width: 900px) {
+  body[data-world] .world-nav { flex-basis: 100%; width: 100%; margin: 0; padding: 8px 0 0; border: 0; background: transparent; gap: 8px; }
+  body[data-world] .world-nav a { flex: 1 1 auto; padding: 10px 8px; }
+}
