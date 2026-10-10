@@ -1,4 +1,4 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 const API_KEY = process.env.YOUTUBE_API_KEY;
 const CHANNEL_ID = "UCAC3-d9xkkivdGzKZeNV4QQ";
@@ -38,6 +38,63 @@ function parseISODuration(value = "PT0S") {
   return days * 86400 + hours * 3600 + minutes * 60 + seconds;
 }
 
+const TEAM_NAMES = new Map([
+  ["manchester city", "Manchester City"], ["man city", "Manchester City"],
+  ["manchester united", "Manchester United"], ["manchester utd", "Manchester United"],
+  ["man united", "Manchester United"], ["man utd", "Manchester United"],
+  ["fc barcelona", "FC Barcelona"], ["barcelona", "FC Barcelona"],
+  ["inter milan", "Inter Milan"], ["internazionale", "Inter Milan"], ["inter", "Inter Milan"],
+  ["bayern munich", "Bayern Munich"], ["bayern munchen", "Bayern Munich"], ["bayern", "Bayern Munich"],
+  ["ssc napoli", "SSC Napoli"], ["napoli", "SSC Napoli"],
+  ["sl benfica", "SL Benfica"], ["benfica", "SL Benfica"],
+  ["fc porto", "FC Porto"], ["porto", "FC Porto"],
+  ["tottenham hotspur", "Tottenham Hotspur"], ["tottenham", "Tottenham Hotspur"],
+  ["ac milan", "AC Milan"], ["milan", "AC Milan"],
+  ["as roma", "AS Roma"], ["roma", "AS Roma"],
+  ["borussia dortmund", "Borussia Dortmund"], ["dortmund", "Borussia Dortmund"],
+  ["paris saint-germain", "Paris Saint-Germain"], ["paris saint germain", "Paris Saint-Germain"],
+  ["psg", "Paris Saint-Germain"],
+  ["atletico de madrid", "Atletico Madrid"], ["atletico madrid", "Atletico Madrid"],
+  ["sporting cp", "Sporting CP"], ["sporting lisbon", "Sporting CP"],
+  ["como 1909", "Como 1909"],
+]);
+const TEAM_PATTERN = new RegExp(
+  `\\b(?:${[...TEAM_NAMES.keys()].sort((a, b) => b.length - a.length).join("|")})\\b`,
+  "gi"
+);
+
+function normalizeTitle(title) {
+  return String(title)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[\u00d8\u00f8\u0141\u0142\u0110\u0111\u00df\u00c6\u00e6\u0152\u0153]/g, (letter) => ({
+      "\u00d8": "O", "\u00f8": "o", "\u0141": "L", "\u0142": "l", "\u0110": "D", "\u0111": "d",
+      "\u00df": "ss", "\u00c6": "AE", "\u00e6": "ae", "\u0152": "OE", "\u0153": "oe",
+    })[letter])
+    .replace(TEAM_PATTERN, (team, offset, title) => {
+      // Inter Miami is a different club from Inter Milan.
+      if (team.toLowerCase() === "inter" && /^\s+miami\b/i.test(title.slice(offset + team.length))) {
+        return team;
+      }
+      return TEAM_NAMES.get(team.toLowerCase());
+    });
+}
+
+async function loadStoredVideos() {
+  try {
+    const stored = JSON.parse(await readFile("videos.json", "utf8"));
+    if (stored.channelId && stored.channelId !== CHANNEL_ID) {
+      throw new Error("The stored video catalog belongs to a different channel.");
+    }
+    const videos = Array.isArray(stored) ? stored : stored.videos;
+    if (!Array.isArray(videos)) throw new Error("The stored video catalog has no videos array.");
+    return new Map(videos.filter((video) => video?.id).map((video) => [video.id, video]));
+  } catch (error) {
+    if (error.code === "ENOENT") return new Map();
+    throw error;
+  }
+}
+
 function chooseThumbnail(snippet, videoId) {
   return (
     snippet?.thumbnails?.maxres?.url ||
@@ -72,7 +129,10 @@ async function getAllPlaylistItems(playlistId) {
       pageToken,
     });
 
-    items.push(...(data.items || []));
+    if (!Array.isArray(data.items)) {
+      throw new Error("YouTube returned an invalid uploads playlist response; catalog unchanged.");
+    }
+    items.push(...data.items);
     pageToken = data.nextPageToken || "";
     console.log(`Collected ${items.length} playlist items...`);
   } while (pageToken);
@@ -176,16 +236,27 @@ async function getFormatsById(videoIds) {
   return formats;
 }
 
+const storedById = await loadStoredVideos();
 const uploadsPlaylistId = await getUploadsPlaylistId();
 const playlistItems = await getAllPlaylistItems(uploadsPlaylistId);
-const videoIds = playlistItems
+const videoIds = [...new Set(playlistItems
   .map((item) => item.contentDetails?.videoId || item.snippet?.resourceId?.videoId)
-  .filter(Boolean);
+  .filter(Boolean))];
+if (!videoIds.length && storedById.size) {
+  throw new Error("YouTube returned an empty uploads playlist; existing catalog unchanged.");
+}
 const detailsById = await getDetailsById(videoIds);
-const formatsById = await getFormatsById(videoIds);
+const formatsById = new Map(
+  videoIds
+    .filter((id) => ["short", "long"].includes(storedById.get(id)?.format))
+    .map((id) => [id, storedById.get(id).format])
+);
+const detectedFormats = await getFormatsById(videoIds.filter((id) => !formatsById.has(id)));
+for (const [id, format] of detectedFormats) formatsById.set(id, format);
 
-// REPLACE THE OLD const videos BLOCK WITH THIS
+const seenIds = new Set();
 const videos = playlistItems
+  .filter((item) => !["Private video", "Deleted video"].includes(item.snippet?.title))
   .map((item) => {
     const snippet = item.snippet || {};
 
@@ -194,31 +265,37 @@ const videos = playlistItems
       snippet.resourceId?.videoId ||
       "";
 
+    const stored = storedById.get(id) || {};
     const details = detailsById.get(id) || {};
-    const title = snippet.title || "Untitled video";
-
-    const durationSeconds = parseISODuration(
-      details.contentDetails?.duration || "PT0S"
+    const title = normalizeTitle(
+      snippet.title || stored.title || "Untitled video"
     );
+
+    const durationSeconds = details.contentDetails?.duration
+      ? parseISODuration(details.contentDetails.duration)
+      : Number(stored.durationSeconds || 0);
 
     return {
       id,
       title,
-      publishedAt: snippet.publishedAt || "",
+      publishedAt: item.contentDetails?.videoPublishedAt || stored.publishedAt || snippet.publishedAt || "",
       thumbnail: chooseThumbnail(snippet, id),
+      duration: details.contentDetails?.duration || stored.duration || "PT0S",
       durationSeconds,
       format: formatsById.get(id) || (durationSeconds > 180 ? "long" : "short"),
-      viewCount: Number(details.statistics?.viewCount || 0),
+      viewCount: Number(details.statistics?.viewCount ?? stored.viewCount ?? 0),
+      ...(stored.world ? { world: stored.world } : {}),
+      ...(stored.sport ? { sport: stored.sport } : {}),
     };
   })
-  .filter(
-    (video) =>
-      video.id &&
-      video.title !== "Private video" &&
-      video.title !== "Deleted video"
-  );
+  .filter((video) => {
+    if (!video.id || seenIds.has(video.id) || ["Private video", "Deleted video"].includes(video.title)) {
+      return false;
+    }
+    seenIds.add(video.id);
+    return true;
+  });
 
-// PUT IT HERE
 const longVideoCount = videos.filter(
   (video) => video.format === "long"
 ).length;
@@ -231,7 +308,6 @@ if (longVideoCount === 0) {
   );
 }
 
-// KEEP OUTPUT BELOW
 const output = {
   generatedAt: new Date().toISOString(),
   starterOnly: false,
@@ -240,10 +316,10 @@ const output = {
   videos,
 };
 
-await writeFile(
-  "videos.json",
-  `${JSON.stringify(output, null, 2)}\n`,
-  "utf8"
-);
+const json = JSON.stringify(output, null, 2);
+// Escape characters that can terminate inline scripts if this data is embedded later.
+const browserJson = json.replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+await writeFile("videos.json", `${json}\n`, "utf8");
+await writeFile("videos-data.js", `window.LINEUPS10_VIDEO_LIBRARY = ${browserJson};\n`, "utf8");
 
-console.log(`Wrote ${videos.length} public videos to videos.json.`);
+console.log(`Wrote ${videos.length} videos to videos.json and videos-data.js.`);

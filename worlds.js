@@ -122,7 +122,7 @@ const els = {
 };
 
 function normalize(text = "") {
-  return String(text).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
+  return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
 }
 
 function detectWorld(text) {
@@ -165,6 +165,7 @@ function normalizeWorld(value) {
   if (["nba", "basketball"].includes(world)) return "nba";
   if (["nhl", "hockey"].includes(world)) return "nhl";
   if (["fifa", "football", "soccer"].includes(world)) return "fifa";
+  if (world === "other") return "other";
   return "";
 }
 
@@ -173,6 +174,7 @@ function formatViews(number = 0) {
 }
 
 function formatDate(value) {
+  if (!value) return "";
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? ""
@@ -288,7 +290,7 @@ function extractVideo(raw, index) {
   const tags = raw.tags || raw.snippet?.tags || [];
   const searchText = normalize(title);
   const videoId = raw.videoId || raw.id?.videoId || raw.id || "";
-  const publishedAt = raw.publishedAt || raw.snippet?.publishedAt || new Date().toISOString();
+  const publishedAt = raw.publishedAt || raw.snippet?.publishedAt || null;
   const views = Number(raw.views || raw.viewCount || raw.statistics?.viewCount || 0);
   const duration = raw.duration || raw.contentDetails?.duration || "";
   const durationSeconds = Number(raw.durationSeconds || raw.lengthSeconds || durationToSeconds(duration));
@@ -297,10 +299,11 @@ function extractVideo(raw, index) {
 
   return {
     id: String(videoId || `${state.world}-${index}`),
+    sourceOrder: index,
     title,
     tags: Array.isArray(tags) ? tags : String(tags).split(","),
     searchText,
-    world: normalizeWorld(raw.world || raw.sport) || detectWorld(searchText),
+    world: window.lineupsVideoWorld(raw),
     views,
     publishedAt,
     duration: String(duration).replace(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/, (_, h, m, s) =>
@@ -319,24 +322,7 @@ function belongsToWorld(video) {
 
 async function loadVideos() {
   try {
-    const publishedLibrary = "https://lesbell10.github.io/videos.json";
-    const sources = window.location.hostname === "lesbell10.github.io"
-      ? ["./videos.json"]
-      : [publishedLibrary, "./videos.json"];
-    let payload = null;
-
-    for (const source of sources) {
-      try {
-        const response = await fetch(source, { cache: "no-store" });
-        if (!response.ok) continue;
-        payload = await response.json();
-        break;
-      } catch {
-        // Try the local starter library if the published library is unavailable.
-      }
-    }
-
-    if (!payload) throw new Error("videos.json not found");
+    const payload = await window.loadLineups10Library();
     const rawVideos = Array.isArray(payload) ? payload : (payload.videos || payload.items || []);
     const extracted = rawVideos.map(extractVideo);
     const detected = await Promise.all(extracted.map(async video => {
@@ -348,8 +334,10 @@ async function loadVideos() {
     const mapped = detected.filter(belongsToWorld);
     if (!mapped.length) throw new Error("No matching videos");
     state.allVideos = mapped;
+    state.loadError = "";
   } catch {
-    state.allVideos = config.fallback.map(mapFallback);
+    state.allVideos = [];
+    state.loadError = "Videos could not be loaded. Please try refreshing.";
   }
   updateCounts();
   applyFilters();
@@ -373,10 +361,14 @@ function applyFilters() {
 
   const sort = els.sort.value;
   state.filtered.sort((a, b) => {
-    if (sort === "oldest") return new Date(a.publishedAt) - new Date(b.publishedAt);
+    const aTime = Date.parse(a.publishedAt);
+    const bTime = Date.parse(b.publishedAt);
     if (sort === "views") return b.views - a.views;
     if (sort === "title") return a.title.localeCompare(b.title);
-    return new Date(b.publishedAt) - new Date(a.publishedAt);
+    if (Number.isFinite(aTime) && Number.isFinite(bTime)) return (sort === "oldest" ? aTime - bTime : bTime - aTime) || a.sourceOrder - b.sourceOrder;
+    if (Number.isFinite(aTime)) return -1;
+    if (Number.isFinite(bTime)) return 1;
+    return a.sourceOrder - b.sourceOrder;
   });
 
   render();
@@ -424,8 +416,9 @@ function render() {
   });
 
   const hasResults = state.filtered.length > 0;
-  els.status.classList.add("hidden");
-  els.empty.classList.toggle("hidden", hasResults);
+  els.status.textContent = state.loadError || "";
+  els.status.classList.toggle("hidden", !state.loadError);
+  els.empty.classList.toggle("hidden", hasResults || Boolean(state.loadError));
   els.count.textContent = `${state.filtered.length} video${state.filtered.length === 1 ? "" : "s"}`;
   els.searchResultCount.textContent =
     `${state.filtered.length} video${state.filtered.length === 1 ? "" : "s"} found`;

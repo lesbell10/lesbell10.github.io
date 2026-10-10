@@ -1595,3 +1595,18 @@ footer {
 .world-cards.one-world .world-card {
   width: 100%;
 }
+/* Complete channel browser; the existing sports portal stays in place. */
+.world-library-count { position: absolute; top: 30px; right: 24px; color: var(--card-accent); font-size: 12px; font-weight: 700; }
+.latest-videos-heading { justify-content: space-between; align-items: center; }
+#showAllVideos, .channel-load-more { border: 0; border-radius: 7px; color: var(--accent); background: var(--accent-soft); font: inherit; font-size: 10px; font-weight: 700; padding: 7px 9px; cursor: pointer; }
+#showAllVideos:disabled { opacity: .5; cursor: default; }
+.channel-library-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; margin-bottom: 8px; }
+.channel-library-controls input, .channel-library-controls select { min-width: 0; width: 100%; border: 0; border-radius: 7px; padding: 9px 7px; font: inherit; font-size: 10px; color: var(--text); background: #101e33; }
+.channel-library-controls input:focus-visible { outline: 1px solid var(--accent); }
+.channel-library-controls select, .controls select, .channel-library-controls select:focus, .controls select:focus { border: 0; outline: none; box-shadow: none; }
+.channel-library-controls select:focus-visible, .controls select:focus-visible { background: #203650; }
+.all-channel-videos { max-height: min(430px, 52vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+#latestVideosStatus { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.channel-load-more { width: 100%; margin-top: 10px; padding: 10px; }
+.latest-videos[open] { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { .latest-videos-content { animation: none; } }
