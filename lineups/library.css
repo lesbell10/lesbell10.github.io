@@ -1,0 +1,416 @@
+@font-face {
+  font-family: Anton;
+  src: url("anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  src: url("inter.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #141518;
+  --muted: #60646d;
+  --line: #e6e7e9;
+  --soft: #f3f4f6;
+  --red: #ef202b;
+  --accent: var(--red);
+  --gap: clamp(16px, 1.55vw, 26px);
+  --bar: 80px;
+  --display: Anton, Impact, "Arial Narrow", sans-serif;
+  font: 500 16px/1.45 Inter, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  scroll-padding-top: calc(var(--bar) + 24px);
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+main { min-height: 72vh }
+a { color: inherit; text-decoration: none }
+button, input, select { font: inherit; color: inherit; border: 0; padding: 0; background: none }
+button, select { cursor: pointer }
+button, a, .picker { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button, a { transition: background-color .2s, color .2s }
+a:focus-visible, button:focus-visible, .skip:focus { outline: 3px solid #547bee; outline-offset: 4px }
+[hidden] { display: none !important }
+img, svg { display: block }
+.icon { width: 1.25em; height: 1.25em; flex-shrink: 0 }
+.wrap { width: min(89%, 1392px); margin-inline: auto }
+.sr-only, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { position: fixed; top: 10px; left: 16px; padding: 10px; background: white; z-index: 10 }
+:is(.fifa, [data-world="fifa"], [data-sport="fifa"]) { --accent: #039646; --tone: #00ba31; --dark: #004121 }
+:is(.nhl, [data-world="nhl"], [data-sport="nhl"]) { --accent: #174fea; --tone: #0c21ed; --dark: #041151 }
+:is(.nba, [data-world="nba"], [data-sport="nba"]) { --accent: #eb5913; --tone: #ff5904; --dark: #662100 }
+
+/* Masthead */
+.masthead { position: sticky; z-index: 5; top: 0; background: #fff; border-bottom: 1px solid var(--line) }
+.bar, nav, .wordmark, #searchForm, .subscribe, footer, footer > a { display: flex; align-items: center }
+.bar { min-height: var(--bar); gap: clamp(14px, 1.6vw, 26px) }
+.wordmark { flex-shrink: 0; gap: .2em; font: 400 32px/1 var(--display); text-transform: uppercase }
+.wordmark svg { width: 1.12em; color: var(--red) }
+.wordmark span { transform: skewX(-10deg); letter-spacing: -.026em }
+.wordmark b { font-weight: inherit; color: var(--red); margin-left: .055em }
+nav { margin: 0 auto 0 clamp(12px, 3.5vw, 60px); gap: clamp(25px, 2.7vw, 48px); align-self: stretch }
+nav a { display: grid; align-items: center; position: relative; font-size: 15px; font-weight: 700; color: #565960; height: 100% }
+nav a[aria-current], nav a:hover { color: var(--ink) }
+nav a[aria-current]::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 3px; background: var(--accent); border-radius: 2px 2px 0 0;
+}
+#searchForm {
+  background: var(--soft); border-radius: 9px; height: 42px; width: clamp(230px, 22vw, 360px);
+  font-size: 14px; padding: 0 11px 0 7px; color: var(--muted);
+}
+#searchForm:focus-within { box-shadow: inset 0 0 0 1.5px #a4a9b1; background: #fff }
+#searchForm .icon { width: 20px; height: 20px }
+#searchForm button { display: grid; place-items: center; height: 100%; width: 34px }
+input[type="search"] { width: 0; flex: 1; outline: 0; margin-inline: 4px; color: var(--ink); font-weight: 450 }
+input::placeholder { color: #6c7079; opacity: 1 }
+input::-webkit-search-cancel-button { display: none }
+kbd {
+  display: grid; place-items: center; font: 500 12px/1 Inter, sans-serif; width: 21px; height: 22px;
+  border: 1px solid #dcdfe3; border-radius: 5px; color: #797c83; background: white;
+}
+.subscribe { justify-content: center; gap: 9px; padding: 0 19px; border-radius: 9px; height: 42px;
+  background: var(--red); color: white; font-size: 14px; font-weight: 700 }
+.subscribe .icon { width: 21px; height: 21px }
+.subscribe:hover { background: #ce131d }
+
+/* Sport posters */
+.posters, main > .poster { margin-top: clamp(24px, 2.7vw, 42px) }
+.posters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gap) }
+.poster {
+  --inset: clamp(20px, 2vw, 32px);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: flex-end; overflow: hidden; color: #fff; background: var(--tone);
+  padding: var(--inset); border-radius: 16px;
+}
+a.poster { aspect-ratio: 1.19 }
+.poster img {
+  z-index: -2; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  object-position: 50% 5%; transition: transform .5s cubic-bezier(.2,.65,.3,1);
+}
+.poster::after {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(0deg,rgba(0,0,0,.57),rgba(0,0,0,.15) 44%,transparent 68%),
+    linear-gradient(113deg,rgba(0,0,0,.14),transparent 53%);
+}
+.poster .sport-name, .poster .total { display: flex; align-items: center; gap: 9px }
+.sport-name {
+  font-weight: 750; font-size: clamp(11px, .9vw, 14px); text-transform: uppercase; letter-spacing: .115em;
+  position: absolute; left: var(--inset); top: var(--inset);
+}
+.sport-name .icon { width: 1.9em; height: 1.9em; stroke-width: 1.6 }
+.poster h2, .poster h1 {
+  font: 400 clamp(56px, 6.45vw, 106px)/1 var(--display); letter-spacing: -.02em;
+  transform: skewX(-8deg); margin-left: .035em;
+}
+.total { margin-top: 13px; font-size: clamp(13px, 1vw, 16px); font-weight: 600 }
+.total .icon { width: 1.35em; height: 1.35em }
+.enter {
+  color: var(--ink); background: white; border-radius: 50%; width: clamp(38px, 3.2vw, 50px);
+  aspect-ratio: 1; position: absolute; bottom: var(--inset); right: var(--inset); display: grid; place-items: center;
+  transition: color .25s, background .25s;
+}
+.enter .icon { width: 54%; height: 54%; stroke-width: 2.1; transform: rotate(-45deg); transition: transform .3s }
+@media (hover: hover) {
+  a.poster:hover img { transform: scale(1.045) }
+  a.poster:hover .enter { color: white; background: var(--ink) }
+  a.poster:hover .enter .icon { transform: rotate(0deg) }
+}
+
+/* The sport pages use the same artwork in a wide masthead. */
+main > .poster {
+  --inset: clamp(28px, 3.4vw, 56px);
+  min-height: clamp(234px, 21vw, 330px); justify-content: center;
+  background: linear-gradient(114deg, var(--dark) -20%, var(--tone) 74%);
+}
+main > .poster::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(144deg, transparent 39%, #0002 39% 44%, transparent 44% 46%,
+    #ffffff25 46% 46.25%, transparent 46.25% 55%, #0003 55% 63%, transparent 63%);
+}
+main > .poster::after { background: linear-gradient(90deg, #0002, transparent 55%) }
+main > .poster img { width: 55%; left: auto; object-position: 50% 7%; mask-image: linear-gradient(90deg,transparent,#000 43%) }
+main > .poster .sport-name { position: static; margin-bottom: 12px }
+main > .poster h1 { font-size: clamp(78px, 7.4vw, 124px) }
+main > .poster .total { font-size: 15px }
+
+/* Library and filters */
+.library { margin-top: clamp(34px, 3.35vw, 55px) }
+.heading, .formats, .filters, .pickers, #topics, .results, .load, .more-link, #resetFilters { display: flex; align-items: center }
+.heading { gap: 30px; margin-bottom: 22px }
+.heading h2 {
+  display: flex; align-items: center; gap: .36em; font: 400 clamp(28px, 2.25vw, 38px)/1.2 var(--display);
+  text-transform: uppercase; letter-spacing: .003em; transform: skewX(-6deg); padding-left: .09em;
+}
+.heading h2::before {
+  content: ""; width: .38em; height: .9em; transform: skewX(-9deg);
+  background: linear-gradient(to right, var(--accent) 0 39%, transparent 39% 61%, var(--accent) 61%);
+}
+.formats { gap: 7px }
+.formats button, #topics button, .picker select {
+  display: flex; align-items: center; gap: 7px; min-height: 36px; background: var(--soft); color: #41454b;
+  border-radius: 100px; font-size: 13px; padding: 0 16px; font-weight: 650; white-space: nowrap;
+}
+.formats button:hover, #topics button:hover, .picker:hover select { background-color: #e7e9ec }
+.formats button[aria-pressed="true"], #topics button[aria-pressed="true"] { color: white; background: var(--ink) }
+.formats .icon-shorts { height: 1.12em }
+.more-link, .sorting { margin-left: auto }
+.more-link { font-size: 14px; font-weight: 700; gap: 9px; min-height: 36px; white-space: nowrap }
+.more-link .icon { width: 21px; height: 21px; stroke-width: 2.1; transition: transform .2s }
+.more-link:hover .icon { transform: translateX(3px) }
+.more-link:hover, footer a:last-child:hover { color: var(--red) }
+.filters, .pickers, #topics { gap: 8px; flex-wrap: wrap }
+.filters { margin-bottom: 24px; padding-top: 20px; border-top: 1px solid var(--line); gap: 12px 18px }
+.picker { display: inline-flex; position: relative; min-width: 0; align-items: center }
+.picker select { appearance: none; outline: none; border: none; box-shadow: none; border-radius: 8px; padding: 0 31px 0 13px; width: 100% }
+.picker select:focus-visible { background: #e0e7f1; text-decoration: underline; text-underline-offset: 4px }
+.picker option, .picker optgroup { color: var(--ink); background: white }
+.picker .icon { position: absolute; width: 16px; height: 16px; right: 10px; pointer-events: none }
+.picker .icon-sort { left: 0; width: 18px; height: 18px }
+.sorting .picker select { background: transparent; padding: 0 24px 0 26px; font-size: 14px; color: var(--ink) }
+.sorting .icon-down { right: 0 }
+#teamSelect { max-width: 202px }
+#topics button { font-size: 13px; padding-inline: 13px }
+.results { justify-content: space-between; font-size: 14px; color: var(--muted); margin: -2px 0 18px; gap: 12px }
+#resetFilters { font-weight: 650; gap: 5px; color: var(--ink); padding: 5px 0 }
+#resetFilters:hover { color: var(--red) }
+#status { margin: 30px auto; padding: 48px 14px; text-align: center; background: var(--soft); border-radius: 12px }
+.load { margin: 38px auto 0; gap: 12px; font-size: 14px; font-weight: 650; padding: 12px 24px; border-radius: 30px; background: var(--soft) }
+.load:hover { color: white; background: var(--ink) }
+
+/* Videos */
+.grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 30px var(--gap) }
+.preview .grid, .grid.vertical { grid-template-columns: repeat(5,minmax(0,1fr)) }
+.video-card { min-width: 0; display: block }
+.frame {
+  position: relative; aspect-ratio: 16/9; border-radius: 11px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(140deg, var(--dark, #531213), var(--tone, #eb3434));
+  container-type: inline-size;
+}
+.frame img, .cover, .frame::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.frame img { opacity: 0; transition: transform .3s, opacity .2s }
+.frame img.ready { opacity: 1 }
+.cover {
+  display: grid; align-content: center; color: white; padding: 8% 10% 11%;
+  font: 400 9cqw/1.18 var(--display); text-transform: uppercase; text-wrap: balance;
+  transform: skewX(-6deg); overflow: hidden;
+}
+.frame::before {
+  content: ""; background: repeating-linear-gradient(140deg, transparent 0 36%, #ffffff14 36% 41%, transparent 41% 44%, #0001 44% 61%, transparent 61% 67%);
+}
+.portrait .frame::before { background: var(--still) center/cover; filter: blur(16px) brightness(.68); transform: scale(1.35) }
+.portrait .cover { display: none }
+.portrait .frame img { object-fit: contain }
+:is(#shortGrid, .vertical) .frame { aspect-ratio: 9/16 }
+:is(#shortGrid, .vertical) .portrait img { object-fit: cover }
+.length {
+  position: absolute; bottom: 8px; right: 8px; font-size: 11px; line-height: 1.25; font-weight: 650; font-variant-numeric: tabular-nums;
+  padding: 3px 5px; background: #08090de3; color: white; border-radius: 4px;
+}
+.length:empty, .meta time:empty { display: none }
+.play { position: absolute; inset: 0; display: grid; place-content: center; opacity: 0; background: #0003; transition: opacity .2s }
+.play::before {
+  content: ""; width: 46px; height: 46px; border-radius: 50%; background: var(--red);
+}
+.play::after { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 16px; background: white; clip-path: polygon(12% 0,100% 50%,12% 100%) }
+.video-card h3 { margin: 13px 0 7px; font-size: clamp(15px,1.15vw,18px); line-height: 1.38; font-weight: 720; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--muted) }
+.meta strong { display: flex; align-items: center; gap: 6px; font-size: .98em; color: var(--ink); font-weight: 750; letter-spacing: .02em }
+.meta strong::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent) }
+.meta time::before { content: "·"; display: inline-block; margin-right: 8px }
+@media (hover:hover) {
+  .video-card:hover .play { opacity: 1 }
+  .video-card:hover .frame img { transform: scale(1.035) }
+}
+footer { justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0 38px }
+footer .wordmark { font-size: 24px }
+footer > a:last-child { color: var(--muted); gap: 6px; font-size: 14px; font-weight: 650 }
+footer > a:last-child svg { transform: rotate(-45deg) }
+
+/* Tablet */
+@media (max-width: 1150px) {
+  :root { --bar: 72px }
+  .wrap { width: 92% }
+  .wordmark { font-size: 29px }
+  nav { margin-left: 2vw; gap: 2.6vw }
+  .subscribe { padding: 0 15px }
+  .bar { gap: 16px }
+  .poster { border-radius: 13px }
+  .total { margin-top: 11px }
+  .filters { column-gap: 12px }
+  #topics button { padding-inline: 12px }
+  .meta { gap: 3px 6px; font-size: 11.5px }
+  .meta time::before { margin-right: 6px }
+  .preview .grid, .grid.vertical { column-gap: 14px }
+}
+@media (max-width: 960px) {
+  :root { --gap: 14px }
+  .bar { gap: 14px }
+  .wordmark { font-size: 26px }
+  #searchForm { width: 22vw; min-width: 158px; font-size: 13px; padding: 0 7px; height: 38px }
+  kbd { display: none }
+  nav { gap: 2.5vw; margin-left: 1vw }
+  nav a, .subscribe { font-size: 13px }
+  .subscribe { height: 38px; padding-inline: 13px; gap: 7px }
+  .poster { --inset: 17px }
+  a.poster { aspect-ratio: .98 }
+  .sport-name { font-size: 10px; letter-spacing: .075em }
+  .sport-name .icon { width: 18px; height: 18px }
+  .poster .sport-name, .poster .total { gap: 6px }
+  .poster .total { font-size: 12px }
+  .enter { width: 34px }
+  .heading { gap: 20px }
+  .heading h2 { font-size: 26px }
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .grid.vertical { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .preview .grid {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 27%;
+    grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity;
+    padding: 6px 4% 14px; margin: -6px -4.35% -14px; scroll-padding-left: 4%; scrollbar-width: thin;
+  }
+  .preview .video-card { scroll-snap-align: start }
+  .meta { font-size: 11px }
+  .meta time { white-space: nowrap }
+  .video-card h3 { margin: 10px 0 6px }
+  .length { bottom: 6px; right: 6px }
+  .sorting .picker select { font-size: 13px }
+  .filters { padding-top: 14px; margin-bottom: 20px }
+}
+@media (max-width: 780px) {
+  :root { --bar: 110px }
+  .bar {
+    display: grid; grid-template-areas: "brand search sub" "nav nav nav";
+    grid-template-columns: max-content 1fr max-content;
+    grid-template-rows: 62px 44px; gap: 0 22px; padding-top: 4px;
+  }
+  .bar .wordmark { grid-area: brand }
+  #searchForm { grid-area: search; width: 100%; min-width: 0; justify-self: end }
+  #searchForm input { font-size: 16px }
+  #searchForm input::placeholder { font-size: 13px }
+  .subscribe { grid-area: sub }
+  nav { grid-area: nav; justify-content: space-around; margin: 0; gap: 0 }
+  nav a { justify-items: center; flex: 1; font-size: 14px }
+  nav a[aria-current]::after { width: 45px; margin-inline: auto }
+  .heading { flex-wrap: wrap; gap: 12px }
+  .formats button { padding-inline: 12px; font-size: 12px; min-height: 34px }
+  .filters { border: none; padding-top: 0 }
+  #topics { gap: 7px }
+  #topics button { font-size: 12px; min-height: 33px }
+  .poster { --inset: 15px }
+  a.poster { aspect-ratio: .89 }
+  main > .poster { min-height: 208px }
+  main > .poster img { width: 62%; object-position: center 4% }
+  .poster h2 { font-size: 8vw; text-shadow: 0 1px 8px #0003 }
+  .enter { width: 29px }
+  .preview .grid { grid-auto-columns: 36% }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .grid.vertical { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  :root { --gap: 10px; --bar: 103px; scroll-padding-top: 117px }
+  .bar { grid-template-rows: 58px 41px; column-gap: 14px }
+  .bar .wordmark { font-size: 25px }
+  .subscribe { height: 35px; font-size: 12px; border-radius: 7px; padding: 0 12px }
+  .subscribe .icon { width: 18px; height: 18px }
+  #searchForm { height: 35px; border-radius: 7px }
+  #searchForm button { width: 23px }
+  #searchForm .icon { width: 17px }
+  #searchForm input::placeholder { font-size: 12px }
+  .posters, main > .poster { margin-top: 20px }
+  .poster { --inset: 13px; border-radius: 10px }
+  a.poster { aspect-ratio: .75 }
+  .posters .sport-name { font-size: 0; gap: 0 }
+  .posters .sport-name .icon { width: 20px; height: 20px }
+  .posters .total .icon, .enter { display: none }
+  .poster h2 { font-size: 10.5vw }
+  .total { margin-top: 7px }
+  .poster .total { font-size: 11px }
+  main > .poster { min-height: 180px; --inset: 22px }
+  main > .poster img { width: 72%; mask-image: linear-gradient(90deg,transparent,#000 49%) }
+  main > .poster .sport-name { margin-bottom: 10px }
+  main > .poster h1 { font-size: 62px }
+  main > .poster .total { font-size: 12px; margin-top: 10px }
+  .library { margin-top: 28px }
+  .heading { gap: 13px 8px; margin-bottom: 17px }
+  .heading h2 { font-size: 25px }
+  .more-link { font-size: 13px; min-height: 32px; gap: 6px }
+  .more-link .icon { width: 18px }
+  .formats { order: 3; width: 100% }
+  .formats button { padding: 0 16px; font-size: 13px }
+  .sorting .picker select { font-size: 12px; padding-left: 23px; padding-right: 21px }
+  .sorting .icon-sort { width: 16px }
+  .filters { gap: 11px; margin-bottom: 18px }
+  .pickers { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto }
+  #teamSelect { max-width: none }
+  .picker select { font-size: 12px; padding-left: 10px }
+  .results { font-size: 13px }
+  .preview #videoGrid:not(.vertical) { display: flex; flex-direction: column; gap: 17px; overflow: visible; margin: 0; padding: 0 }
+  .preview #videoGrid:not(.vertical) .video-card {
+    display: grid; grid-template-columns: 43% 1fr; grid-template-rows: auto 1fr; column-gap: 13px;
+  }
+  .preview #videoGrid:not(.vertical) .frame { grid-row: span 2 }
+  .preview #videoGrid:not(.vertical) h3 { margin: 1px 0 6px }
+  .preview #videoGrid:not(.vertical) .meta { align-self: start }
+  .preview .grid { grid-auto-columns: 43% }
+  .video-card h3 { font-size: 14px; line-height: 1.35; margin-top: 9px }
+  .grid.vertical { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .preview .grid.vertical { grid-template-columns: none }
+  .grid { gap: 23px 14px }
+  .frame { border-radius: 8px }
+  .length { font-size: 10px; padding: 2px 4px }
+  .meta { font-size: 11px; gap: 3px 6px }
+  .meta strong { gap: 4px }
+  .meta strong::before { width: 6px; height: 6px }
+  .meta time::before { margin-right: 6px }
+  footer { margin-top: 38px; padding: 23px 0 28px }
+  footer .wordmark { font-size: 21px }
+  footer > a:last-child { font-size: 12px }
+}
+@media (max-width: 480px) {
+  :root { --gap: 8px }
+  .bar { column-gap: 10px }
+  #searchForm { padding-inline: 5px }
+  #searchForm:focus-within, #searchForm:has(input:not(:placeholder-shown)) { grid-column: 1 / 3; position: relative; padding-inline: 9px; z-index: 2 }
+  .bar:has(#searchForm:focus-within, input:not(:placeholder-shown)) .wordmark { visibility: hidden }
+  .poster { --inset: 10px }
+  a.poster { aspect-ratio: .65 }
+  .posters .sport-name .icon { width: 17px; height: 17px }
+  .poster .total { font-size: 10px }
+  .poster h2 { font-size: 11vw }
+  .posters img { object-position: 55% center }
+  .posters .poster::after { background: linear-gradient(0deg, #000b, #0005 41%, transparent 74%) }
+  main > .poster { min-height: 164px; --inset: 19px }
+  main > .poster img { width: 76% }
+  main > .poster h1 { font-size: 54px }
+  main > .poster .total { font-size: 11px }
+  .grid { column-gap: 12px }
+}
+@media (max-width: 374px) {
+  .bar { column-gap: 7px }
+  .bar .wordmark { font-size: 21px }
+  #searchForm button { width: 19px }
+  .subscribe { font-size: 11px; gap: 4px; padding: 0 8px }
+  .heading h2 { font-size: 22px }
+  .meta time::before { display: none }
+  .meta time { width: 100% }
+  .meta { font-size: 10px }
+  .poster .total { font-size: 9px }
+  .video-card h3 { font-size: 13px }
+  .preview #videoGrid:not(.vertical) .video-card { column-gap: 10px }
+  .sorting .icon-sort { display: none }
+  .sorting .picker select { padding-left: 0 }
+  #topics button { padding: 0 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

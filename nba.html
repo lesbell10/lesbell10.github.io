@@ -1,233 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="NBA teams, trades, free agency, playoffs, historic seasons, stars, and future lineups." />
-  <title>NBA World</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="./worlds.css?v=20261010-nav-fix" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBA Basketball Videos | Lineups10</title>
+  <meta name="description" content="NBA starting fives, trades, free agency, playoffs and historic basketball teams.">
+  <link rel="icon" href="./lineups/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./lineups/library.css">
+  <script defer src="./videos-data.js"></script>
+  <script defer src="./video-library.js"></script>
+  <script defer src="./lineups/library.js"></script>
 </head>
-
 <body data-world="nba">
-  <header class="site-header">
-    <nav class="top-nav container" aria-label="Main navigation">
-      <a class="brand" href="./index.html">
-        <span class="brand-mark">L10</span>
-        <span><strong>Lineups10</strong><small>Sports Worlds</small></span>
-      </a>
-
-      <button class="mobile-toggle" id="mobileToggle" type="button" aria-expanded="false" aria-controls="worldNav">
-        <span></span><span></span><span></span>
-        <span class="sr-only">Open navigation</span>
-      </button>
-
-      <div class="world-nav" id="worldNav">
-        <a href="./fifa.html" data-world-link="fifa">⚽ FIFA World</a>
-        <a href="./nhl.html" data-world-link="nhl">🏒 NHL World</a>
-        <a href="./nba.html" data-world-link="nba">🏀 NBA World</a>
-      </div>
-
-      <a class="subscribe-button" href="https://www.youtube.com/@lineups10?sub_confirmation=1" target="_blank"
-        rel="noopener">
-        Subscribe
-      </a>
-    </nav>
+  <a class="skip" href="#search-results">Skip to videos</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="./index.html" aria-label="Lineups10 home"><svg aria-hidden="true" viewBox="0 0 42 34" fill="currentColor"><path d="M7 3h5L5 31H0zm9 0h5l-7 28H9zm9 0 17 14-24 14z"/></svg><span>Lineups<b>10</b></span></a>
+      <nav aria-label="Main">
+        <a href="./index.html">Home</a>
+        <a href="./fifa.html">FIFA</a>
+        <a href="./nhl.html">NHL</a>
+        <a href="./nba.html" aria-current="page">NBA</a>
+      </nav>
+      <form id="searchForm" role="search">
+        <button aria-label="Search"><svg class="icon icon-search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.4 16.4 4.4 4.4"/></svg></button>
+        <input id="searchInput" type="search" placeholder="Search NBA videos..." aria-label="Search NBA videos" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" id="clearSearch" aria-label="Clear search" hidden><svg class="icon icon-clear" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </form>
+      <a class="subscribe" href="https://www.youtube.com/@lineups10?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="icon icon-youtube" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M23.4 6.4a3 3 0 0 0-2.1-2.1C19.5 3.8 12 3.8 12 3.8s-7.5 0-9.3.5A3 3 0 0 0 .6 6.4C.1 8.2.1 12 .1 12s0 3.8.5 5.6a3 3 0 0 0 2.1 2.1c1.8.5 9.3.5 9.3.5s7.5 0 9.3-.5a3 3 0 0 0 2.1-2.1c.5-1.8.5-5.6.5-5.6s0-3.8-.5-5.6ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>Subscribe</a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="hero-content container">
-        <p class="eyebrow">🏀 LINEUPS10 · NBA WORLD</p>
-        <h1>Every basketball lineup in one world.</h1>
-        <p class="hero-copy">Explore NBA teams, free agency, trades, playoffs, historic seasons, superstar rankings, and
-          future starting fives.</p>
-
-        <div class="search-row">
-          <form class="search-wrap" id="searchForm" role="search">
-            <button class="search-submit" type="submit" aria-label="Show search results">⌕</button>
-            <label class="sr-only" for="searchInput">Search videos</label>
-            <input id="searchInput" type="search" placeholder="Search teams, seasons, competitions, transfers..."
-              autocomplete="off" />
-            <button id="clearSearch" type="button" class="hidden">Clear</button>
-          </form>
-          <output id="searchResultCount" class="search-result-count hidden" aria-live="polite"></output>
-        </div>
-
-        <!-- <div class="hero-shortcuts">
-          <button type="button" data-filter="all">All NBA</button>
-          <button type="button" data-filter="games">Games</button>
-          <button type="button" data-filter="teams">Teams</button>
-          <button type="button" data-filter="transfers">Transfers</button>
-          <button type="button" data-filter="playoffs">Playoffs</button>
-          <button type="button" data-filter="future">Future Lineups</button>
-          <button type="button" data-filter="shorts">Shorts</button>
-          <button type="button" data-filter="long-form">Long Form</button>
-        </div> -->
+  <main class="wrap">
+    <div class="poster nba">
+        <img src="./lineups/nba.webp" width="960" height="960" alt="" fetchpriority="high">
+        <span class="sport-name"><svg class="icon icon-nba" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14M5 19 19 5M2 12c5.5 0 10-4.5 10-10m10 10c-5.5 0-10 4.5-10 10"/></svg>Basketball</span>
+        <h1>NBA</h1>
+        <span class="total"><svg class="icon icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3.5"/><path fill="currentColor" stroke="none" d="M10 8.5v7l6-3.5Z"/></svg><span data-total="nba">Videos</span></span>
       </div>
-    </section>
-
-    <section class="container dashboard" aria-label="NBA World categories">
-      <div class="category-card-wrap card-picker team-picker">
-        <button class="category-card" type="button" data-filter="teams">
-          <span class="category-icon">🏟️</span>
-          <span><small>League library</small><strong>Teams Selector</strong><em>Starting fives and benches</em></span>
-          <b data-count="teams">0</b>
-        </button>
-        <button class="team-menu-toggle" type="button" aria-label="Browse NBA teams 2026-27" aria-expanded="false"
-          aria-controls="nbaTeamMenu">
-          <span class="team-menu-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="team-menu-panel" id="nbaTeamMenu" role="menu" aria-label="NBA Teams 2026-27" aria-hidden="true">
-          <div class="team-menu-header">
-            <small>2026–27 Season</small>
-            <strong>All NBA Teams</strong>
-          </div>
-          <div class="team-menu-divisions" id="nbaTeamList"></div>
+    <section class="library" id="search-results" aria-labelledby="sectionTitle">
+      <div class="heading">
+        <h2 id="sectionTitle">Video library</h2>
+        <div class="formats" role="group" aria-label="Video format">
+          <button data-format="all" aria-pressed="true">All</button>
+          <button data-format="long" aria-pressed="false"><svg class="icon icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3.5"/><path fill="currentColor" stroke="none" d="M10 8.5v7l6-3.5Z"/></svg>Videos</button>
+          <button data-format="short" aria-pressed="false"><svg class="icon icon-shorts" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.7 14.7 1a4.4 4.4 0 0 1 4.2 7.7l-2.5 1.4a4.5 4.5 0 0 1 .7 8.3l-7.8 4.1a4.4 4.4 0 1 1-4.2-7.7l2.5-1.4a4.5 4.5 0 0 1-.7-8.3Z"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke="none"/></svg>Shorts</button>
+        </div>
+        <div class="sorting">
+          <label class="picker"><svg class="icon icon-sort" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16m-4-4 4 4 4-4M16 20V4m-4 4 4-4 4 4"/></svg><select id="sortSelect" aria-label="Sort videos"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="views">Most viewed</option><option value="title">Title A-Z</option></select><svg class="icon icon-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
         </div>
       </div>
-      <button class="category-card" type="button" data-filter="transfers">
-        <span class="category-icon">↔</span>
-        <span><small>Player movement</small><strong>Transfers</strong><em>Trades and free agency</em></span>
-        <b data-count="transfers">0</b>
-      </button>
-      <button class="category-card" type="button" data-filter="playoffs">
-        <span class="category-icon">🏆</span>
-        <span><small>Postseason</small><strong>Playoffs</strong><em>Finals and great series</em></span>
-        <b data-count="playoffs">0</b>
-      </button>
-      <div class="category-card-wrap card-picker season-picker">
-        <button class="category-card" type="button" data-filter="history">
-          <span class="category-icon">⌛</span>
-          <span><small>Classic basketball</small><strong>Historic Seasons</strong><em>Best teams since 2000</em></span>
-          <b data-count="history">0</b>
-        </button>
-        <button class="team-menu-toggle" type="button" aria-label="Browse historic NBA seasons" aria-expanded="false"
-          aria-controls="nbaSeasonMenu">
-          <span class="team-menu-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="team-menu-panel" id="nbaSeasonMenu" role="menu" aria-label="Historic NBA seasons"
-          aria-hidden="true">
-          <div class="team-menu-header">
-            <small>2000–01 to 2025–26</small>
-            <strong>Historic Seasons</strong>
-          </div>
-          <div class="team-menu-divisions" id="nbaSeasonList"></div>
+      <div class="filters">
+        <div class="pickers">
+          <label class="picker"><select id="teamSelect" aria-label="Filter by team"><option value="">All teams</option></select><svg class="icon icon-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+          <label class="picker"><select id="seasonSelect" aria-label="Filter by season"><option value="">All seasons</option></select><svg class="icon icon-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
         </div>
+        <div id="topics" role="group" aria-label="Topics"></div>
       </div>
-      <button class="category-card" type="button" data-filter="future">
-        <span class="category-icon">◈</span>
-        <span><small>Tomorrow's NBA</small><strong>Future Lineups</strong><em>Prospects and projections</em></span>
-        <b data-count="future">0</b>
-      </button>
-      <button class="category-card" type="button" data-filter="best">
-        <span class="category-icon">★</span>
-        <span><small>Elite players</small><strong>Best Players</strong><em>Stars and all-time rankings</em></span>
-        <b data-count="best">0</b>
-      </button>
-      <button class="category-card" type="button" data-filter="games">
-        <span class="category-icon">VS</span>
-        <span><small>Basketball action</small><strong>Games</strong><em>Games, playoffs and finals</em></span>
-        <b data-count="games">0</b>
-      </button>
-      <button class="category-card format-card" type="button" data-filter="shorts">
-        <span class="category-icon">▯</span>
-        <span><small>Vertical format</small><strong>Shorts</strong><em>Quick videos up to 3 minutes</em></span>
-        <b data-count="shorts">0</b>
-      </button>
-      <button class="category-card format-card" type="button" data-filter="long-form">
-        <span class="category-icon">▰</span>
-        <span><small>Full videos</small><strong>Long Form</strong><em>Standard YouTube videos</em></span>
-        <b data-count="long-form">0</b>
-      </button>
-      <div class="dashboard-actions">
-        <output id="selectedButtonCount" aria-live="polite">0 selected categories</output>
-        <a class="primary-button" href="#search-results">Search Results</a>
+      <div class="results">
+        <output id="videoCount" aria-live="polite"></output>
+        <button id="resetFilters" hidden>Clear filters <svg class="icon icon-clear" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
       </div>
-    </section>
-
-    <section class="container library" id="search-results">
-      <div class="library-heading">
-        <div>
-          <p class="section-kicker" id="activeKicker">Complete world</p>
-          <h2 id="activeTitle">All NBA World Videos</h2>
-          <p id="activeDescription">Browse every loaded video in this sports world.</p>
-        </div>
-        <div class="controls">
-          <label for="sortSelect">Sort</label>
-          <select id="sortSelect">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="views">Most viewed</option>
-            <option value="title">Title A–Z</option>
-          </select>
-          <button id="resetFilters" class="secondary-button hidden" type="button">Reset</button>
-        </div>
-      </div>
-
-      <div class="filter-bar">
-        <p><span>World</span><b>›</b><strong id="filterLabel">All videos</strong></p>
-        <span id="videoCount">0 videos</span>
-      </div>
-
-      <p id="status" class="status">Loading videos...</p>
-      <section id="videoGrid" class="video-grid" aria-label="NBA World videos"></section>
-
-      <div id="emptyState" class="empty-state hidden">
-        <span>⌕</span>
-        <h2>No matching videos</h2>
-        <p>Try a different search or select a broader category.</p>
-        <button type="button" data-filter="all">Show all videos</button>
-      </div>
-
-      <div class="load-actions">
-        <button id="loadMore" type="button" class="primary-button hidden">Load more</button>
-      </div>
+      <div class="grid" id="videoGrid"></div>
+      <p id="status" role="status">Loading videos...</p>
+      <button class="load" id="loadMore" hidden>Load more <svg class="icon icon-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+      <noscript>Enable JavaScript to browse the library or <a href="https://www.youtube.com/@lineups10/videos">watch on YouTube</a>.</noscript>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-content">
-      <div>
-        <strong>Lineups10 NBA World</strong>
-        <p>NBA teams, trades, free agency, playoffs, historic seasons, stars, and future lineups.</p>
-      </div>
-      <div>
-        <a href="./fifa.html">FIFA</a>
-        <a href="./nhl.html">NHL</a>
-        <a href="./nba.html">NBA</a>
-        <a href="https://www.youtube.com/@lineups10" target="_blank" rel="noopener">YouTube ↗</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <a class="wordmark" href="./index.html" aria-label="Lineups10 home"><svg aria-hidden="true" viewBox="0 0 42 34" fill="currentColor"><path d="M7 3h5L5 31H0zm9 0h5l-7 28H9zm9 0 17 14-24 14z"/></svg><span>Lineups<b>10</b></span></a>
+    <a href="https://www.youtube.com/@lineups10" target="_blank" rel="noopener noreferrer">YouTube channel <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </footer>
 
-  <template id="videoTemplate">
-    <article class="video-card">
-      <a class="thumbnail-link" target="_blank" rel="noopener">
-        <img class="thumbnail" loading="lazy" alt="" />
-        <span class="sport-badge"></span>
-        <span class="duration-badge"></span>
-      </a>
-      <div class="card-body">
-        <div class="card-meta"><span class="published-date"></span><span class="view-count"></span></div>
-        <h3 class="video-title"></h3>
-        <div class="tag-row"></div>
-        <a class="watch-link" target="_blank" rel="noopener">Watch on YouTube <span>→</span></a>
+  <template id="card">
+    <a class="video-card" target="_blank" rel="noopener noreferrer">
+      <div class="frame">
+        <span class="cover" aria-hidden="true"></span>
+        <img loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer">
+        <span class="length"></span>
+        <span class="play" aria-hidden="true"></span>
       </div>
-    </article>
+      <h3></h3>
+      <div class="meta"><strong></strong><span class="views"></span><time></time></div>
+    </a>
   </template>
-
-  <script src="./videos-data.js?v=20261010-1"></script>
-  <script src="./video-library.js?v=20261010-1"></script>
-  <script src="./worlds.js?v=20261010-1"></script>
 </body>
-
 </html>
