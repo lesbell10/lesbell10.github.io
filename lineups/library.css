@@ -350,7 +350,7 @@ footer > a:last-child svg { transform: rotate(-45deg) }
   .sorting .picker select { font-size: 12px; padding-left: 23px; padding-right: 21px }
   .sorting .icon-sort { width: 16px }
   .filters { gap: 11px; margin-bottom: 18px }
-  .pickers { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto }
+  .pickers { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) }
   #teamSelect { max-width: none }
   .picker select { font-size: 12px; padding-left: 10px }
   .results { font-size: 13px }

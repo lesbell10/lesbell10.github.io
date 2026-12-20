@@ -14,7 +14,6 @@
   compactSearch.addEventListener("change", fitPrompt);
 
   const team = $("#teamSelect");
-  const season = $("#seasonSelect");
   const sort = $("#sortSelect");
   const grid = $("#videoGrid");
   const status = $("#status");
@@ -120,10 +119,6 @@
   function buildFilters() {
     addOptions(team, teams[world], football ? "Clubs" : world.toUpperCase() + " teams");
     if (football) addOptions(team, nations, "Nations");
-    for (let year = 2026; year >= 2000; year--) {
-      const label = year + "-" + String(year + 1).slice(-2);
-      season.add(new Option(label, label));
-    }
     for (const [key, [label, matches]] of Object.entries(categories)) {
       const button = document.createElement("button");
       button.dataset.topic = key;
@@ -198,18 +193,14 @@
 
     const words = normalize(query).split(" ").filter(Boolean);
     const selected = team?.value ? teamKeys(team.value) : [];
-    const year = season?.value.slice(0, 4);
-    const next = Number(year) + 1;
-    const seasonMatch = year && new RegExp("\\b" + year + " (?:20)?" + String(next).slice(-2) + "\\b");
     const filters = [...topics].map(key => categories[key][1]);
     const preview = home && !query && !["#videos", "#shorts", "#search-results"].includes(location.hash);
-    const active = !!(query || selected.length || year || topics.size || format !== "all" || sort.value !== "newest");
+    const active = !!(query || selected.length || topics.size || format !== "all" || sort.value !== "newest");
 
     results = library.filter(v =>
       (format === "all" || format === v.format) &&
       words.every(word => v.text.includes(word)) &&
       (!selected.length || selected.some(key => v.text.includes(key))) &&
-      (!seasonMatch || seasonMatch.test(v.text)) &&
       filters.every(matches => matches(v))
     ).sort(compare[preview ? "newest" : sort.value]);
 
@@ -235,7 +226,7 @@
     $("#videoCount").textContent = countLabel(results.length);
     $(".results").hidden = preview || (!home && !active);
     status.hidden = results.length > 0;
-    status.textContent = results.length ? "" : "No matching videos. Try another team, season or search.";
+    status.textContent = results.length ? "" : "No matching videos. Try another team or search.";
     grid.classList.toggle("vertical", format === "short");
     grid.replaceChildren();
     if (preview) {
@@ -246,7 +237,7 @@
 
   function clearFilters() {
     search.value = "";
-    if (!home) team.value = season.value = "";
+    if (!home) team.value = "";
     sort.value = "newest";
     format = "all";
     topics.clear();
@@ -281,7 +272,6 @@
     if (location.hash === "#shorts" || location.hash === "#videos") restoreHome();
   } else {
     team.addEventListener("change", refresh);
-    season.addEventListener("change", refresh);
   }
 
   formats.forEach(button => button.addEventListener("click", () => {
