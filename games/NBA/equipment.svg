@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <radialGradient id="leather" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#ffcc72"/><stop offset=".42" stop-color="#ff9437"/><stop offset=".72" stop-color="#eb5a15"/><stop offset=".94" stop-color="#94280d"/><stop offset="1" stop-color="#ff943d"/>
+    </radialGradient>
+    <pattern id="texture" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M2 2h.1M6 6h.1" stroke-linecap="round" stroke-width="3.7" stroke="#721e05" opacity=".28"/>
+      <path d="M2 1h.1M6 5h.1" stroke-linecap="round" stroke-width="2.2" stroke="#ffedb5" opacity=".42"/>
+    </pattern>
+    <clipPath id="rim"><circle cx="250" cy="250" r="228"/></clipPath>
+    <path id="seams" d="M242 10C145 120 143 372 245 500M-10 207Q172 329 517 185M88 57C176 175 78 350 94 480M478 27C172 154 290 410 463 439"/>
+  </defs>
+  <circle cx="250" cy="250" r="230" fill="url(#leather)" stroke="#ffd079" stroke-width="4"/>
+  <g clip-path="url(#rim)" transform="rotate(31 250 250)">
+    <circle cx="250" cy="250" r="229" fill="url(#texture)"/>
+    <use href="#seams" stroke="#ffcb78" stroke-width="14" opacity=".6" fill="none" y="3"/>
+    <use href="#seams" stroke="#411906" stroke-width="14" fill="none"/>
+    <use href="#seams" stroke="#151527" stroke-width="9" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 500" width="480" height="500">
+  <title>Gold football cup with turquoise ribbons</title>
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#fff6a2"/><stop offset=".026" stop-color="#f6ac25"/>
+      <stop offset=".083" stop-color="#983e04"/><stop offset=".154" stop-color="#ffa70d"/>
+      <stop offset=".247" stop-color="#ffdf54"/><stop offset=".322" stop-color="#fff8ac"/>
+      <stop offset=".42" stop-color="#ffc22a"/><stop offset=".607" stop-color="#e78b0d"/>
+      <stop offset=".73" stop-color="#9f4407"/><stop offset=".827" stop-color="#6a2507"/>
+      <stop offset=".89" stop-color="#ef9110"/><stop offset=".96" stop-color="#ffdf64"/>
+      <stop offset="1" stop-color="#ffefad"/>
+    </linearGradient>
+    <linearGradient id="bowl">
+      <stop stop-color="#ffdc5b"/><stop offset=".045" stop-color="#f9900a"/>
+      <stop offset=".115" stop-color="#ad4906"/><stop offset=".183" stop-color="#ffae12"/>
+      <stop offset=".246" stop-color="#ffde43"/><stop offset=".33" stop-color="#fff6ad"/>
+      <stop offset=".48" stop-color="#ffcf2d"/><stop offset=".612" stop-color="#ffb206"/>
+      <stop offset=".74" stop-color="#ed8100"/><stop offset=".802" stop-color="#a74402"/>
+      <stop offset=".86" stop-color="#702503"/><stop offset=".936" stop-color="#ffad0b"/>
+      <stop offset="1" stop-color="#fff388"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#5e1701" stop-opacity=".9"/><stop offset=".13" stop-color="#8b3205" stop-opacity=".18"/>
+      <stop offset=".33" stop-color="#ffe887" stop-opacity=".08"/><stop offset=".61" stop-color="#ffdc4d" stop-opacity=".24"/>
+      <stop offset=".82" stop-color="#ffc017" stop-opacity=".63"/><stop offset="1" stop-color="#ac4401" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".12" y2=".96">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#fffde5" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff1ab" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="inner" x1=".12" x2=".88" y1="0" y2="0">
+      <stop stop-color="#7f2903"/><stop offset=".26" stop-color="#e88700"/>
+      <stop offset=".46" stop-color="#953506"/><stop offset=".86" stop-color="#491004"/>
+      <stop offset="1" stop-color="#d97600"/>
+    </linearGradient>
+    <linearGradient id="ornament" x2=".3" y2="1">
+      <stop stop-color="#fffed0"/><stop offset=".14" stop-color="#ffd541"/>
+      <stop offset=".25" stop-color="#ff9414"/><stop offset=".42" stop-color="#fff588"/>
+      <stop offset=".55" stop-color="#ffca20"/><stop offset=".82" stop-color="#c95200"/>
+      <stop offset="1" stop-color="#ffdf48"/>
+    </linearGradient>
+    <linearGradient id="navy" x2=".18" y2="1">
+      <stop stop-color="#174172"/><stop offset=".45" stop-color="#0b2245"/>
+      <stop offset="1" stop-color="#020817"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2=".8" y2="1">
+      <stop stop-color="#1d5d93"/><stop offset=".33" stop-color="#08244b"/>
+      <stop offset=".7" stop-color="#03142e"/><stop offset="1" stop-color="#154979"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".4" y1="0" x2=".6" y2="1">
+      <stop stop-color="#003461"/><stop offset=".13" stop-color="#00e6ec"/>
+      <stop offset=".21" stop-color="#65fffc"/><stop offset=".36" stop-color="#00bfda"/>
+      <stop offset=".52" stop-color="#00577f"/><stop offset=".62" stop-color="#008999"/>
+      <stop offset=".8" stop-color="#19e1e3"/><stop offset="1" stop-color="#0083aa"/>
+    </linearGradient>
+    <linearGradient id="lining" x2=".33" y2="1">
+      <stop stop-color="#005489"/><stop offset=".42" stop-color="#007d9e"/>
+      <stop offset=".64" stop-color="#0acabf"/><stop offset=".79" stop-color="#026f88"/>
+      <stop offset="1" stop-color="#00385b"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff"/><stop offset=".25" stop-color="#fff5b1" stop-opacity=".69"/>
+      <stop offset=".5" stop-color="#ffce48" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffaa2d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="flare">
+      <circle r="34" fill="url(#halo)"/>
+      <path d="M-29 0 Q-3 -1 -2 -3 L0 -36 2 -3 Q3 -1 29 0 Q3 1 2 3 L0 36 -2 3 Q-3 1 -29 0" fill="white"/>
+      <path d="M-13 -13 0 -2 13 -13 2 0 13 13 0 2 -13 13 -2 0Z" fill="#fff" opacity=".78"/>
+    </g>
+    <path id="star" d="M0 -55 15 -20 52 -17 24 8 32 45 0 26 -32 45 -24 8 -52 -17 -15 -20Z"/>
+    <path id="shell" d="M105 40Q112 79 117 125C128 223 146 243 203 280Q218 290 222 303H258Q262 290 277 280C334 243 352 223 363 125Q368 79 375 40Z"/>
+    <clipPath id="shellMask"><use xlink:href="#shell"/></clipPath>
+    <g id="handle">
+      <path d="M125 61C84 4 21 37 34 109C47 182 110 205 126 236C136 256 159 268 187 245L162 219C144 237 145 205 100 173C54 139 39 58 83 63C106 65 96 102 98 113C106 151 152 109 125 61Z" fill="#8c3500" stroke="#ffd83c" stroke-width="2"/>
+      <path d="M125 60C84 5 23 35 35 106C46 171 112 200 129 233C138 251 158 253 176 238L158 222C141 235 144 203 96 169C50 136 38 56 83 60C108 63 99 97 101 111C107 144 149 109 125 60Z" fill="url(#ornament)"/>
+      <path d="M128 96C126 34 64 26 48 63C34 96 57 146 105 188C64 155 21 91 52 52C81 17 128 48 128 96Z" fill="#8f3300" opacity=".86"/>
+      <path d="M120 89C106 42 68 35 53 70C65 41 96 55 101 72L109 103C112 109 124 104 120 89Z" fill="url(#gold)"/>
+      <path d="M39 83C39 29 101 21 119 62C98 27 49 38 39 83M41 111C49 153 110 198 130 230C114 195 57 154 41 111Z" fill="#ffffcf"/>
+      <path d="M60 117Q74 150 102 170Q74 155 59 127Z" fill="#fff794"/>
+      <path d="M155 235C147 237 136 232 138 223C140 212 149 218 148 223C146 206 126 214 132 230C135 240 146 246 161 240Z" fill="url(#gold)" stroke="#ffc43b"/>
+      <path d="M77 174C90 198 117 207 125 235Q119 213 102 203Z" fill="#ffde67"/>
+      <!-- Two satin tails pass over the handle just below the upper scroll. -->
+      <path d="M44 96C52 131 91 159 95 194C101 233 58 274 71 358L95 333L115 354C84 276 127 221 115 186C101 148 71 132 57 85Z" fill="url(#lining)" stroke="#00bece"/>
+      <path d="M74 346C62 285 115 219 96 180C116 216 66 288 74 346Z" fill="#57fcff"/>
+      <path d="M49 89C34 133 11 149 15 183C20 220 78 236 49 281C36 301 18 308 5 314L26 327L19 352C45 341 86 310 87 261C89 221 55 209 51 178C46 149 67 129 62 92Z" fill="url(#silk)" stroke="#18e7ed"/>
+      <path d="M47 105C36 137 10 167 24 195Q12 177 31 144Z M23 348C60 312 87 290 80 242Q98 298 23 348Z" fill="#85ffff"/>
+      <path d="M62 101C59 131 19 160 45 204C30 161 66 137 62 101M20 349Q56 299 61 262Q61 293 24 327Z" fill="#005c80" opacity=".68"/>
+      <path d="M29 207Q88 248 53 284Q72 254 29 207Z" fill="#003766"/>
+      <path d="M28 89Q50 83 62 71C63 85 68 94 71 103Q55 115 34 114Z" fill="url(#silk)" stroke="#6bffff"/>
+      <path d="M33 109Q43 107 66 90Q58 103 33 109" fill="#005480"/>
+      <path d="M31 92Q39 91 56 80Q50 89 31 92" fill="#c4ffff"/>
+    </g>
+  </defs>
+
+  <use xlink:href="#handle"/>
+  <use xlink:href="#handle" transform="translate(480) scale(-1 1)"/>
+
+  <!-- Stepped octagonal plinth and stem -->
+  <g stroke-linejoin="round">
+    <path d="M127 455L153 436H327L353 455V478L327 491H153L127 478Z" fill="url(#gold)" stroke="#ffe584" stroke-width="2"/>
+    <path d="M127 460L154 471H326L353 460V476L326 487H154L127 476Z" fill="url(#navy)"/>
+    <path d="M127 460L154 471V487L127 476Z" fill="#226597"/>
+    <path d="M353 460L326 471V487L353 476Z" fill="#010711"/>
+    <path d="M127 457L154 468H326L353 457L326 472H154Z" fill="#ffec94"/>
+    <path d="M137 404L159 391H321L343 404L348 454L325 465H155L132 454Z" fill="url(#navy)" stroke="#ef9a1d" stroke-width="2"/>
+    <path d="M137 404L162 415L155 465L132 454Z" fill="#0c3964"/>
+    <path d="M140 410L158 419L137 448Z" fill="#195a84"/>
+    <path d="M343 404L318 415L325 465L348 454Z" fill="#010912"/>
+    <path d="M132 454L155 465L162 415M318 415L325 465L348 454" fill="none" stroke="#42709e" stroke-width="2"/>
+    <path d="M136 393L162 383H318L344 393V406L318 417H162L136 406Z" fill="url(#gold)" stroke="#ffda54" stroke-width="2"/>
+    <path d="M136 393L162 403H318L344 393L318 382H162Z" fill="url(#ornament)"/>
+    <path d="M136 394L162 405H318L344 394L319 407H161Z" fill="#fff39d"/>
+    <path d="M153 391Q155 377 175 374Q219 354 216 300H264Q261 354 305 374Q325 377 327 391Q316 402 240 402Q164 402 153 391Z" fill="url(#gold)" stroke="#ffdf64" stroke-width="2"/>
+    <path d="M164 385C202 367 220 341 220 310H260C260 341 278 367 316 385Q258 398 164 385Z" fill="url(#gold)"/>
+    <path d="M171 382Q209 364 222 335L220 377Z" fill="url(#shine)"/>
+    <path d="M160 384Q240 402 320 384Q240 395 160 384" fill="#fffbcc"/>
+    <path d="M184 371Q240 382 296 371Q240 386 184 371" fill="#913500"/>
+    <path d="M209 296Q240 286 271 296V311C271 319 209 319 209 311Z" fill="url(#gold)" stroke="#fec345" stroke-width="2"/>
+    <path d="M211 311Q240 318 269 311" stroke="#ffef84" stroke-width="2" fill="none"/>
+    <ellipse cx="240" cy="295" rx="37" ry="10" fill="url(#gold)" stroke="#fff286" stroke-width="2"/>
+    <g fill="url(#ornament)">
+      <use xlink:href="#star" transform="translate(195 441) scale(.25)"/>
+      <use xlink:href="#star" transform="translate(240 441) scale(.36)"/>
+      <use xlink:href="#star" transform="translate(285 441) scale(.25)"/>
+    </g>
+  </g>
+  <!-- Polished bowl: curved reflections follow the flare at the lip. -->
+  <use xlink:href="#shell" fill="url(#bowl)" stroke="#fff196" stroke-width="2"/>
+  <g clip-path="url(#shellMask)">
+    <use xlink:href="#shell" fill="url(#sky)"/>
+    <path d="M107 44Q126 217 188 245Q149 210 149 64Z" fill="#9f3b03" opacity=".53"/>
+    <path d="M140 50Q138 226 220 268Q176 221 202 57Z" fill="url(#shine)"/>
+    <path d="M124 78Q131 168 154 202Q143 182 135 80Z" fill="#ffe56a"/>
+    <path d="M371 53C359 183 329 222 275 259Q312 222 301 59Z" fill="#7d2800" opacity=".51"/>
+    <path d="M368 62C357 167 337 226 288 257Q338 219 346 72Z" fill="url(#ornament)"/>
+    <path d="M369 61Q357 187 326 215Q349 180 360 64" fill="url(#shine)"/>
+    <path d="M104 193Q232 264 372 192V304H104Z" fill="url(#gold)"/>
+    <path d="M120 203Q240 274 360 203Q240 292 120 203" fill="url(#inner)" opacity=".8"/>
+    <path d="M127 218Q240 281 353 218Q240 284 127 218" fill="#fff69e"/>
+    <path d="M142 229Q240 304 338 229V308H142Z" fill="url(#inner)" opacity=".45"/>
+    <path d="M146 230Q207 281 240 304Q167 275 146 230" fill="#fff291"/>
+    <path d="M330 230Q278 270 251 299Q299 271 330 230" fill="#ffba11"/>
+    <path d="M104 37Q240 78 376 37L367 71Q240 103 113 71Z" fill="url(#gold)"/>
+    <path d="M108 62Q240 94 372 62M113 74Q240 108 367 74" stroke="#813502" stroke-width="3" fill="none"/>
+    <path d="M112 67Q240 99 368 67M113 78Q240 111 367 78" stroke="#fff19d" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M98 33C98 8 382 8 382 33V46C382 75 98 75 98 46Z" fill="url(#gold)" stroke="#ffdf53" stroke-width="2"/>
+  <ellipse cx="240" cy="33" rx="142" ry="20" fill="url(#ornament)" stroke="#fffbaf" stroke-width="2"/>
+  <ellipse cx="240" cy="33" rx="130" ry="13" fill="url(#inner)"/>
+  <path d="M113 36Q240 54 367 36Q240 60 113 36" fill="#fffecb"/>
+  <path d="M101 45Q119 60 232 66Q129 64 101 45Z" fill="#fff9b2"/>
+
+  <!-- Star badge -->
+  <g transform="translate(240 163)">
+    <circle r="69" cy="4" fill="#9c3c01" opacity=".62"/>
+    <circle r="68" fill="url(#ornament)" stroke="#ffed77" stroke-width="2"/>
+    <circle r="62" fill="url(#enamel)" stroke="#a34c0c" stroke-width="2"/>
+    <circle r="58" fill="none" stroke="#ffc447" stroke-width="1.2"/>
+    <g transform="translate(0 1)" stroke-linejoin="round">
+      <use xlink:href="#star" fill="url(#ornament)" stroke="#673409" stroke-width="4"/>
+      <path d="M0 -55L0 0 -15 -20M-52 -17L0 0 -24 8M0 0L32 45 0 26" fill="#fffbc3"/>
+      <path d="M0 0L0 -55 15 -20M0 0L-32 45 -24 8M0 0L52 -17 24 8" fill="#ee8801"/>
+      <path d="M0 0L-32 45 0 26M0 0L52 -17 15 -20" fill="#ffda26"/>
+      <path d="M0 0L32 45 24 8" fill="#b54b00"/>
+      <use xlink:href="#star" stroke="#fff084" stroke-width="1.3" fill="none"/>
+    </g>
+  </g>
+  <use xlink:href="#flare" transform="translate(159 50) rotate(12)"/>
+  <use xlink:href="#flare" transform="translate(378 34) scale(.67) rotate(9)"/>
+  <use xlink:href="#flare" transform="translate(292 120) scale(.55) rotate(-12)"/>
+  <use xlink:href="#flare" transform="translate(43 65) scale(.52)"/>
+  <use xlink:href="#flare" transform="translate(317 406) scale(.72) rotate(7)"/>
+  <use xlink:href="#flare" transform="translate(211 313) scale(.42)"/>
+</svg>

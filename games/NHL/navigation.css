@@ -1,0 +1,189 @@
+/* Keep keyboard focus inside the full-height menu bar. */
+#cupHub #cupNav button:focus-visible{outline-offset:-3px}
+@media(forced-colors:none){
+  #cupHub #cupNav button[aria-current]:focus-visible{
+    outline:0;background:linear-gradient(transparent,#ffe1531c);
+  }
+  #cupHub #cupNav button[aria-current]:focus-visible::after{height:4px}
+}
+/* Sport links share the top bar, with a separate row on small phones. */
+:is(#sportNav,#squadSports){
+  display:flex;align-items:center;flex:none;gap:3px;padding:4px;
+  border-radius:12px;background:#020b1c99;box-shadow:inset 0 0 0 1px #a9cfff35;
+}
+:is(#sportNav,#squadSports) a{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  height:36px;padding:0 clamp(10px,1vw,16px);border-radius:8px;
+  color:var(--light);font:800 16px/1 var(--small);letter-spacing:.025em;
+  text-decoration:none;transition:color .15s,background-color .15s;
+}
+:is(#sportNav,#squadSports) svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+:is(#sportNav,#squadSports) a:hover{background:#ffffff1f;color:#fff}
+:is(#sportNav,#squadSports) a[aria-current]{color:#07172b;background:var(--yellow);box-shadow:inset 0 1px #fff5,0 2px 6px #0003}
+:is(#sportNav,#squadSports) a:focus-visible{outline:2px solid white;outline-offset:2px}
+#cupHub .cupBar #cupStage{position:static;transform:none;flex:1;white-space:normal}
+@media(min-width:761px) and (min-aspect-ratio:4/5),(max-height:560px) and (min-aspect-ratio:4/3){
+  #cupHub .cupBar #cupNav{position:static;transform:none;width:auto;gap:clamp(8px,1.6vw,26px)}
+  #cupHub .cupBar .cupShell{width:min(93%,1260px);gap:12px}
+  #cupHub .cupBar #cupNav button{font-size:clamp(16px,1.35vw,20px)}
+  #cupHub .cupBar .cupBrand div{font-size:clamp(19px,1.8vw,27px)}
+  #cupHub .cupBar .cupBrand svg{font-size:clamp(19px,2vw,30px)}
+  #cupHub:is([data-view=records],[data-view=end]) #cupNav{background:none;box-shadow:none;clip-path:none}
+}
+@media(max-width:1179px){
+  #cupHub .cupBar .cupShell{width:95%;gap:8px}
+  #cupHub .cupBar .cupTools{gap:7px}
+  #cupHub .cupBar .cupTools button{width:36px}
+  #cupHub .cupBar .cSubscribe{padding:8px;gap:6px;font-size:16px}
+  #cupHub .cupBar .cSubscribe small{display:none}
+  #cupHub .cupBar .cSubscribe svg{width:23px}
+  #sportNav a{padding:0 9px;gap:5px;height:33px;font-size:15px}
+  #sportNav svg{width:17px;height:17px}
+}
+@media(min-width:761px) and (max-width:975px) and (min-aspect-ratio:4/5),(max-height:560px) and (min-aspect-ratio:4/3) and (max-width:975px){
+  #cupHub .cupBar .cupShell{width:97%;gap:5px}
+  #cupHub .cupBar #cupNav{gap:6px}
+  #cupHub .cupBar #cupNav button{padding:0 4px;font-size:15px;gap:5px}
+  #cupHub .cupBar .cupBrand{gap:5px}
+  #cupHub .cupBar .cupBrand div{font-size:17px}
+  #cupHub .cupBar .cupBrand svg{font-size:16px}
+  #cupHub .cupBar .cupTools{gap:5px}
+  #cupHub .cupBar .cupTools button{width:31px;font-size:17px}
+  #cupHub .cupBar .cSubscribe{font-size:14px;padding:6px}
+  #cupHub .cupBar .cSubscribe svg{width:18px}
+  #sportNav a{padding:0 7px;gap:4px;height:30px;font-size:14px}
+  #sportNav svg{width:15px;height:15px}
+}
+@media(max-width:859px) and (min-width:761px) and (min-aspect-ratio:4/5),(max-height:560px) and (min-aspect-ratio:4/3) and (max-width:859px){
+  #cupHub #cupNav button svg{display:none}
+}
+@media(max-width:760px) and (max-height:560px) and (min-aspect-ratio:4/3){
+  #cupHub .cupBar .cupBrand svg,#sportNav svg{display:none}
+  #cupHub .cupBar .cupBrand div{font-size:14px}
+  #cupHub .cupBar #cupNav{gap:2px}
+  #cupHub .cupBar #cupNav button{font-size:14px;padding-inline:3px}
+  #cupHub .cupBar .cSubscribe{padding-inline:4px;gap:4px}
+  #cupHub .cupBar .cupTools{gap:4px}
+  #sportNav{gap:1px;padding:3px}
+  #sportNav a{padding:0 6px;font-size:13px}
+}
+@media(max-width:599px) and (min-height:561px),(max-width:599px) and (max-aspect-ratio:4/3),(max-width:559px){
+  #cupHub{--sportBar:40px}
+  #cupHub .cupBar{padding-top:var(--sportBar);height:calc(var(--bar) + var(--sportBar))}
+  #cupHub .cupBar .cupShell{width:94%;gap:5px}
+  #cupHub .cupBar .cupTools{gap:5px}
+  #cupHub .cupBar .cupTools button{width:31px}
+  #cupHub .cupBar .cSubscribe{font-size:14px;padding:6px;gap:4px}
+  #cupHub .cupBar .cSubscribe svg{width:19px}
+  #sportNav{
+    position:absolute;top:calc(-1 * var(--sportBar));left:0;right:0;
+    height:var(--sportBar);padding:5px 0 3px;border-radius:0;gap:6px;
+    background:transparent;box-shadow:none;
+  }
+  #sportNav a{flex:1;height:100%;padding:0;font-size:15px;gap:7px}
+  #sportNav a:not([aria-current]){background:#ffffff0f}
+  #sportNav a:not([aria-current]):hover{background:#ffffff20}
+  #cupHome,#cupMatch{min-height:calc(100dvh - var(--bar) - var(--sportBar))}
+  #cupHome .cupHero{padding-block:clamp(12px,2dvh,22px)}
+}
+@media(max-width:599px) and (max-height:720px) and (max-aspect-ratio:4/3){
+  #cupHub{--sportBar:36px}
+  #cupHome .cupHero{padding-block:6px}
+  #cupHome .cupArt{height:min(43vw,26dvh)}
+  #cupHome .modeRow button{height:clamp(42px,7.5dvh,52px)}
+  #cupHome .modeDock{padding-bottom:8px}
+}
+
+/* Keep the advance button under the pointer as the answer length changes. */
+#cupHub #cupNext:hover:not(:active){transform:none}
+/* A consistent exit from the game, including native modal dialogs. */
+.cupBar{position:sticky;top:0;z-index:5}
+#cupHub[data-view=home] #goHome,#cupHub:not([data-view=home]) .cupBrand{display:none}
+button.homeKey,#browseSports button.homeKey,#original #menuBack{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:39px;min-height:0;min-width:39px;padding:0 13px;
+  background:#0e2745;color:#f3f9ff;border:1px solid #6c9bbe88;border-radius:10px;
+  box-shadow:0 2px 9px #00112533;cursor:pointer;
+  font:700 17px/1 Barlow,'Arial Narrow',sans-serif;letter-spacing:0;pointer-events:auto;
+}
+button.homeKey svg{width:19px;height:19px;flex:none;color:var(--aqua,#8ae4ff)}
+button.homeKey:hover,#browseSports button.homeKey:hover,#original #menuBack:hover{background:#21527b;border-color:#9ae3ff}
+button.homeKey:focus-visible{outline:2px solid white;outline-offset:2px}
+dialog[open] button.homeKey{
+  position:fixed;left:max(12px,env(safe-area-inset-left));top:max(9px,env(safe-area-inset-top));z-index:80;
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  #cupHub:is([data-view=records],[data-view=end]) #cupNav{background:#06162d;box-shadow:0 0 0 6vw #06162d;clip-path:inset(0 -6vw 0)}
+  #cupHub[data-view=match] #goHome{padding:0;width:36px;height:35px;min-width:35px}
+  #cupHub[data-view=match] #goHome span{display:none}
+}
+@media(max-width:925px){
+  body dialog:is(#cupDialog,#playerCard,#browseSports,#world,#rules,#levels,#teamRoster)[open]:has(.homeKey){
+    top:max(49px,calc(40px + env(safe-area-inset-top)));bottom:0;
+    max-height:calc(100dvh - 64px - env(safe-area-inset-top));min-height:0;
+  }
+  dialog[open] button.homeKey,#browseSports[open] button.homeKey{height:34px;font-size:15px;left:3vw}
+}
+@media(max-height:560px){
+  #cupHub #goHome{height:32px;min-width:33px;padding-inline:8px}
+  #cupHub #goHome span{display:none}
+}
+#original .squadActions{display:flex;align-items:center;gap:8px;height:100%}
+#original .squadActions :is(#menuBack,#menuPlay){height:calc(100% - 6px);border-radius:6px;padding-inline:10px;font-size:15px}
+#original .squadActions svg{width:16px;height:16px}
+@media(max-width:560px){#original > div > span{display:none}}
+@media(max-width:360px){
+  #original .squadActions{gap:4px}
+  #original .squadActions :is(#menuBack,#menuPlay){padding-inline:6px;gap:4px}
+}
+#original>div{padding-inline:2vw}
+@media(max-width:375px){#original>div span{font-size:14px}}
+
+
+/* Keep YouTube accessible from the active view, including stacked dialogs. */
+dialog[open] > a.cSubscribe{
+  position:fixed;right:max(12px,env(safe-area-inset-right));top:max(9px,env(safe-area-inset-top));
+  z-index:80;background:#0e2745;height:39px;font-size:16px;padding:0 12px;
+}
+dialog[open] > a.cSubscribe:hover{background:#73304a}
+dialog[open] > .cSubscribe small,#original .cSubscribe small,#pitchButtons .cSubscribe small{display:none}
+dialog[open] > .cSubscribe svg,#original .cSubscribe svg,#pitchButtons .cSubscribe svg{width:22px}
+body:has(dialog:modal) :is(.cupTools,#pitchButtons) .cSubscribe{visibility:hidden}
+#original .cSubscribe,#pitchButtons .cSubscribe{padding:6px 9px;gap:6px;font-size:16px}
+#original > div{min-height:43px}
+@media(max-width:925px){
+  dialog[open] > a.cSubscribe{right:3vw;height:34px;font-size:15px}
+}
+@media(max-width:480px){
+  #pitchButtons{gap:6px}
+  #pitchButtons button,#pitchButtons .cSubscribe{padding-inline:8px;font-size:14px}
+}
+@media(max-width:360px){
+  #cupHub .cupBar .cSubscribe svg,#pitchButtons .cSubscribe svg{display:none}
+}
+
+/* Use the home sport links above the squad list, in their own row on phones. */
+#squadSports{
+  --yellow:#84eaff;--light:#c5d9ef;
+  left:50%;transform:translateX(-50%);padding:3px;
+}
+#squadSports a{height:31px;padding-inline:12px;font-size:15px}
+#squadSports svg{width:17px;height:17px}
+@media(max-width:660px){
+  #squadSports{width:min(94vw,400px)}
+  #squadSports a{flex:1;padding:0}
+  #squadSports a:not([aria-current]):not(:hover){background:#ffffff0f}
+}
+#original > div{position:relative}
+#original > div > span{margin-right:auto}
+#original #squadSports{position:absolute}
+@media(max-width:1100px){
+  #original > div > span{display:none}
+}
+@media(max-width:660px){
+  #original > div{height:82px;flex:none;padding-bottom:39px}
+  #original #squadSports{bottom:3px}
+}

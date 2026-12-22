@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04142f">
+  <title>Squad 2000 | Ultimate Edition</title>
+  <link rel="icon" href="assets/art/ball.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="squads.js"></script>
+  <script defer src="football.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="nations.js"></script><script defer src="archive.js"></script>
+  <script defer src="positions.js"></script>
+  <script defer src="football-names.js"></script>
+  <script defer src="fm27-data.js"></script>
+  <script defer src="fm27.js"></script>
+  <script defer src="rated-teams.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="ratings.js"></script>
+<script defer src="quiz-sound.js"></script>
+<script defer src="reveal-order.js"></script>
+<script defer src="fm-profiles.js"></script>
+<script defer src="archive-profiles.js"></script>
+<script defer src="player-data.js"></script>
+<script defer src="portraits/catalog.js"></script>
+<script defer src="portraits/client.js"></script>
+<script defer src="birthdays.js"></script>
+<script defer src="player-card.js"></script>
+<script defer src="fixtures.js"></script>
+<script defer src="game.js"></script>
+<script defer src="cup-rules.js"></script>
+<script defer src="questions.js"></script>
+  <script defer src="career.js"></script>
+  <script defer src="cup.js"></script>
+<link rel="stylesheet" href="controls.css"><script defer src="controls.js"></script><style>
+#gameLoad{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9999;background:radial-gradient(ellipse at center,#113558,#041025 70%);transition:opacity .22s ease,visibility .22s}
+#gameLoad.done{opacity:0;visibility:hidden}
+#gameLoad.inGame{background:radial-gradient(circle,#041327bb,transparent 58%)}
+.gameDial{display:grid;place-items:center;position:relative;width:104px;aspect-ratio:1;border-radius:50%;background:#07192fee;box-shadow:0 12px 42px #0006,inset 0 0 0 1px #ffffff26,inset 0 0 28px #175682}
+.gameDial::before,.gameDial::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 8%,var(--shine) 81%,white 84%,transparent 84.5%);mask:radial-gradient(closest-side,transparent 91%,#000 93%);animation:dialSpin .96s linear infinite}
+.gameDial::after{inset:9px;animation-direction:reverse;animation-duration:1.55s;opacity:.5;mask:radial-gradient(closest-side,transparent 94%,black 96%)}
+.gameDial svg{filter:drop-shadow(0 3px 7px #0008);width:46px;height:46px}
+@keyframes dialSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gameDial::before,.gameDial::after{animation:none}}
+</style><link rel="stylesheet" href="player-card.css">
+<link rel="stylesheet" href="cup.css">
+  <link rel="stylesheet" href="navigation.css">  <link rel="stylesheet" href="career.css">
+</head>
+<body><div id="gameLoad" role="status" aria-label="Loading FIFA" style="--shine:#ffe348"><div class="gameDial"><svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#eefaff"/><path fill="#0c2442" d="M32 18 45 27 40 42H24L19 27ZM27 5H37L32 10ZM4 29 9 19 13 27ZM60 29 55 19 51 27ZM10 49 18 48 22 58ZM54 49 46 48 42 58Z"/><path stroke="#0c2442" stroke-width="2.5" d="M32 8V23M10 26 22 28M54 26 42 28M16 52 25 40M48 52 39 40"/></svg></div></div>
+<script>
+(()=>{
+ const ring=document.getElementById('gameLoad');
+ let start=performance.now(),timer;
+ window.gameLoading=on=>{
+   clearTimeout(timer);
+   if(on){start=performance.now();ring.classList.remove('done');ring.classList.add('inGame')}
+   else timer=setTimeout(()=>ring.classList.add('done'),Math.max(0,480-(performance.now()-start)));
+ };
+ window.addEventListener('load',()=>gameLoading(false),{once:true});
+ setTimeout(()=>{if(!ring.classList.contains('inGame'))gameLoading(false)},8000);
+})();
+</script>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="kit-folds" x1="0" x2="1" y1="0" y2=".22">
+        <stop stop-color="#072857" stop-opacity=".32"/>
+        <stop offset=".24" stop-color="#072857" stop-opacity=".07"/>
+        <stop offset=".42" stop-color="#fff" stop-opacity=".24"/>
+        <stop offset=".63" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#032147" stop-opacity=".33"/>
+      </linearGradient>
+      <linearGradient id="kit-hem" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#052449" stop-opacity="0"/>
+        <stop offset="1" stop-color="#052449" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    <symbol id="football-shirt" viewBox="0 0 100 92">
+      <path fill="currentColor" stroke="#061d37" stroke-linejoin="round" stroke-width="3.8"
+        d="M37 4Q50 9 63 4L82 11Q86 13 88 17L97 37 79 46 74 37 76 85Q50 91 24 85L26 37 21 46 3 37 12 17Q14 13 18 11Z"/>
+      <path fill="url(#kit-folds)" d="M37 5Q50 10 63 5L82 12 87 17 96 36 79 44 73 34 75 84Q50 89 25 84L27 34 21 44 4 36 13 17 18 12Z"/>
+      <path fill="#0b345a" opacity=".16" d="M17 13L29 20 26 33 21 44 5 36ZM83 13L71 20 74 33 79 44 95 36Z"/>
+      <path fill="#0b2947" d="M18 11L38 4 40 9 22 15ZM82 11L62 4 60 9 78 15ZM5 31L24 40 21 46 3 37ZM95 31L76 40 79 46 97 37Z"/>
+      <path fill="#102f51" d="M35 4L39 3Q50 7 61 3L65 4Q64 14 50 20Q36 14 35 4"/>
+      <path fill="#486183" d="M40 6Q50 10 60 6Q59 10 50 14Q41 10 40 6"/>
+      <path fill="none" stroke="#fff" stroke-width="2" opacity=".85" d="M37 8Q39 14 50 18Q61 14 63 8M6 32L23 40M94 32L77 40"/>
+      <path fill="#07365d" opacity=".15" d="M27 34L35 46 29 44 33 81 25 84ZM73 34L65 46 71 44 66 80 75 84Z"/>
+      <path fill="url(#kit-hem)" d="M26 56L43 73 57 65 74 57 75 84Q50 89 25 84Z"/>
+      <path fill="#102f51" d="M25 81Q50 86 75 81V85Q50 90 25 85Z"/>
+      <path fill="#113762" d="M57 26H67V33Q67 37 62 39Q57 37 57 33Z"/>
+      <path fill="#ffd344" d="M59 28H65V32L59 35Z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1l4.3 9.8L31 12 23 19.5 25.3 30 16 24.5 6.7 30 9 19.5 1 12l10.7-1.2Z"/></symbol>
+    <symbol id="trophy" viewBox="0 0 32 32"><path d="M9 6H3c0 6 2 10 8 11M23 6h6c0 6-2 10-8 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 3h18c0 9-1 15-7.3 17.2V25H22l2 4H8l2-4h4.3v-4.8C8 18 7 12 7 3Z" fill="currentColor"/><path d="M11 6c0 3 .4 5.5 1.4 7" fill="none" stroke="#fffacb" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="sound-on" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h4l5-4v16l-5-4H3Q2 16 2 15V9Q2 8 3 8Z"/><path d="M15.5 8.5q3 3.5 0 7M18.5 5q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h4l5-4v16l-5-4H3Q2 16 2 15V9Q2 8 3 8Z"/><path d="m16 9 6 6m-6 0 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="timer-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="14" r="8.3"/><path d="M10 2h4m-2 0v3m6.5 3 2-2M12 14l3-4"/></g></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7S19 19 12 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.6c0-1.1 1.1-1.7 2-1.1l14.1 8.4a1.3 1.3 0 0 1 0 2.2L7 21.5c-.9.6-2 .1-2-1.1Z"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round" d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <main id="game" data-app="squad-2000-ultimate" data-stage="home">
+    <div class="scenery" aria-hidden="true"><div class="stadium"></div><div class="shade"></div></div>
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
+    <header class="hud">
+      <div class="classicCorner">
+        <button type="button" class="homeKey" id="classicBack" aria-label="Home" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 10.5 12 2.8l9.5 7.7M5 8.6V21h5v-7h4v7h5V8.6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span>Home</span></button>
+        <div class="score record05" aria-live="polite"><span class="win05" id="wins">W 0</span><span class="loss05" id="losses">L 0</span></div>
+      </div>
+      <div class="tools">
+        <button type="button" class="icon-btn" id="level" aria-label="Level, Average" title="Level" aria-haspopup="dialog" aria-controls="levels">
+          <span id="levelBars" aria-hidden="true"></span><span id="levelName">AVERAGE</span>
+        </button>
+        <button type="button" class="icon-btn" id="globe" aria-label="Filters, choose competitions or browse teams" title="Choose competitions or browse teams" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></g></svg>
+          <span>FILTERS</span>
+        </button>
+        <button class="icon-btn" id="pause" type="button" aria-label="Pause game" title="Pause game (P)" hidden><svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></button>
+        <button class="icon-btn" id="stopRound" type="button" aria-label="Stop game" title="Stop game" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></button>
+        <button class="icon-btn" id="audio" type="button" aria-label="Mute music" aria-pressed="true" title="Mute music"><svg><use href="#sound-on"/></svg></button>
+        <button class="icon-btn" id="help" type="button" aria-label="How to play" title="How to play"><span>?</span></button>
+      </div>
+    </header>
+    <div class="mast">
+      <div class="stars" aria-hidden="true"><i></i><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><i></i></div>
+      <h1 id="question"><span>WHO'S YOUR</span> <strong>SQUAD</strong> <span class="since">SINCE 2005?</span></h1>
+    </div>
+    <section class="hero" aria-label="Start a round">
+      <div class="glory" aria-hidden="true"><div class="halo"></div><div class="shadow"></div><img alt="" class="hero-ball" src="assets/art/ball.webp" fetchpriority="high"></div>
+      <div class="kickoff">
+        <button type="button" id="start" class="primary"><span><svg aria-hidden="true"><use href="#play"/></svg>SHOW ME</span></button>
+        <button id="browseNow" type="button">BROWSE TEAMS <span aria-hidden="true">→</span></button><p class="facts"><span>Since 2005</span><i></i><span>4 choices</span><i></i><span>No time limit</span></p>
+      </div>
+    </section>
+    <section class="match" aria-label="Squad quiz" hidden>
+      <div id="pitchBar" hidden><button id="pitchBack" aria-label="Back to teams">←</button><div><strong id="pitchName"></strong><span id="pitchInfo" role="status"></span></div><select id="pitchYear" aria-label="Team era"></select></div>
+      <div id="board">
+        <div id="field" aria-label="Football pitch">
+          <div class="grass" aria-hidden="true"></div>
+          <div class="goal top" aria-hidden="true"></div><div class="goal bottom" aria-hidden="true"></div>
+          <ol id="players" aria-label="Revealed players"></ol>
+          <svg class="pass" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-hidden="true"><path id="trail" d="M500 700L500 700"/></svg>
+          <div id="passBall" aria-hidden="true"></div>
+        </div>
+        <div id="options" role="group" aria-label="Answer choices"></div>
+        <div id="message" role="status" aria-atomic="true" hidden></div>
+      </div>
+      <div id="pitchButtons" hidden><button id="seeRoster">FULL ROSTER</button><button id="pitchHome">HOME</button><button type="button" id="pitchPlay">Play</button></div>
+      <div id="bottom">
+        <div class="prompt"><button type="button" id="review" disabled><svg aria-hidden="true"><use href="#eye"/></svg><span>SELECT A LETTER</span></button><div class="clock" role="timer" aria-label="Time remaining"><svg aria-hidden="true"><use href="#timer-icon"/></svg><span id="time">0:15</span></div></div>
+        <div id="progress" aria-hidden="true"></div>
+        <div id="result" hidden><img id="badge" alt=""><div><small id="outcome"></small><b id="team"></b><span id="era"></span></div></div>
+        <button type="button" class="primary" id="again" hidden><span><svg aria-hidden="true"><use href="#play"/></svg>SHOW ME</span></button>
+      </div>
+    </section>
+    <div class="sr" role="status" aria-live="polite" id="spoken"></div>
+    <dialog id="levels" aria-labelledby="levelTitle">
+      <button class="icon-btn" id="closeLevels" type="button" aria-label="Close levels"><svg><use href="#exit"/></svg></button>
+      <h2 id="levelTitle">Choose level</h2>
+      <div id="levelList"></div>
+    </dialog>
+    <dialog id="world" aria-labelledby="worldTitle">
+      <button class="icon-btn" id="closeWorld" type="button" aria-label="Close"><svg><use href="#exit"/></svg></button>
+      <h2 id="worldTitle">Squad archive</h2>
+      <p id="coverage"></p>
+      <div id="directory">
+        <label class="seasonLabel">ERA<select id="campaign" aria-label="Quiz era"></select></label>
+        <div class="tabs" role="group" aria-label="Football directory">
+          <button id="pools" type="button" aria-pressed="true">Choose a pool</button>
+          <button id="clubs" type="button" aria-pressed="false">Browse teams</button>
+        </div>
+        <label class="finder"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></g></svg><input id="search" type="search" autocomplete="off" placeholder="Find a competition or team" aria-label="Find a competition or team"></label>
+        <div id="worldList"></div>
+      </div>
+      <div id="roster" hidden>
+        <button type="button" id="backToList">&#8592; All teams</button>
+        <h3 id="clubName"></h3>
+        <p id="clubInfo"></p>
+        <div id="squadList" aria-live="polite"></div>
+      </div>
+      <p id="feedStatus" role="status"></p>
+    </dialog>
+    <dialog id="rules" aria-labelledby="rules-title">
+      <button class="icon-btn" id="close" type="button" aria-label="Close instructions"><svg><use href="#exit"/></svg></button>
+      <h2 id="rules-title">How to play</h2>
+      <ol><li>Remember the four squads and their letters. You have 4 seconds.</li>
+      <li>Watch the goalkeeper appear first, then the defence, midfield and forwards. Pick A, B, C or D as soon as you know the answer.</li>
+      <li>Take as long as you need. After three wrong guesses, the answer is revealed.</li></ol>
+      <p>Tap <b>SELECT A LETTER</b> to see the choices again. Music plays during the round. </p>
+      <p>Open <b>All Squads</b> to browse the highest-rated players by position for each era. Only complete lineups appear in the quiz.</p>
+      <button class="primary" id="gotIt" type="button"><span>GOT IT</span></button>
+      <button type="button" id="changeLevel">CHANGE LEVEL</button><button id="stopPaused" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>STOP GAME</button>
+    </dialog>
+  </main>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cup-crest" viewBox="0 0 56 62">
+      <path fill="#ffe063" d="M28 1 54 10V30Q54 48 28 61Q2 48 2 30V10Z"/>
+      <path fill="#051931" d="M28 5 50 13V30Q50 46 28 57Q6 46 6 30V13Z"/>
+      <path fill="#1bb7ec" d="M10 16 28 9V52Q10 42 10 30Z"/><path fill="#0972b7" d="M46 16 28 9V52Q46 42 46 30Z"/>
+      <circle cx="28" cy="30" r="15" fill="#f8fbff" stroke="#061837" stroke-width="2"/>
+      <path fill="#061837" d="M28 23 35 28 32 36H24L21 28ZM22 16H34L28 20ZM13 26 18 20 18 28ZM43 26 38 20 38 28ZM16 38 21 37 22 44ZM40 38 35 37 34 44Z"/>
+      <path fill="none" stroke="#061837" stroke-width="1.6" d="M28 18V24M16 26 23 29M40 26 33 29M21 39 25 34M35 39 31 34"/>
+    </symbol>
+    <symbol id="c-trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-5 2h10m-8-1 3-2 3 2"/></symbol>
+    <symbol id="c-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+    <symbol id="c-fire" viewBox="0 0 24 24"><path d="M10 2c1 6-8 10-5 16 3 6 14 5 15-3 0-4-2-6-3-7 0 2-1 3-2 3 1-4-2-8-5-9ZM12 13q-6 7 0 8 5-1 0-8Z"/></symbol>
+    <symbol id="c-kit" viewBox="0 0 24 24"><path d="M8 3q4 5 8 0l4 2 3 5-4 2-2-2v11H7V10l-2 2-4-2 3-5Z"/></symbol>
+    <symbol id="c-signal" viewBox="0 0 24 24"><path stroke-width="3.6" stroke-linecap="butt" d="M4 20v-5m5 5V11m5 9V7m5 13V3"/></symbol>
+    <symbol id="c-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="c-stats" viewBox="0 0 24 24"><path d="M3 20V10h6v10Zm6 0V4h6v16Zm6 0v-7h6v7Z"/></symbol>
+    <symbol id="c-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m4-9 1-1"/></symbol>
+    <symbol id="c-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></symbol>
+  </svg>
+  <main id="cupHub">
+    <header class="cupBar">
+      <div class="cupShell">
+        <button class="homeKey" id="goHome" type="button" title="Home" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 10.5 12 2.8l9.5 7.7M5 8.6V21h5v-7h4v7h5V8.6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span>Home</span></button>
+        <div class="cupBrand"><svg><use href="#cup-crest"/></svg><div>SQUAD <em>2000</em><small>ULTIMATE EDITION</small></div></div>
+        <nav id="sportNav" aria-label="Sport">
+          <a href="../FIFA/index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5L15 16H9l-1.8-5.5z" fill="currentColor"/><path d="M12 7V4m4.8 6.5L20 9M15 16l2.2 3M9 16l-2.2 3m.4-8.5L4 9M9 2.5 12 4l3-1.5M2 11l2-2V6m18 5-2-2V6M5 19h2l2 2m6 0 2-2h2"/></svg>FIFA</a>
+          <a href="../NHL/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(-19 12 12)"><ellipse cx="12" cy="9" rx="10" ry="4.7"/><path d="M2 9v6c0 2.6 4.5 4.7 10 4.7s10-2.1 10-4.7V9M6 13v3m3-2.4v3.2m3-3.1v3.2m3-3.3v3.2m3-3.8v3"/></g></svg>NHL</a>
+          <a href="../NBA/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M3.4 7a10 10 0 0 1 13.6 13.6M7 3.4a10 10 0 0 0 13.6 13.6M5 5l14 14M5 19 19 5"/></svg>NBA</a>
+        </nav>
+        <script>
+          document.querySelector('#sportNav [aria-current]').addEventListener('click', event => {
+            event.preventDefault();
+            if (document.getElementById('cupHub').dataset.view !== 'home') document.getElementById('goHome').click();
+          });
+        </script>
+        <nav id="cupNav" aria-label="Game">
+          <button id="cupBrowse" aria-current="page"><svg class="ci"><use href="#c-kit"/></svg>All Squads</button>
+          <button id="cupPlay"><svg><use href="#play"/></svg>Play</button>
+          <button id="cupRecords"><svg class="ci"><use href="#c-stats"/></svg>Records</button>
+        </nav>
+        <div id="cupStage" hidden></div>
+        <div class="cupTools">
+          <a class="cSubscribe" href="https://www.youtube.com/channel/UCAC3-d9xkkivdGzKZeNV4QQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer" title="Subscribe to @lineups10 on YouTube" aria-label="Subscribe to @lineups10 on YouTube (opens in new tab)"><svg aria-hidden="true" viewBox="0 0 32 24"><rect x="0" y="1" width="32" height="22" rx="6" fill="#ff1630"/><path fill="#fff" d="M13 6.8v10.4L22 12Z"/></svg><span>Subscribe<small>@lineups10</small></span></a>
+          <button id="cupSound" aria-label="Mute sound"><svg><use href="#sound-on"/></svg></button>
+          <button id="cupGuide" aria-label="How to play" title="How to play"><svg class="ci"><use href="#c-help"/></svg></button>
+          <button id="cupPause" hidden aria-label="Pause or leave match" title="Pause (P)"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <section id="cupHome" class="cupShell" aria-label="Choose a game">
+      <div class="cupHero">
+        <div class="cupIntro">
+          <div class="cupTag" id="cupTag"></div>
+          <h2 id="cupTitle"></h2>
+          <p id="cupSummary"></p>
+          <div class="cupActions">
+            <button id="kickCup" class="goldAction"><span></span><svg class="ci"><use href="#c-arrow"/></svg></button>
+            <button id="cupLevel" class="blueAction"><svg class="ci"><use href="#c-signal"/></svg><span></span><svg class="ci" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="cupArt" aria-hidden="true">
+          <div class="cupShine"></div>
+          <div id="cupFlecks"></div>
+          <img id="cupImage" src="assets/art/cup.svg" alt="">
+        </div>
+      </div>
+      <div class="modeDock">
+        <div class="dockLabel">Game mode</div>
+        <div class="modeRow" role="group" aria-label="Game mode">
+          <button data-mode="career"><svg class="ci" viewBox="0 0 24 24"><path d="M3 4.5 12 2l9 2.5V11q0 6-9 11-9-5-9-11Z"/><path d="m12 6 1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L7 9.7l3.4-.5Z"/></svg><span>Career<small>League &amp; playoffs</small></span></button>
+          <button data-mode="cup"><svg class="ci"><use href="#c-trophy"/></svg><span>Cup run<small>7 matches</small></span></button>
+        </div>
+      </div>
+    </section>
+    <section id="cupMatch" class="cupShell" aria-label="Match" hidden>
+      <div class="cupLeft">
+        <div id="cupTrack"></div>
+        <div id="cupPitch" aria-label="Squad formation">
+          <div class="cupLines"><i></i><i></i><i></i></div>
+          <div id="cupPlayers"></div>
+        </div>
+        <div id="cupHint" aria-live="polite"></div>
+      </div>
+      <div class="cupRight">
+        <div class="cupBoard"><div><small>Score</small><b id="cupScore"></b></div><div><small>Streak</small><b id="cupStreak"></b></div><div><small id="cupMeter"></small><b id="cupStatus"></b></div></div>
+        <div id="cupQuiz">
+          <div class="timeLine"><div class="cupClock"><svg class="ci"><use href="#c-watch"/></svg><b id="cupSeconds"></b></div><div class="cupRail"><i id="cupTime"></i></div><b id="cupPoints"></b></div>
+          <div class="cupTag" id="cupEra"></div>
+          <h2 id="cupQuestion" tabindex="-1"></h2>
+          <div id="cupAnswers"></div>
+        </div>
+        <div id="cupResult" hidden aria-live="polite">
+          <div class="cupTag" id="cupResultTag"></div>
+          <h2 id="cupAnswer"></h2>
+          <p id="cupReview"></p>
+          <div id="cupNotice"></div>
+          <button class="goldAction" id="cupNext"><span></span><svg class="ci"><use href="#c-arrow"/></svg></button>
+          <button class="textAction" id="saveQuit">Save &amp; exit</button>
+        </div>
+      </div>
+    </section>
+    <section id="career" class="cupShell" hidden></section>
+    <section id="cupBook" class="cupShell" hidden></section>
+    <div id="cupWarning" hidden role="status">Storage unavailable. Progress lasts only in this tab.</div>
+  </main>
+  <dialog id="cupDialog" aria-labelledby="cupDialogTitle">
+    <button id="cupClose" aria-label="Close"><svg><use href="#exit"/></svg></button>
+    <h2 id="cupDialogTitle"></h2>
+    <div id="cupBody"></div>
+  </dialog>
+<script>
+  // Native dialogs make the header inert. Give each open view its own working link.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const subscribe=document.querySelector('.cupTools .cSubscribe');
+    for(const view of document.querySelectorAll('dialog, #pitchButtons, #original > div')){
+      view.append(subscribe.cloneNode(true));
+    }
+  },{once:true});
+</script>
+</body>
+</html>
+

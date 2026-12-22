@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 500" width="480" height="500">
+  <title>Golden basketball championship trophy</title>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff"/><stop offset=".25" stop-color="#fff5b1" stop-opacity=".69"/>
+      <stop offset=".5" stop-color="#ffce48" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffaa2d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="flare">
+      <circle r="34" fill="url(#halo)"/>
+      <path d="M-29 0 Q-3 -1 -2 -3 L0 -36 2 -3 Q3 -1 29 0 Q3 1 2 3 L0 36 -2 3 Q-3 1 -29 0" fill="white"/>
+      <path d="M-13 -13 0 -2 13 -13 2 0 13 13 0 2 -13 13 -2 0Z" fill="#fff" opacity=".78"/>
+    </g>
+    <linearGradient id="gold">
+      <stop stop-color="#fff6a2"/><stop offset=".026" stop-color="#f6ac25"/>
+      <stop offset=".083" stop-color="#983e04"/><stop offset=".154" stop-color="#ffa70d"/>
+      <stop offset=".247" stop-color="#ffdf54"/><stop offset=".322" stop-color="#fff8ac"/>
+      <stop offset=".42" stop-color="#ffc22a"/><stop offset=".607" stop-color="#e78b0d"/>
+      <stop offset=".73" stop-color="#9f4407"/><stop offset=".827" stop-color="#6a2507"/>
+      <stop offset=".89" stop-color="#ef9110"/><stop offset=".96" stop-color="#ffdf64"/>
+      <stop offset="1" stop-color="#ffefad"/>
+    </linearGradient>
+    <radialGradient id="globe" cx=".33" cy=".23" r=".81">
+      <stop stop-color="#fffed0"/><stop offset=".089" stop-color="#fff48d"/>
+      <stop offset=".22" stop-color="#ffdb32"/><stop offset=".39" stop-color="#ff9700"/>
+      <stop offset=".56" stop-color="#ffcd1f"/><stop offset=".68" stop-color="#e86a00"/>
+      <stop offset=".8" stop-color="#742004"/><stop offset=".89" stop-color="#421001"/>
+      <stop offset=".95" stop-color="#a33903"/><stop offset="1" stop-color="#ffbb16"/>
+    </radialGradient>
+    <radialGradient id="edge">
+      <stop offset=".67" stop-color="#ff9704" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#ffac00" stop-opacity=".06"/>
+      <stop offset=".96" stop-color="#ff9d00" stop-opacity=".3"/>
+      <stop offset=".985" stop-color="#ffdc48" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#fffbad"/>
+    </radialGradient>
+    <radialGradient id="hot">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#fffddb" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#fffccd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="raking" x1=".02" y1=".16" x2=".82" y2=".71">
+      <stop stop-color="#fffbd9"/><stop offset=".24" stop-color="#ffe94c"/>
+      <stop offset=".71" stop-color="#ff9613"/><stop offset="1" stop-color="#ffc600"/>
+    </linearGradient>
+    <linearGradient id="ramp" x1=".32" y1=".19" x2=".81" y2=".71">
+      <stop stop-color="#ffcf26"/><stop offset=".34" stop-color="#7d2601"/>
+      <stop offset=".43" stop-color="#fc970b"/><stop offset=".54" stop-color="#fff9b4"/>
+      <stop offset=".61" stop-color="#ffce36"/><stop offset=".79" stop-color="#ed7f00"/>
+      <stop offset=".88" stop-color="#8d3501"/><stop offset="1" stop-color="#ffd834"/>
+    </linearGradient>
+    <linearGradient id="black">
+      <stop stop-color="#141f32"/><stop offset=".06" stop-color="#020611"/>
+      <stop offset=".17" stop-color="#243754"/><stop offset=".23" stop-color="#466086"/>
+      <stop offset=".32" stop-color="#1e2f46"/><stop offset=".51" stop-color="#0b1222"/>
+      <stop offset=".72" stop-color="#010410"/><stop offset=".93" stop-color="#1a2944"/>
+      <stop offset="1" stop-color="#030714"/>
+    </linearGradient>
+    <linearGradient id="groove" x2=".59" y2=".6">
+      <stop stop-color="#812c02"/><stop offset=".39" stop-color="#9a3c00"/>
+      <stop offset=".69" stop-color="#421202"/><stop offset="1" stop-color="#270c03"/>
+    </linearGradient>
+    <clipPath id="sphere"><circle r="146"/></clipPath>
+    <path id="seams" d="M-149 1C-62 47 65 49 149 1M1 -149C54 -84 58 86 1 149M-95 -116C-30 -68 -35 57 -92 120M108 -106C61 -64 66 71 111 104"/>
+    <path id="star" d="M0 -15L4 -5L15 -4L7 3L9 13L0 7L-9 13L-7 3L-15 -4L-4 -5Z"/>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cy="1.2" cx="1.2" r=".86" fill="#fffdb2"/>
+      <circle cy="2" cx="1.2" r="1" fill="#ac4500"/>
+      <circle cy="3.6" cx="3.6" r=".86" fill="#fffdb2"/>
+      <circle cy="4.4" cx="3.6" r="1" fill="#ac4500"/>
+    </pattern>
+  </defs>
+
+  <!-- Elliptical championship foot -->
+  <path d="M100 438C100 404 389 404 389 438V467C389 500 100 500 100 467Z" fill="url(#gold)" stroke="#ffe884" stroke-width="2"/>
+  <path d="M101 440C101 474 388 474 388 440V461C388 493 101 493 101 461Z" fill="url(#black)"/>
+  <path d="M101 461C101 493 388 493 388 461V465C388 497 101 497 101 465Z" fill="url(#gold)"/>
+  <ellipse cx="244.5" cy="437" rx="144" ry="25" fill="url(#raking)" stroke="#ffed8e" stroke-width="2"/>
+  <path d="M109 389V434C109 463 380 463 380 434V389Z" fill="url(#black)" stroke="#ffc434" stroke-width="2"/>
+  <path d="M110 401C110 429 379 429 379 401V404C379 433 110 433 110 404Z" fill="url(#gold)"/>
+  <path d="M110 429C110 457 379 457 379 429V432C379 460 110 460 110 432Z" fill="url(#gold)"/>
+  <g fill="url(#raking)">
+    <use xlink:href="#star" transform="translate(244 437)"/>
+    <use xlink:href="#star" transform="translate(207 436) scale(.76)"/>
+    <use xlink:href="#star" transform="translate(281 436) scale(.76)"/>
+    <path d="M132 420Q151 427 188 430L189 437Q150 433 132 420M357 420Q338 427 301 430L300 437Q339 433 357 420Z"/>
+  </g>
+  <path d="M108 384V393C108 423 381 423 381 393V384Z" fill="url(#gold)" stroke="#ffdc66" stroke-width="2"/>
+  <ellipse cx="245" cy="384" rx="136" ry="24" fill="url(#raking)" stroke="#fff39b" stroke-width="2"/>
+  <ellipse cx="245" cy="383" rx="122" ry="19" fill="url(#black)"/>
+
+  <!-- Two facets of a rising, offset golden fin -->
+  <path d="M133 384Q193 340 192 255L331 143L395 103C397 165 359 218 329 258Q291 328 365 384Q301 416 133 384Z" fill="url(#gold)" stroke="#ffbe19" stroke-width="2.6"/>
+  <path d="M133 384C224 347 263 278 333 224Q268 342 365 384Q299 410 133 384Z" fill="url(#gold)"/>
+  <path d="M133 384Q199 337 233 259L369 128Q284 267 231 393Z" fill="url(#black)"/>
+  <path d="M142 385Q227 351 288 257Q252 351 198 390Z" fill="url(#raking)"/>
+  <path d="M135 384C270 311 305 212 333 123L395 103Q396 233 209 392Z" fill="url(#ramp)" stroke="#fff182" stroke-width="2"/>
+  <path d="M392 119Q347 258 216 388Q379 245 392 119" fill="#fff8aa"/>
+  <path d="M208 390Q321 285 346 165Q284 322 155 385Z" fill="#ffec7b"/>
+  <path d="M264 393Q299 324 329 260Q295 335 347 386Z" fill="url(#gold)" opacity=".87"/>
+  <path d="M314 303Q299 348 335 388L318 390Q300 343 314 303" fill="#fff38b"/>
+
+  <!-- Curved panel grooves and reflected arena lights on a gold ball -->
+  <g transform="translate(212 162)">
+    <circle r="146" fill="url(#globe)" stroke="#ffdc41" stroke-width="3"/>
+    <g clip-path="url(#sphere)">
+      <path d="M-145 -17Q-6 85 145 -15Q128 91 6 97Q-113 101 -145 -17Z" fill="#dc5302" opacity=".44"/>
+      <path d="M-144 -21Q0 70 146 -25Q-2 89 -144 -21Z" fill="#fff273" opacity=".61"/>
+      <path d="M-139 26Q-54 125 135 28Q99 111 -12 104Q-107 95 -139 26Z" fill="url(#groove)" opacity=".43"/>
+      <path d="M-125 51Q-13 153 120 58Q-9 166 -125 51Z" fill="#ffbf00" opacity=".88"/>
+      <ellipse cx="-49" cy="-78" rx="96" ry="62" fill="url(#hot)" transform="rotate(-29 -49 -78)"/>
+      <path d="M-141 -10Q-120 -103 -35 -131Q-114 -91 -141 -10Z" fill="#ffffe2"/>
+      <path d="M-131 -17Q-102 -97 -13 -122Q-100 -88 -131 -17Z" fill="#fff"/>
+      <path d="M38 -134Q126 -91 138 19Q144 -94 38 -134Z" fill="#fff589" opacity=".89"/>
+      <path d="M64 -111Q127 -46 118 22Q137 -61 64 -111Z" fill="#fff287" opacity=".66"/>
+      <path d="M-141 -4Q-135 104 -38 128Q-140 84 -141 -4Z" fill="#ffec52"/>
+      <path d="M49 133Q121 101 135 25Q132 100 49 133Z" fill="#ffd100"/>
+      <circle r="146" fill="url(#grain)" opacity=".19"/>
+      <g transform="rotate(-32)" fill="none">
+        <use xlink:href="#seams" stroke="url(#raking)" stroke-width="10" transform="translate(0 1.4)"/>
+        <use xlink:href="#seams" stroke="url(#groove)" stroke-width="8"/>
+        <use xlink:href="#seams" stroke="#2c0d00" stroke-width="3.3" opacity=".6"/>
+      </g>
+      <circle r="146" fill="url(#edge)"/>
+    </g>
+  </g>
+
+  <use xlink:href="#flare" transform="translate(124 72) rotate(11) scale(1.2)"/>
+  <use xlink:href="#flare" transform="translate(322 68) scale(.62)"/>
+  <use xlink:href="#flare" transform="translate(341 238) rotate(12) scale(.83)"/>
+  <use xlink:href="#flare" transform="translate(162 293) rotate(-10) scale(.47)"/>
+  <use xlink:href="#flare" transform="translate(146 402) scale(.79)"/>
+  <use xlink:href="#flare" transform="translate(361 477) rotate(-7) scale(.5)"/>
+</svg>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06192e">
+  <title>NHL IceQuiz | Ultimate Edition</title>
+  <link rel="icon" href="equipment.svg">
+  <link rel="stylesheet" href="cup.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="player-card.css">
+  <script defer src="data.js"></script>
+  <script defer src="ratings.js"></script>
+  <script defer src="arena.js"></script>
+  <script defer src="quiz-sound.js"></script>
+  <script defer src="reveal-order.js"></script>
+  <script defer src="player-data.js"></script>
+  <script defer src="portraits/catalog.js"></script>
+  <script defer src="portraits/client.js"></script>
+  <script defer src="birthdays.js"></script>
+<script defer src="player-card.js"></script>
+  <script defer src="fixtures.js"></script>
+  <script defer src="cup-rules.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="career.js"></script>
+  <script defer src="cup.js"></script>
+  <link rel="stylesheet" href="career.css">
+</head><body data-league="nhl">
+  <div id="rink" hidden><div id="players"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="sweater" x2="1" y2="0.28">
+   <stop stop-color="#123b6c"/><stop offset=".32" stop-color="#1465a2"/>
+   <stop offset=".67" stop-color="#0b467f"/><stop offset="1" stop-color="#062746"/>
+  </linearGradient>
+  <path id="cut" d="M40 5 Q50 9 60 5 L78 11 Q83 13 86 21 L99 59 L82 66 L74 44 L76 79 Q50 84 24 79 L26 44 L18 66 L1 59 L14 21 Q17 13 22 11 Z"/>
+  <clipPath id="cloth"><use href="#cut"/></clipPath>
+  <symbol id="jersey" viewBox="0 0 100 86">
+   <use href="#cut" fill="currentColor" stroke="#061c38" stroke-width="2" stroke-linejoin="round"/>
+   <g clip-path="url(#cloth)">
+    <path d="M0 0H100V30L74 18Q50 24 26 18L0 30Z" fill="#07254a"/>
+    <path d="M2 28L26 18Q50 24 74 18L98 28" fill="none" stroke="#69e7fa" stroke-width="2.6"/>
+    <path d="M26 19L22 81H29L28 41ZM74 19L78 81H71L72 41Z" fill="#041831" opacity=".45"/>
+    <path d="M0 38L25 48M75 48L100 38M22 62Q50 66 78 62" stroke="#f7fcff" stroke-width="5" fill="none"/>
+    <path d="M0 46L22 55M78 55L100 46M22 70Q50 74 78 70" stroke="#6ceafb" stroke-width="6" fill="none"/>
+    <path d="M20 78Q50 82 80 78M0 55L21 64M79 64L100 55" stroke="#061c38" stroke-width="6" fill="none"/>
+   </g>
+   <path d="M39 5Q50 10 61 5Q60 14 50 19Q40 14 39 5Z" fill="#020d22" stroke="#ecfbff" stroke-width="2.6"/>
+   <path d="M46 21L54 25M54 21L46 25" stroke="#c7f3ff" stroke-width="1.5"/>
+  </symbol>
+ </defs>
+</svg>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+<symbol id="sound-on" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h4l5-4v16l-5-4H3Q2 16 2 15V9Q2 8 3 8Z"/><path d="M15.5 8.5q3 3.5 0 7M18.5 5q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h4l5-4v16l-5-4H3Q2 16 2 15V9Q2 8 3 8Z"/><path d="m16 9 6 6m-6 0 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="timer-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="14" r="8.3"/><path d="M10 2h4m-2 0v3m6.5 3 2-2M12 14l3-4"/></g></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7S19 19 12 19 1.5 12 1.5 12Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.6c0-1.1 1.1-1.7 2-1.1l14.1 8.4a1.3 1.3 0 0 1 0 2.2L7 21.5c-.9.6-2 .1-2-1.1Z"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round" d="m5 5 14 14M19 5 5 19"/></symbol>
+  
+    <symbol id="cup-crest" viewBox="0 0 56 62">
+      <path fill="#90eeff" d="M28 1 54 10V30Q54 48 28 61Q2 48 2 30V10Z"/>
+      <path fill="#051931" d="M28 5 50 13V30Q50 46 28 57Q6 46 6 30V13Z"/>
+      <path fill="#1bb7ec" d="M10 16 28 9V52Q10 42 10 30Z"/><path fill="#0972b7" d="M46 16 28 9V52Q46 42 46 30Z"/>
+      <svg viewBox="0 0 64 64" x="6" y="7" width="44" height="44"><g transform="rotate(-20 32 32)" stroke="#baf7ff" stroke-width="2.4"><path d="M6 22V39A26 12 0 0 0 58 39V22" fill="#15618c"/><ellipse cx="32" cy="22" rx="26" ry="12" fill="#071829"/><ellipse cx="32" cy="22" rx="18" ry="7" stroke="#3589ae"/></g></svg>
+    </symbol>
+    <symbol id="c-trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-5 2h10m-8-1 3-2 3 2"/></symbol>
+    <symbol id="c-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+    <symbol id="c-fire" viewBox="0 0 24 24"><path d="M10 2c1 6-8 10-5 16 3 6 14 5 15-3 0-4-2-6-3-7 0 2-1 3-2 3 1-4-2-8-5-9ZM12 13q-6 7 0 8 5-1 0-8Z"/></symbol>
+    <symbol id="c-kit" viewBox="0 0 24 24"><path d="M8 3q4 5 8 0l4 2 3 5-4 2-2-2v11H7V10l-2 2-4-2 3-5Z"/></symbol>
+    <symbol id="c-signal" viewBox="0 0 24 24"><path stroke-width="3.6" stroke-linecap="butt" d="M4 20v-5m5 5V11m5 9V7m5 13V3"/></symbol>
+    <symbol id="c-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="c-stats" viewBox="0 0 24 24"><path d="M3 20V10h6v10Zm6 0V4h6v16Zm6 0v-7h6v7Z"/></symbol>
+    <symbol id="c-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m4-9 1-1"/></symbol>
+    <symbol id="c-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></symbol>
+  </svg>
+  <main id="cupHub">
+    <canvas id="arena" aria-hidden="true"></canvas>
+    <header class="cupBar">
+      <div class="cupShell">
+        <button class="homeKey" id="goHome" type="button" title="Home" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 10.5 12 2.8l9.5 7.7M5 8.6V21h5v-7h4v7h5V8.6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span>Home</span></button>
+        <div class="cupBrand"><svg><use href="#cup-crest"/></svg><div>NHL <em>ICEQUIZ</em><small>ULTIMATE EDITION</small></div></div>
+        <nav id="sportNav" aria-label="Sport">
+          <a href="../FIFA/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.8 3.5L15 16H9l-1.8-5.5z" fill="currentColor"/><path d="M12 7V4m4.8 6.5L20 9M15 16l2.2 3M9 16l-2.2 3m.4-8.5L4 9M9 2.5 12 4l3-1.5M2 11l2-2V6m18 5-2-2V6M5 19h2l2 2m6 0 2-2h2"/></svg>FIFA</a>
+          <a href="../NHL/index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(-19 12 12)"><ellipse cx="12" cy="9" rx="10" ry="4.7"/><path d="M2 9v6c0 2.6 4.5 4.7 10 4.7s10-2.1 10-4.7V9M6 13v3m3-2.4v3.2m3-3.1v3.2m3-3.3v3.2m3-3.8v3"/></g></svg>NHL</a>
+          <a href="../NBA/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M3.4 7a10 10 0 0 1 13.6 13.6M7 3.4a10 10 0 0 0 13.6 13.6M5 5l14 14M5 19 19 5"/></svg>NBA</a>
+        </nav>
+        <script>
+          document.querySelector('#sportNav [aria-current]').addEventListener('click', event => {
+            event.preventDefault();
+            if (document.getElementById('cupHub').dataset.view !== 'home') document.getElementById('goHome').click();
+          });
+        </script>
+        <nav id="cupNav" aria-label="Game">
+          <button id="cupBrowse" aria-current="page"><svg class="ci"><use href="#c-kit"/></svg>All Squads</button>
+          <button id="cupPlay"><svg><use href="#play"/></svg>Play</button>
+          <button id="cupRecords"><svg class="ci"><use href="#c-stats"/></svg>Records</button>
+        </nav>
+        <div id="cupStage" hidden></div>
+        <div class="cupTools">
+          <a class="cSubscribe" href="https://www.youtube.com/channel/UCAC3-d9xkkivdGzKZeNV4QQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer" title="Subscribe to @lineups10 on YouTube" aria-label="Subscribe to @lineups10 on YouTube (opens in new tab)"><svg aria-hidden="true" viewBox="0 0 32 24"><rect x="0" y="1" width="32" height="22" rx="6" fill="#ff1630"/><path fill="#fff" d="M13 6.8v10.4L22 12Z"/></svg><span>Subscribe<small>@lineups10</small></span></a>
+          <button id="cupSound" aria-label="Mute sound"><svg><use href="#sound-on"/></svg></button>
+          <button id="cupGuide" aria-label="How to play" title="How to play"><svg class="ci"><use href="#c-help"/></svg></button>
+          <button id="cupPause" hidden aria-label="Pause or leave match" title="Pause (P)"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <section id="cupHome" class="cupShell" aria-label="Choose a game">
+      <div class="cupHero">
+        <div class="cupIntro">
+          <div class="cupTag" id="cupTag"></div>
+          <h2 id="cupTitle"></h2>
+          <p id="cupSummary"></p>
+          <div class="cupActions">
+            <button id="kickCup" class="goldAction"><span></span><svg class="ci"><use href="#c-arrow"/></svg></button>
+            <button id="cupLevel" class="blueAction"><svg class="ci"><use href="#c-signal"/></svg><span></span><svg class="ci" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="cupArt" aria-hidden="true">
+          <div class="cupShine"></div>
+          <div id="cupFlecks"></div>
+          <img id="cupImage" src="cup.svg" alt="">
+        </div>
+      </div>
+      <div class="modeDock">
+        <div class="dockLabel">Game mode</div>
+        <div class="modeRow" role="group" aria-label="Game mode">
+          <button data-mode="career"><svg class="ci" viewBox="0 0 24 24"><path d="M3 4.5 12 2l9 2.5V11q0 6-9 11-9-5-9-11Z"/><path d="m12 6 1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L7 9.7l3.4-.5Z"/></svg><span>Career<small>League &amp; playoffs</small></span></button>
+          <button data-mode="cup"><svg class="ci"><use href="#c-trophy"/></svg><span>Cup run<small>7 games</small></span></button>
+        </div>
+      </div>
+    </section>
+    <section id="cupMatch" class="cupShell" aria-label="Match" hidden>
+      <div class="cupLeft">
+        <div id="cupTrack"></div>
+        <div id="cupPitch" aria-label="Hockey lineup">
+          <svg class="ice" viewBox="0 0 400 540" preserveAspectRatio="none" aria-hidden="true">
+<defs><pattern id="lines" width="39" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M3 2L7 69M20 20L21 43" stroke="#fff" stroke-width="1.5" opacity=".46"/></pattern>
+<g id="spot" fill="none" stroke="#dd6474" stroke-width="1.65"><circle r="51"/><circle r="5" fill="#e26376"/><path d="M-13-6h7v-7M13-6H6v-7M-13 6h7v7M13 6H6v7M-5-51v-6M5-51v-6M-5 51v6M5 51v6"/></g>
+<g id="half"><path d="M0 45H400" stroke="#db6c80" stroke-width="2"/><path d="M172 45a28 28 0 0 0 56 0Z" fill="#91d2f9" stroke="#d05d71"/><path d="M180 45V31q20-9 40 0V45Z" stroke="#ce5569" stroke-width="3" fill="white"/><use href="#spot" x="88" y="110"/><use href="#spot" x="312" y="110"/><path d="M0 185H400" stroke="#3089cf" stroke-width="6"/><circle cx="88" cy="213" r="4" fill="#dc6c7b"/><circle cx="312" cy="213" r="4" fill="#dc6c7b"/></g></defs>
+<use href="#half"/><use href="#half" transform="rotate(180 200 270)"/><path d="M0 270H400" stroke="#df6475" stroke-width="4" stroke-dasharray="8 4"/><circle cx="200" cy="270" r="59" fill="none" stroke="#488ac7" stroke-width="2"/><circle cx="200" cy="270" r="5" fill="#488ac7"/><rect width="400" height="540" fill="url(#lines)"/></svg>
+          <div id="cupPlayers"></div>
+        </div>
+        <div id="cupHint" aria-live="polite"></div>
+      </div>
+      <div class="cupRight">
+        <div class="cupBoard"><div><small>Score</small><b id="cupScore"></b></div><div><small>Streak</small><b id="cupStreak"></b></div><div><small id="cupMeter"></small><b id="cupStatus"></b></div></div>
+        <div id="cupQuiz">
+          <div class="timeLine"><div class="cupClock"><svg class="ci"><use href="#c-watch"/></svg><b id="cupSeconds"></b></div><div class="cupRail"><i id="cupTime"></i></div><b id="cupPoints"></b></div>
+          <div class="cupTag" id="cupEra"></div>
+          <h2 id="cupQuestion" tabindex="-1"></h2>
+          <div id="cupAnswers"></div>
+        </div>
+        <div id="cupResult" hidden aria-live="polite">
+          <div class="cupTag" id="cupResultTag"></div>
+          <h2 id="cupAnswer"></h2>
+          <p id="cupReview"></p>
+          <div id="cupNotice"></div>
+          <button class="goldAction" id="cupNext"><span></span><svg class="ci"><use href="#c-arrow"/></svg></button>
+          <button class="textAction" id="saveQuit">Save &amp; exit</button>
+        </div>
+      </div>
+    </section>
+    <section id="career" class="cupShell" hidden></section>
+    <section id="cupBook" class="cupShell" hidden></section>
+    <div id="cupWarning" hidden role="status">Storage unavailable. Progress lasts only in this tab.</div>
+  </main>
+  <dialog id="cupDialog" aria-labelledby="cupDialogTitle">
+    <button id="cupClose" aria-label="Close"><svg><use href="#exit"/></svg></button>
+    <h2 id="cupDialogTitle"></h2>
+    <div id="cupBody"></div>
+  </dialog>
+<section id="original" hidden><div><nav class="squadActions" aria-label="Squad navigation"><button id="menuBack" class="homeKey" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 10.5 12 2.8l9.5 7.7M5 8.6V21h5v-7h4v7h5V8.6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span>Home</span></button><button id="menuPlay" type="button" class="homeKey"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></button></nav><span>NHL IceQuiz / All Squads</span></div></section>
+<script>
+  // Native dialogs make the header inert. Give each open view its own working link.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const subscribe=document.querySelector('.cupTools .cSubscribe');
+    for(const view of document.querySelectorAll('dialog, #pitchButtons, #original > div')){
+      view.append(subscribe.cloneNode(true));
+    }
+  },{once:true});
+</script>
+</body>
+</html>

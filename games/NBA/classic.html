@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060c19">
+  <title>WHO'S YOUR SQUAD SINCE 2005? | NBA STARTING FIVE</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="controls.css"><style>
+#gameLoad{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9999;background:radial-gradient(ellipse at center,#113558,#041025 70%);transition:opacity .22s ease,visibility .22s}
+#gameLoad.done{opacity:0;visibility:hidden}
+#gameLoad.inGame{background:radial-gradient(circle,#041327bb,transparent 58%)}
+.gameDial{display:grid;place-items:center;position:relative;width:104px;aspect-ratio:1;border-radius:50%;background:#07192fee;box-shadow:0 12px 42px #0006,inset 0 0 0 1px #ffffff26,inset 0 0 28px #175682}
+.gameDial::before,.gameDial::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 8%,var(--shine) 81%,white 84%,transparent 84.5%);mask:radial-gradient(closest-side,transparent 91%,#000 93%);animation:dialSpin .96s linear infinite}
+.gameDial::after{inset:9px;animation-direction:reverse;animation-duration:1.55s;opacity:.5;mask:radial-gradient(closest-side,transparent 94%,black 96%)}
+.gameDial svg{filter:drop-shadow(0 3px 7px #0008);width:46px;height:46px}
+@keyframes dialSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gameDial::before,.gameDial::after{animation:none}}
+</style><link rel="stylesheet" href="player-card.css"></head>
+<body><div id="gameLoad" role="status" aria-label="Loading NBA" style="--shine:#ffae55"><div class="gameDial"><svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#ff963e"/><g stroke="#431d14" stroke-width="3" transform="rotate(-32 32 32)"><path d="M4 32H60M32 4V60M15 10Q39 32 15 54M49 10Q25 32 49 54"/></g></svg></div></div>
+<script>
+(()=>{
+ const ring=document.getElementById('gameLoad');
+ let start=performance.now(),timer;
+ window.gameLoading=on=>{
+   clearTimeout(timer);
+   if(on){start=performance.now();ring.classList.remove('done');ring.classList.add('inGame')}
+   else timer=setTimeout(()=>ring.classList.add('done'),Math.max(0,480-(performance.now()-start)));
+ };
+ window.addEventListener('load',()=>gameLoading(false),{once:true});
+ setTimeout(()=>{if(!ring.classList.contains('inGame'))gameLoading(false)},8000);
+})();
+</script>
+<template id="jersey">
+  <svg class="jersey" viewBox="0 0 112 128" aria-hidden="true" focusable="false">
+    <path fill="#13273e" d="M35 4Q56 12 77 4L76 32H36Z"/>
+    <path fill="#faf9ef" stroke="#0b1d32" stroke-width="3" stroke-linejoin="round"
+      d="M36 4Q38 20 56 26Q74 20 76 4L94 9Q92 40 107 48L101 66L104 124Q56 128 8 124L11 66L5 48Q20 40 18 9Z"/>
+    <path fill="#e4e6e4" d="M10 123L13 64L24 55L30 104L25 82L35 124ZM102 123L99 64L88 55L80 109L89 88L82 125Z"/>
+    <path fill="#10243e" d="M6 49L16 41L22 58L18 101L17 124H9L12 66ZM106 49L96 41L90 58L94 101L95 124H103L100 66Z"/>
+    <g fill="none" stroke="#11273e" stroke-width="7">
+      <path d="M33 5Q36 23 56 29Q76 23 79 5M21 9Q23 39 7 50M91 9Q89 39 105 50"/>
+    </g>
+    <g fill="none" stroke="#efb443" stroke-width="2.5">
+      <path d="M33 5Q36 23 56 29Q76 23 79 5M21 9Q23 39 7 50M91 9Q89 39 105 50M20 60L15 123M92 60L97 123"/>
+    </g>
+    <path fill="#f3b33b" d="M56 36L58 40L63 41L59 44L60 48L56 46L52 48L53 44L49 41L54 40Z"/>
+    <text x="56" y="102" text-anchor="middle" fill="#10253e" stroke="#e6ac40"
+      stroke-width="2.5" paint-order="stroke"></text>
+    <path fill="#1b3047" d="M75 111H89V119H75Z"/>
+    <path stroke="#ffc453" stroke-width="2" d="M77 114H87"/>
+  </svg>
+</template>
+<main id="app" data-phase="idle">
+  <canvas id="arena" aria-hidden="true"></canvas>
+  <nav aria-label="Game controls">
+    <button id="filterButton" aria-expanded="false" aria-controls="filters">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      FILTERS
+    </button>
+    <button id="pause" disabled title="Pause" aria-label="Pause">
+      <svg viewBox="0 0 24 24"><path class="fill" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+    </button>
+    <button id="stop" disabled title="Stop" aria-label="Stop">
+      <svg viewBox="0 0 24 24"><rect class="fill" x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+    </button>
+  </nav>
+  <section class="screen">
+    <header>
+      <div class="stars" aria-hidden="true"><i></i>★ <b>★</b> ★<i></i></div>
+      <div class="title">
+        <div class="speed" aria-hidden="true"><i></i><canvas id="leftBall"></canvas></div>
+        <h1 id="question" aria-live="polite">WHO'S YOUR SQUAD SINCE 2005?</h1>
+        <div class="speed" aria-hidden="true"><i></i><canvas id="rightBall"></canvas></div>
+      </div>
+      <div class="era"><i></i><span id="season">SINCE 2005</span><i></i></div>
+      <div id="pitchBar">
+        <button type="button" id="pitchBack" aria-label="Back to teams" aria-haspopup="dialog">←</button>
+        <strong id="pitchName" aria-live="polite"></strong>
+        <select id="pitchYear" aria-label="Team era"></select>
+      </div>
+      <div class="banner">
+        <div class="stripes"></div>
+        <div class="ribbon">
+          <span id="roundLabel">TEAM #1</span>
+          <span id="result" aria-live="polite" hidden></span>
+        </div>
+        <div class="stripes"></div>
+      </div>
+    </header>
+    <section class="board" aria-label="Basketball court">
+      <div class="floor">
+        <canvas id="court" aria-hidden="true"></canvas>
+        <div id="players" aria-live="polite"></div>
+        <div id="feedback" role="status" hidden></div>
+      </div>
+      <div id="answers" role="group" aria-label="Team choices"></div>
+      <div class="action">
+        <button id="start"><span>SHOW ME</span>
+          <svg viewBox="0 0 36 24" aria-hidden="true"><path d="m6 2 10 10L6 22M19 2l10 10-10 10"/></svg>
+        </button>
+        <button id="seeRoster" aria-haspopup="dialog">FULL ROSTER</button>
+        <div id="rules">5 PLAYERS <i></i> 3 CHANCES <i></i> 1 TEAM</div>
+      </div>
+      <div id="paused" hidden><strong>PAUSED</strong><button id="resume">Resume</button></div>
+    </section>
+    <footer>
+      <div class="stars" id="ornament" aria-hidden="true"><i></i>★ <b>★</b> ★<i></i></div>
+      <div id="instruction" aria-live="polite"></div>
+      <div id="chances" hidden><div><i></i><i></i><i></i></div><span></span></div>
+    </footer>
+  </section>
+  <dialog id="filters" aria-labelledby="filterTitle">
+    <div class="topline"><h2 id="filterTitle">FILTERS</h2><button id="closeFilters" aria-label="Close filters">&#215;</button></div>
+    <label for="eraFilter">Era</label>
+    <select id="eraFilter"><option value="">All eras since 2005</option></select>
+    <label for="teamFilter">Team</label>
+    <select id="teamFilter"><option value="">All NBA teams</option></select>
+    <p>Pick a team to see its lineup on the court.</p>
+    <div class="filterActions"><button id="clearFilters">Reset filters</button><button id="applyFilters">Apply</button></div>
+  </dialog>
+</main>
+<script src="rosters.js"></script>
+<script src="ratings.js"></script>
+<script src="positions.js"></script>
+<script src="quiz.js"></script>
+<script src="arena.js"></script>
+<script src="court.js"></script>
+<script src="quiz-sound.js"></script>
+<script src="reveal-order.js"></script>
+<script src="player-data.js"></script>
+<script src="portraits/catalog.js"></script>
+<script src="portraits/client.js"></script>
+<script src="birthdays.js"></script>
+<script src="player-card.js"></script>
+<script src="app.js"></script>
+<script src="controls.js"></script><script src="classic-bridge.js"></script></body>
+</html>
+

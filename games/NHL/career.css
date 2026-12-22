@@ -1,0 +1,358 @@
+/* Ultimate Edition */
+#cupHub[data-selected=career] #cupImage{width:99%;height:96%}
+#cupHub .modeRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cupHub .modeRow button{padding-inline:8%;gap:clamp(9px,1.2vw,20px);font-size:clamp(18px,1.68vw,26px)}
+#cupHub .modeRow button small{font-size:clamp(13px,1.1vw,17px)}
+#cupHub .modeRow svg{flex-shrink:0}
+#cupHub .modeRow [data-mode=career]{--icon:#81f7bd}
+.cSubscribe{display:flex;align-items:center;gap:9px;background:#fff1;color:white;border:1px solid #fff3;border-radius:10px;padding:6px 14px;text-decoration:none;font:800 17px/1.05 var(--small)}
+.cSubscribe:hover,.cSubscribe:focus-visible{background:#73304a;border-color:#ff697a}
+.cSubscribe svg{width:29px;height:auto}
+.cSubscribe small{display:block;font-size:12px;color:#e1ecff;letter-spacing:.045em;margin-top:2px}
+@media(min-width:761px) and (max-width:1100px){
+  .cSubscribe{padding:8px;gap:6px;font-size:16px}
+  .cSubscribe small{display:none}
+  .cSubscribe svg{width:23px}
+  #cupNav{gap:16px}
+  .cupTools{gap:6px}
+  #cupHub .modeRow button{padding-inline:6%;gap:7px}
+  #cupHub .modeRow svg{font-size:1.3em}
+  #cupHub .modeRow [aria-pressed=true]:after{right:6px;top:6px}
+}
+@media(min-width:761px) and (max-width:950px) and (min-aspect-ratio:4/5){
+  #cupHub[data-view=home] #cupNav{position:static;transform:none;gap:10px}
+  .cupBar .cupShell{width:96%}
+  .cupTools button{width:34px}
+  .cupBrand div{font-size:19px}
+  .cupBrand svg{font-size:19px}
+  #cupNav button{font-size:16px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .cSubscribe{font-size:15px;padding:7px 9px;gap:6px}
+  .cSubscribe small{display:none}
+  .cSubscribe svg{width:24px}
+  #cupHub .modeRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cupHub .modeRow button{font-size:clamp(16px,4.7vw,21px);height:clamp(50px,8dvh,76px);gap:9px;padding-inline:7%}
+  #cupHub[data-view=career] #goHome{padding:0;width:36px;min-width:35px;height:35px}
+  #cupHub[data-view=career] #goHome span{display:none}
+  .cupBrand small{letter-spacing:.21em}
+}
+@media(max-width:409px){
+  .cupBar .cupShell{width:94%}
+  .cupBrand{gap:5px}.cupBrand div{font-size:17px}.cupBrand svg{font-size:16px}
+  .cupTools{gap:5px}.cupTools button{width:31px}
+  .cSubscribe{padding:6px;font-size:14px;gap:4px}.cSubscribe svg{width:19px}
+}
+@media(max-width:354px){
+  #cupHub[data-view=home] .cupBrand svg{display:none}
+  #cupHub .modeRow button{gap:5px;padding-inline:5%}
+}
+@media(max-height:560px) and (min-aspect-ratio:4/3){
+  #cupHub .modeRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cupHub .modeRow button{font-size:15px;padding-inline:6%;gap:6px;height:52px;grid-column:auto}
+  #cupHub .modeRow button small{font-size:11px}
+  #cupHub .modeRow svg{font-size:1.25em}
+  .cSubscribe{padding-block:4px}.cSubscribe small{display:none}
+}
+#career{--mint:#81f7bd;--soft:#c1d6ee;--glass:linear-gradient(115deg,#122e51ef,#071830ee);width:min(92%,1080px);padding:clamp(18px,3.9dvh,55px) 0 44px}
+#career h2,#career h3{font:400 clamp(30px,3vw,48px)/1.16 var(--display);margin:6px 0 0;text-transform:uppercase;text-wrap:balance}
+#career h3{font-size:clamp(26px,2.6vw,38px)}
+#career p,#career small{color:var(--soft);line-height:1.35}
+#career small{font-size:15px}
+#career p{margin:10px 0 0;font-size:clamp(16px,1.32vw,20px)}
+#career button{touch-action:manipulation}
+#career .goldAction{font-size:clamp(18px,1.56vw,23px);height:clamp(49px,6.7vh,64px);max-width:100%}
+#career .cButton{background:#193c63;border-radius:9px;padding:12px 17px;color:#ebf4ff;font-weight:800;line-height:1.2}
+#career .cButton:hover:enabled{background:#25578b}
+#career button:disabled:not(.cChoice){opacity:.55}
+#career .cLabel,#career .cEra{font:800 clamp(13px,1.08vw,17px)/1.2 var(--small);letter-spacing:.105em;text-transform:uppercase;color:var(--aqua)}
+#career .cHeader,#career .cTabs,#career .cConfirm,#career .cStart,#career .cPair,#career .cTeam{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#career .cArt{width:clamp(146px,20vw,234px);height:auto;filter:drop-shadow(0 10px 12px #0006)}
+#career .cTeam,#career .cPanel{border-radius:16px;background:var(--glass);border:1px solid var(--edge);box-shadow:0 12px 35px #020b2145}
+#career .cTeam:hover,#career .cChoice:enabled:hover{border-color:var(--aqua)}
+#career .cTeam[aria-pressed=true]{background:linear-gradient(155deg,#35486a,#15345c);color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow)}
+#career .cCrest{font:400 22px/1 var(--display);color:white;position:relative;display:inline-grid;vertical-align:middle;place-items:center;width:2.6em;height:2.85em;flex:none;background:linear-gradient(135deg,#fff,#88aedb);clip-path:polygon(50% 0,98% 13%,94% 69%,82% 83%,50% 100%,18% 83%,6% 69%,2% 13%)}
+#career .cCrest:before{content:"";position:absolute;inset:5%;clip-path:inherit;background:linear-gradient(145deg,#fff3,transparent 50%,#0006),linear-gradient(135deg,var(--club) 43%,var(--trim) 43% 61%,var(--club) 61%)}
+#career .cCrest b{position:relative;text-shadow:0 2px 3px #00101c;font-weight:400;padding:.13em 0 .19em;background:#0004;width:100%;text-align:center}
+#career .cHeader{justify-content:flex-start}
+#career .cMoney{margin-left:auto;color:var(--yellow);font:400 clamp(24px,2.3vw,36px)/1 var(--display);white-space:nowrap}
+#career .cMoney small{color:inherit}
+#career .cTabs{justify-content:flex-start;gap:26px;margin:16px 0 21px;border-bottom:1px solid var(--edge)}
+#career .cTab{padding:11px 4px;font-size:19px;color:var(--light);border-bottom:3px solid transparent}
+#career .cTab[aria-pressed=true]{border-color:var(--yellow);color:var(--yellow)}
+#career .cGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#career .cPanel{padding:clamp(18px,2.15vw,32px);min-width:0}
+#career .cScore{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center;margin:clamp(16px,3dvh,34px) auto}
+#career .cScore strong{display:block;margin-top:9px;text-wrap:balance;font-size:clamp(16px,1.4vw,21px)}
+#career .cScore>b{font:400 clamp(30px,3vw,44px)/1 var(--display);color:var(--yellow);white-space:nowrap}
+#career .cScore i{color:var(--light);font-style:normal}
+#career .cUpgrades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#career .cFixture,#career .cFinish,#career .cUpgrades section{display:flex;flex-direction:column}
+#career .cFixture .cScore{flex:1;width:100%}
+#career .cUpgrades p{margin-bottom:22px;flex:1}
+#career .cTable table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(14px,1.2vw,19px);margin-top:12px}
+#career .cTable :is(th,td){text-align:center;height:clamp(33px,4.55dvh,54px);padding:0 4px;white-space:nowrap}
+#career .cTable th:nth-child(2){text-align:left}
+#career .cTable .cCrest{font-size:9px;margin-right:9px}
+#career .cTable thead{color:var(--soft);font-size:.85em}
+#career .cTable tbody tr{border-bottom:1px solid #b2daff14}
+#career .cTable tbody tr[data-cutoff]{border-bottom:1px dashed #80efae88}
+#career .cTable tbody tr[data-qualified=true] td:first-child,#career .cLegend span:first-of-type{color:var(--mint)}
+#career .cTable td:last-child{font-weight:800}
+#career .cMine{color:var(--yellow);background:#ffdf5815}
+#career .cLegend{display:flex;gap:16px;margin-top:15px;color:var(--soft);font-size:14px}
+#career .cGame,#career .cHistory{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;align-items:center;gap:8px;padding:9px 6px;border-bottom:1px solid #fff2}
+#career .cHistory{text-align:left}
+#career .cGame b{color:var(--yellow)}
+#career .cUpgrades h3,#career .cGoals,#career .cGoals .cPair,#career .textAction{margin-top:18px}
+#career .cPips,#career .cGoals b,#career .cReport b{color:var(--yellow);white-space:nowrap}
+#career .cPips i{color:#87a4cb;font-style:normal}
+#career .cFinish,#career .cReport{text-align:center}
+#career .cFinish .cArt{margin:0 auto 18px;width:150px}
+#career .cFinish p:last-of-type{margin-bottom:18px}
+#career .cFinish .goldAction{margin-top:auto}
+#career .cReport{max-width:580px;margin:4vh auto 0}
+#career .cReport .cPair{padding:12px 0;border-top:1px solid var(--edge)}
+#career .cReport .goldAction{margin-top:16px;width:100%}
+#career .cPitch{max-width:780px;margin:auto}
+#career .cPitch>.cScore{margin:0 auto clamp(15px,2.4dvh,32px)}
+#career .cPitch .cScore>div{display:flex;align-items:center;gap:16px;justify-content:center}
+#career .cPitch .cScore>div:last-child{flex-direction:row-reverse}
+#career .cPitch .cScore strong{margin:0}
+#career .cPitch .cCrest{font-size:18px}
+#career .cSteps{display:flex;gap:5px}
+#career .cSteps i{width:22px;height:9px;transform:skew(-18deg);background:#355576}
+#career .cSteps .good{background:var(--mint)}
+#career .cSteps .bad{background:#ff856e}
+#career .cSteps .now{background:var(--yellow)}
+#career #cTime{font:400 23px/1 var(--display);min-width:38px;text-align:right}
+#career .cMeter{height:5px;margin:12px 0 20px;border-radius:8px;background:#ffffff1c;overflow:hidden}
+#career .cMeter i{display:block;background:var(--yellow);height:100%;transition:width .1s linear}
+#career .cMeter i.danger{background:#ff816b}
+#career .cPitch h2{font:800 clamp(23px,2.05vw,33px)/1.16 var(--small);text-transform:none;margin:6px 0 20px;min-height:2.3em}
+#career .cEra{color:var(--soft);font-size:14px}
+#career .cOptions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#career .cChoice{background:linear-gradient(120deg,#20456b,#132e54);border:1px solid var(--edge);display:flex;align-items:center;text-align:left;border-radius:12px;gap:13px;padding:11px;min-height:clamp(62px,8.2dvh,85px);font-size:clamp(19px,1.55vw,23px);overflow-wrap:anywhere}
+#career .cChoice b{display:grid;place-items:center;background:#020f2966;border-radius:8px;min-width:36px;height:36px;color:var(--aqua)}
+#career .cChoice.cRight{background:#115742;color:var(--mint);border-color:var(--mint)}
+#career .cChoice.cWrong{background:#752c3e;color:#ffd8d2;border-color:#ff8d86}
+#career .cTip{text-align:center;min-height:2.5em}
+#career .cFeedback{margin:18px auto;color:var(--mint);font-size:20px}
+#career .cFeedback.bad{color:#ff9f92}
+#career .cFeedback p{margin-top:4px}
+#career .cPitch .goldAction{width:100%}
+@media(max-width:970px){
+  #career .cTable .cCrest{display:none}
+  #career .cGrid{grid-template-columns:1fr 1.05fr;gap:12px}
+}
+@media(max-width:780px){
+  #career{max-width:600px}
+  #career .cGrid,#career .cUpgrades{grid-template-columns:1fr}
+  #career .cTabs{justify-content:space-between;gap:6px;margin:9px 0 14px}
+  #career .cTab{font-size:17px}
+  #career .cTable .cCrest{display:inline-grid}
+  #career .cPitch .cScore>div,#career .cPitch .cScore>div:last-child{flex-direction:column;gap:4px}
+  #career .cPitch .cScore strong{font-size:15px}
+  #career .cPitch .cCrest{font-size:14px}
+}
+@media(max-width:550px){
+  #career{padding-top:16px}
+  #career .cHeader h2{font-size:23px}
+  #career .cHeader .cCrest{font-size:17px}
+  #career .cLabel,#career .cEra{font-size:12px;letter-spacing:.07em}
+  #career .cPanel{padding:15px}
+  #career .goldAction{font-size:17px;gap:10px;padding-inline:17px}
+  #career .cTable .cCrest{display:none}
+  #career .cTable :is(th,td){padding:0 3px}
+  #career .cTable th:nth-child(2){white-space:normal}
+  #career .cSteps{gap:3px}
+  #career .cSteps i{width:11px;height:7px}
+  #career .cPitch h2{font-size:20px;min-height:0;margin-bottom:15px}
+  #career .cPitch .cMeter{margin:10px auto 14px}
+  #career .cOptions{grid-template-columns:1fr;gap:7px}
+  #career .cChoice{min-height:46px;padding:7px 11px;font-size:17px;gap:10px}
+  #career .cChoice b{min-width:28px;height:28px}
+  #career .cGame{font-size:14px;padding:7px 0}
+  #career .cHistory{font-size:15px}
+  #career .cFeedback{margin:13px auto;font-size:18px}
+}
+@media(max-width:369px){
+  #career .cHeader{gap:7px}
+  #career .cLabel,#career .cEra{font-size:11px}
+  #career .cSteps i{width:8px}
+}
+@media(max-width:760px) and (min-height:561px),(max-aspect-ratio:4/5){
+  #cupHub[data-selected=career] #cupTitle{font-size:min(11.3vw,8.65dvh)}
+  #cupHub[data-selected=career] #cupTag{font-size:clamp(10px,2.9vw,15px)}
+}
+@media(max-width:360px) and (max-height:600px){
+  #cupHome .modeRow button{height:46px}
+  #cupHome .cupActions{margin-top:8px}
+}
+@media(max-height:560px) and (min-aspect-ratio:4/3) and (max-width:760px){
+  #cupHub[data-view=home] #cupNav{position:static;transform:none;gap:4px}
+  #cupHub .cupBar .cupShell{width:96%}
+  #cupHub .cupBrand{gap:4px}
+  #cupHub .cupBrand div{font-size:16px}
+  #cupHub .cupBrand svg{font-size:15px}
+  #cupHub .cupTools{gap:5px}
+  #cupHub #cupNav button{font-size:15px;padding-inline:5px}
+  #cupHub .cSubscribe{padding:6px;font-size:14px}
+  #cupHub .cSubscribe svg{width:19px}
+  #cupHome .cupIntro .goldAction{width:auto;padding-inline:18px}
+  #cupHome .cupIntro .cupActions{justify-content:flex-start}
+  #cupHome .modeRow button{gap:5px}
+  #cupHome .modeRow button[aria-pressed=true]:after{top:5px;right:5px}
+}
+@media(max-height:560px) and (min-aspect-ratio:4/3) and (max-width:640px){
+  #cupHub #cupNav button svg,#cupHub .cupBrand svg,#cupHub .modeRow button svg{display:none}
+  #cupHub .modeRow button{justify-content:center;text-align:center}
+  #cupHub .cSubscribe{gap:4px;padding:4px}
+  #cupHub .cupBrand div{font-size:14px}
+  #cupHub #cupNav button{padding-inline:3px}
+}
+@media(max-height:520px) and (min-aspect-ratio:4/3){
+  #career{padding-block:8px}
+  #career .cPitch>.cScore{margin-bottom:6px}
+  #career .cPitch .cScore>div,#career .cPitch .cScore>div:last-child{flex-direction:row;gap:7px}
+  #career .cPitch .cScore strong{font-size:14px}
+  #career .cPitch .cScore>b{font-size:22px}
+  #career .cPitch .cCrest{font-size:11px}
+  #career .cPitch .cPanel{padding:10px 14px}
+  #career .cPitch .cMeter{margin:5px 0}
+  #career .cPitch h2{min-height:0;margin:3px 0 7px;font-size:17px}
+  #career .cOptions{gap:6px}
+  #career .cChoice{min-height:34px;font-size:15px;padding:4px 8px}
+  #career .cChoice b{height:22px;min-width:22px}
+  #career .cFeedback{margin:7px 0}
+  #career .cPitch p{margin:0;font-size:14px;min-height:0}
+  #career .cPitch .goldAction{height:35px;font-size:15px}
+}
+@media(max-height:560px) and (min-aspect-ratio:4/3) and (max-width:760px){
+  #cupHome .cupShine{width:103%}
+}
+@media(max-height:340px) and (min-aspect-ratio:4/3){
+  #cupHome .cupHero{padding-block:5px}
+  #cupHome .cupActions{margin-top:6px}
+  #cupHome .cupIntro .goldAction{min-width:0;width:auto}
+}
+/* Team selection and long season schedules */
+#career:has(.cClubs){padding-top:clamp(10px,1.7vh,25px);padding-bottom:0}
+#career .cStart{gap:22px;margin-bottom:14px}
+#career .cStart h2{font-size:clamp(33px,5.45dvh,49px)}
+#career .cStart p{font-size:17px;margin-top:6px}
+#career .cSlotNotice{color:#edf8ff}
+#career .cSlotNotice strong{color:var(--yellow)}
+#career .cStart .textAction{padding:0 5px;font-size:inherit;color:var(--aqua);text-decoration:underline}
+#career .cSlots{max-width:760px;margin:clamp(6px,4dvh,50px) auto 0}
+#career .cSaveList{display:grid;gap:12px;margin:22px 0 6px}
+#career .cSave{display:flex;align-items:center;gap:19px;min-width:0;text-align:left;background:var(--glass);border:1px solid var(--edge);border-radius:16px;padding:18px 22px;color:white}
+#career .cSave:hover{background:#16385b;border-color:var(--aqua)}
+#career .cSaveInfo{display:grid;gap:5px;min-width:0}
+#career .cSaveInfo strong{font-size:clamp(21px,2vw,27px);line-height:1.12;text-wrap:balance}
+#career .cSaveInfo small{font-size:17px}
+#career .cSaveAction{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--yellow);font-size:19px;font-weight:800}
+#career .cSaveAction .ci{height:18px;width:18px}
+#career .cSlots>.textAction{padding-inline:0;color:var(--aqua)}
+@media(max-width:580px),(max-height:600px){
+  #career .cSlots{margin-top:0}
+  #career .cSaveList{gap:8px;margin-top:16px}
+  #career .cSave{gap:10px;padding:12px 10px}
+  #career .cSave .cCrest{font-size:15px}
+  #career .cSaveInfo strong{font-size:19px}
+  #career .cSaveInfo small{font-size:14px}
+  #career .cSaveInfo .cLabel{font-size:11px;letter-spacing:.055em}
+  #career .cSaveAction{font-size:15px;gap:3px}
+  #career .cSaveAction .ci{width:14px}
+}
+@media(max-width:380px){
+  #career .cSaveAction .ci{display:none}
+}
+#career .cStart .cArt{width:clamp(85px,13dvh,135px)}
+#career .cSearch{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(28%,274px);background:#031125b5;border:1px solid var(--edge);padding:11px 14px;border-radius:11px}
+#career .cSearch:focus-within{background:#18375b;box-shadow:0 0 0 2px var(--aqua)}
+#career .cSearch svg{width:20px;height:20px;color:var(--aqua);flex:none}
+#career .cSearch input{font:700 17px/1.2 var(--small);appearance:none;outline:none;border:0;width:100%;color:white;background:transparent;padding:0;min-width:0}
+#career .cSearch input::placeholder{color:var(--soft);opacity:1}
+#career .cClubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#career .cTeam{justify-content:flex-start;text-align:left;font-size:clamp(16px,1.28vw,19px);gap:11px;text-wrap:balance;line-height:1.1;min-height:clamp(46px,6.5dvh,72px);padding:5px 12px;border-radius:11px;box-shadow:0 5px 16px #0002}
+#career .cTeam .cCrest{font-size:clamp(12px,1.68dvh,17px)}
+#career .cTeam[aria-pressed=true]{border-color:transparent}
+#career .cConfirm{margin:14px auto 0;position:sticky;bottom:0;z-index:2;border-top:1px solid var(--edge);padding:13px 3px max(17px,env(safe-area-inset-bottom));background:#04142b;box-shadow:0 -6px 15px #04142b91,0 0 0 2px #04142bf5}
+#career .cConfirm strong{display:block;font-size:21px;line-height:1.1;margin-top:4px}
+#career .cConfirm .goldAction{height:49px}
+#career .cClubs .cTeam{scroll-margin-block-end:100px}
+#career #cNoTeam{padding:20px 0}
+#career .cStandings{overflow:auto;position:relative;max-height:calc(9 * clamp(33px,4.55dvh,54px));margin:10px 0 0;scrollbar-width:thin;scrollbar-color:#5488b5 #132843}
+#career .cTable table{margin:0}
+#career .cTable thead{position:sticky;top:0;z-index:1;background:#112946}
+#career .cTable th:nth-child(2){white-space:normal}
+#career .cLegend{align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#career .cLegend b{color:var(--yellow)}
+#career .cRounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#career .cRounds .cPanel{padding:0 17px;border-radius:12px}
+#career .cRounds summary{padding:13px 0;cursor:pointer;list-style:none}
+#career .cRounds summary::-webkit-details-marker{display:none}
+#career .cRounds summary>div:last-child{display:flex;align-items:center;gap:11px;min-height:33px;margin-top:5px}
+#career .cRounds .cCrest{font-size:12px}
+#career .cRounds summary strong{font-size:18px}
+#career .cRounds summary b{margin-left:auto;color:var(--yellow);white-space:nowrap}
+#career .cRounds summary svg{width:20px;height:20px;flex:none}
+#career .cRounds details[open] summary svg{transform:rotate(180deg)}
+#career .cRounds details[open] summary{border-bottom:1px solid var(--edge)}
+#career .cRounds .cUpcoming{border-color:var(--yellow)}
+#career .cRounds .cUpcoming .cLabel{color:var(--yellow)}
+#career .cRounds summary:hover strong{color:var(--aqua)}
+#career .cExpansion{font-size:15px}
+@media(max-width:950px){
+  #career .cClubs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #career .cTeam{gap:8px;padding-inline:9px}
+  #career .cStart{gap:14px}
+  #career .cStart p{font-size:16px}
+  #career .cStart .cArt{width:95px}
+  #career .cTable td,#career .cTable th{padding-inline:3px}
+}
+@media(max-width:780px){
+  #career .cClubs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #career .cStart{display:grid;grid-template-columns:1fr auto;gap:12px}
+  #career .cStart .cArt{grid-area:1/2;width:clamp(75px,19vw,104px)}
+  #career .cSearch{width:100%;grid-column:1/-1;padding-block:9px}
+  #career .cRounds{grid-template-columns:1fr}
+  #career .cRounds summary{padding:11px 0}
+  #career .cRounds summary strong{font-size:16px}
+  #career .cStandings{max-height:calc(9 * clamp(33px,4.55dvh,42px))}
+  #career .cConfirm strong{font-size:18px}
+}
+@media(max-width:480px){
+  #career .cStart h2{font-size:31px}
+  #career .cStart p{font-size:15px;line-height:1.24}
+  #career .cClubs{gap:7px}
+  #career .cTeam{min-height:59px;gap:6px;font-size:15px;padding:6px 8px}
+  #career .cTeam .cCrest{font-size:12px}
+  #career .cConfirm{gap:8px}
+  #career .cConfirm strong{font-size:16px}
+  #career .cConfirm .goldAction{font-size:16px;padding-inline:13px}
+}
+@media(max-width:359px){
+  #career .cTeam{font-size:14px;padding-inline:5px}
+  #career .cTeam .cCrest{font-size:11px}
+  #career .cConfirm .goldAction{font-size:15px;padding-inline:9px}
+  #career .cConfirm .cLabel{font-size:10px}
+}
+#cupHub #newCareer{padding-inline:1em;gap:.5em;border:1px solid var(--edge)}
+#cupHub #newCareer::before{content:"+";color:var(--aqua);font-size:1.35em;line-height:1}
+#cupHub[data-selected=career] .cupActions:has(#newCareer:not([hidden])) #kickCup{gap:.75em;padding-inline:.95em}
+@media(max-width:1150px){
+  #cupHub[data-selected=career] .cupActions:has(#newCareer:not([hidden])) #kickCup{font-size:clamp(16px,1.9vw,21px)}
+  #cupHub #newCareer{font-size:16px;padding-inline:.85em}
+}
+@media(max-width:420px),(max-height:560px) and (max-width:700px){
+  #cupHub[data-selected=career] .cupActions:has(#newCareer:not([hidden])) #kickCup{font-size:15px;padding-inline:9px;gap:.5em}
+  #cupHub #newCareer{padding-inline:9px;font-size:15px;gap:5px}
+}
+@media(max-width:355px),(max-height:560px) and (max-width:585px){
+  #cupHub[data-selected=career] .cupActions:has(#newCareer:not([hidden])) #kickCup svg{display:none}
+}
+
+
+

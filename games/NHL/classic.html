@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="img-src data:; object-src 'none'; connect-src blob: https://a.espncdn.com https://www.hockeydb.com https://hockeydb.com; worker-src blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>WHO'S YOUR SQUAD SINCE 2005? | NHL</title><link rel="stylesheet" href="style.css?v=steady-answers"><link rel="stylesheet" href="controls.css"><style>
+#gameLoad{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9999;background:radial-gradient(ellipse at center,#113558,#041025 70%);transition:opacity .22s ease,visibility .22s}
+#gameLoad.done{opacity:0;visibility:hidden}
+#gameLoad.inGame{background:radial-gradient(circle,#041327bb,transparent 58%)}
+.gameDial{display:grid;place-items:center;position:relative;width:104px;aspect-ratio:1;border-radius:50%;background:#07192fee;box-shadow:0 12px 42px #0006,inset 0 0 0 1px #ffffff26,inset 0 0 28px #175682}
+.gameDial::before,.gameDial::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 8%,var(--shine) 81%,white 84%,transparent 84.5%);mask:radial-gradient(closest-side,transparent 91%,#000 93%);animation:dialSpin .96s linear infinite}
+.gameDial::after{inset:9px;animation-direction:reverse;animation-duration:1.55s;opacity:.5;mask:radial-gradient(closest-side,transparent 94%,black 96%)}
+.gameDial svg{filter:drop-shadow(0 3px 7px #0008);width:46px;height:46px}
+@keyframes dialSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gameDial::before,.gameDial::after{animation:none}}
+</style><link rel="stylesheet" href="player-card.css"></head>
+<body><div id="gameLoad" role="status" aria-label="Loading NHL" style="--shine:#77efff"><div class="gameDial"><svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g transform="rotate(-20 32 32)" stroke="#baf7ff" stroke-width="2.4"><path d="M6 22V39A26 12 0 0 0 58 39V22" fill="#15618c"/><ellipse cx="32" cy="22" rx="26" ry="12" fill="#071829"/><ellipse cx="32" cy="22" rx="18" ry="7" stroke="#3589ae"/></g></svg></div></div>
+<script>
+(()=>{
+ const ring=document.getElementById('gameLoad');
+ let start=performance.now(),timer;
+ window.gameLoading=on=>{
+   clearTimeout(timer);
+   if(on){start=performance.now();ring.classList.remove('done');ring.classList.add('inGame')}
+   else timer=setTimeout(()=>ring.classList.add('done'),Math.max(0,480-(performance.now()-start)));
+ };
+ window.addEventListener('load',()=>gameLoading(false),{once:true});
+ setTimeout(()=>{if(!ring.classList.contains('inGame'))gameLoading(false)},8000);
+})();
+</script>
+<canvas id="arena" aria-hidden="true"></canvas>
+<header><div class="logo"><svg viewBox="0 0 57 42"><path fill="#a1faff" d="M13 3h44l-5 7H8zm-6 11h38l-5 7H2zM0 25h29l-6 7H0z"/><ellipse cx="33" cy="31" rx="17" ry="7" fill="#06162a" stroke="#a1faff" stroke-width="3" transform="rotate(-15 33 31)"/></svg>ICE<span>ID</span></div>
+<nav><button id="filter"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>FILTERS</button><button id="pause" aria-label="Pause" title="Pause" disabled>Ⅱ</button><button id="stop" aria-label="Stop" title="Stop" disabled>■</button></nav></header>
+<main>
+<div class="eyebrow">NHL LINEUP QUIZ</div>
+<h1>WHO'S YOUR <em>SQUAD</em> SINCE 2005?</h1>
+<div id="pitchBar">
+  <button type="button" id="pitchBack" aria-label="Back to teams" aria-haspopup="dialog">←</button>
+  <strong id="pitchName" aria-live="polite"></strong>
+  <select id="pitchYear" aria-label="Team era"></select>
+</div>
+<div class="stage">
+<div id="rink">
+<svg class="ice" viewBox="0 0 400 540" preserveAspectRatio="none" aria-hidden="true">
+<defs><pattern id="lines" width="39" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M3 2L7 69M20 20L21 43" stroke="#fff" stroke-width="1.5" opacity=".46"/></pattern>
+<g id="spot" fill="none" stroke="#dd6474" stroke-width="1.65"><circle r="51"/><circle r="5" fill="#e26376"/><path d="M-13-6h7v-7M13-6H6v-7M-13 6h7v7M13 6H6v7M-5-51v-6M5-51v-6M-5 51v6M5 51v6"/></g>
+<g id="half"><path d="M0 45H400" stroke="#db6c80" stroke-width="2"/><path d="M172 45a28 28 0 0 0 56 0Z" fill="#91d2f9" stroke="#d05d71"/><path d="M180 45V31q20-9 40 0V45Z" stroke="#ce5569" stroke-width="3" fill="white"/><use href="#spot" x="88" y="110"/><use href="#spot" x="312" y="110"/><path d="M0 185H400" stroke="#3089cf" stroke-width="6"/><circle cx="88" cy="213" r="4" fill="#dc6c7b"/><circle cx="312" cy="213" r="4" fill="#dc6c7b"/></g></defs>
+<use href="#half"/><use href="#half" transform="rotate(180 200 270)"/><path d="M0 270H400" stroke="#df6475" stroke-width="4" stroke-dasharray="8 4"/><circle cx="200" cy="270" r="59" fill="none" stroke="#488ac7" stroke-width="2"/><circle cx="200" cy="270" r="5" fill="#488ac7"/><rect width="400" height="540" fill="url(#lines)"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="sweater" x2="1" y2="0.28">
+   <stop stop-color="#123b6c"/><stop offset=".32" stop-color="#1465a2"/>
+   <stop offset=".67" stop-color="#0b467f"/><stop offset="1" stop-color="#062746"/>
+  </linearGradient>
+  <path id="cut" d="M40 5 Q50 9 60 5 L78 11 Q83 13 86 21 L99 59 L82 66 L74 44 L76 79 Q50 84 24 79 L26 44 L18 66 L1 59 L14 21 Q17 13 22 11 Z"/>
+  <clipPath id="cloth"><use href="#cut"/></clipPath>
+  <symbol id="jersey" viewBox="0 0 100 86">
+   <use href="#cut" fill="url(#sweater)" stroke="#061c38" stroke-width="2" stroke-linejoin="round"/>
+   <g clip-path="url(#cloth)">
+    <path d="M0 0H100V30L74 18Q50 24 26 18L0 30Z" fill="#07254a"/>
+    <path d="M2 28L26 18Q50 24 74 18L98 28" fill="none" stroke="#69e7fa" stroke-width="2.6"/>
+    <path d="M26 19L22 81H29L28 41ZM74 19L78 81H71L72 41Z" fill="#041831" opacity=".45"/>
+    <path d="M0 38L25 48M75 48L100 38M22 62Q50 66 78 62" stroke="#f7fcff" stroke-width="5" fill="none"/>
+    <path d="M0 46L22 55M78 55L100 46M22 70Q50 74 78 70" stroke="#6ceafb" stroke-width="6" fill="none"/>
+    <path d="M20 78Q50 82 80 78M0 55L21 64M79 64L100 55" stroke="#061c38" stroke-width="6" fill="none"/>
+   </g>
+   <path d="M39 5Q50 10 61 5Q60 14 50 19Q40 14 39 5Z" fill="#020d22" stroke="#ecfbff" stroke-width="2.6"/>
+   <path d="M46 21L54 25M54 21L46 25" stroke="#c7f3ff" stroke-width="1.5"/>
+  </symbol>
+ </defs>
+</svg>
+<div id="players"></div>
+<div id="options"></div>
+<button id="resume" hidden>▶ RESUME</button><div id="bubble" role="status"></div>
+</div>
+<div id="result" hidden></div>
+</div>
+<div class="rinkActions"><button id="show">SHOW ME</button><button id="seeRoster" aria-haspopup="dialog">FULL ROSTER</button></div>
+<div id="caption"></div>
+</main>
+<dialog id="settings"><form method="dialog"><button class="close" aria-label="Close filters">×</button></form><h2>FILTERS</h2>
+<label>Era<select id="era"><option value="">Since 2005</option><option>2005-2010</option><option>2010-2015</option><option>2015-2020</option><option>2020-2027</option><option>2026-27</option></select></label>
+<label>Player birthplace<select id="country"><option value="">Worldwide</option></select></label>
+<button id="random">PLAY RANDOM TEAM</button><h3>Explore a team</h3><div id="clubs"></div></dialog>
+<script src="arena.js?v=names-only"></script><script src="data.js?v=positions"></script><script src="ratings.js"></script>
+<script src="quiz-sound.js"></script>
+<script src="reveal-order.js"></script>
+<script src="player-data.js"></script>
+<script src="portraits/catalog.js"></script>
+<script src="portraits/client.js"></script>
+<script src="birthdays.js"></script>
+<script src="player-card.js"></script>
+<script src="game.js?v=direct-reset"></script><script src="controls.js"></script><script src="classic-bridge.js"></script></body></html>
+
+
+

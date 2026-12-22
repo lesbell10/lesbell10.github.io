@@ -1,0 +1,213 @@
+#playerCard{
+  --trim:#ffe298;--ink:#07162e;position:fixed;inset:0;margin:auto;width:min(91vw,406px);
+  max-width:96vw;max-height:94dvh;overscroll-behavior:contain;scrollbar-width:thin;
+  color:white;padding:0;isolation:isolate;background:linear-gradient(145deg,#0b2651,#051126 84%);
+  border:2px solid var(--trim);border-radius:23px;
+  box-shadow:0 0 0 4px #0a1b39,0 0 0 5px #c9a56299,0 30px 110px #000b;
+}
+#playerCard::backdrop{background:#010b22cc;backdrop-filter:blur(7px)}
+#closePlayer{position:absolute;z-index:2;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#061739aa;border:1px solid #b4d8ff77;display:grid;place-items:center}
+#closePlayer svg{width:21px;height:21px}
+#closePlayer:hover{background:#1e4788}
+#closePlayer:focus:not(:focus-visible){outline:none}
+.profileArt{
+  position:relative;display:grid;justify-items:center;isolation:isolate;padding:20px 0 13px;
+  background:linear-gradient(transparent 67%,#081d3d 100%),repeating-linear-gradient(-54deg,#ffffff05 0 1px,transparent 1px 12px),radial-gradient(ellipse at 50% 58%,#4089ff 0,#114290 50%,#041737 90%);
+}
+.profileArt:before,.profileArt:after{content:"";position:absolute;inset:23% 16% 7%;border-radius:50%;border:1px solid #99caff47;z-index:-1;transform:rotate(-18deg)}
+.profileArt:after{inset:19% 9% 3%;border-color:#7cb7ff35}
+.profileClub{font:700 15px/1.15 var(--small);text-transform:uppercase;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.profileClub .profileSeason{font-size:14px;color:var(--trim);letter-spacing:.09em;border-left:1px solid #e4f1ff70;padding-left:11px}
+.profileArt .profileShirt{height:clamp(136px,25.8dvh,216px);width:auto;max-width:84%;margin-top:9px;filter:drop-shadow(0 11px 10px #00083091)}
+.profileDetails{position:relative;text-align:center;padding:0 clamp(17px,5.4vw,27px) clamp(19px,3dvh,28px);background:linear-gradient(#081d3d,transparent)}
+#playerCard #profileName{font:400 clamp(35px,min(11.8vw,6.7dvh),53px)/1.12 var(--display);letter-spacing:.015em!important}
+#profileName span{color:var(--trim)}
+.profileMeta{display:flex;align-items:center;justify-content:center;gap:9px;color:#d3eaff;font-size:clamp(15px,2.3dvh,18px);margin-top:9px}
+.profileDot{width:4px;height:4px;background:#7bacd2;border-radius:50%;margin:0 3px}
+.profileHonours{border-block:1px solid #628ed263;margin:clamp(12px,2.5dvh,20px) 0 clamp(12px,2.3dvh,18px);padding:clamp(10px,1.8dvh,16px) 0;display:grid;gap:9px}
+.profileHonours div{display:grid;grid-template-columns:27px 34px auto;align-items:center;gap:8px;text-align:left;font-size:clamp(15px,4.4vw,18px)}
+.profileHonours svg{width:25px;height:25px;fill:none;stroke:var(--trim);stroke-linejoin:round;stroke-linecap:round;stroke-width:2}
+.profileHonours strong{font:400 22px/1.2 var(--display);color:var(--trim)}
+#profileBio{font:400 clamp(14px,1.96dvh,16px)/1.48 "Segoe UI",Arial,sans-serif;color:#e0edff;text-align:left;text-wrap:pretty}
+@media(max-height:625px){
+  .profileArt{padding:13px 0 6px}.profileArt .profileShirt{height:22dvh;margin-top:6px}
+  .profileHonours{gap:5px}.profileDetails{padding-bottom:15px}
+}
+@media(max-height:480px) and (min-width:640px){
+  #playerCard[open]{display:grid;grid-template-columns:35% 65%;width:min(94vw,740px);min-height:min(86dvh,325px)}
+  .profileArt{align-content:center;overflow:clip}.profileArt .profileShirt{height:44dvh}
+  .profileDetails{padding-top:15px}#playerCard #profileName{font-size:31px}
+  #closePlayer{right:8px;top:8px}
+}
+
+
+#playerCard,#teamRoster{--display:QuizTitle,Anton,Impact,sans-serif;--small:QuizText,Barlow,Arial,sans-serif;font:700 17px/1.15 var(--small);text-align:left;overflow-x:hidden;color-scheme:dark}
+#playerCard *{box-sizing:border-box}
+#playerCard button,#teamRoster button{cursor:pointer}
+#playerCard #closePlayer,#teamRoster #closeRoster{padding:0;min-width:34px;color:#fff;line-height:1;cursor:pointer}
+#playerCard .profileArt{background:linear-gradient(transparent 67%,#081d3d),repeating-linear-gradient(-54deg,#ffffff05 0 1px,transparent 1px 12px),radial-gradient(ellipse at 50% 54%,color-mix(in srgb,var(--clubColour) 80%,#fff),color-mix(in srgb,var(--clubColour) 65%,#081a3c) 45%,#041737 88%)}
+#playerCard .profileShirt g{font-family:var(--display)}
+#playerCard .profileClub{max-width:calc(100% - 95px);justify-content:center;letter-spacing:.07em;text-align:center;font-size:16px;min-height:22px}
+#playerCard .profileClub .profileTeam{font:inherit;overflow-wrap:anywhere}
+#playerCard .profileClub .profileSeason{white-space:nowrap}
+#playerCard #profileName,#profileBio{padding:0;margin:0;overflow-wrap:anywhere}
+#playerCard #profileName{font-style:normal;text-transform:uppercase;text-shadow:none;line-height:1.18}
+#playerCard .profileHonours div{display:flex;flex-wrap:nowrap;gap:10px;line-height:1.1}
+.profileHonours svg,.profileMeta .profileDot,.profileFlag{flex-shrink:0}
+.profileHonours span{overflow-wrap:anywhere}
+.profileHonours strong{white-space:nowrap}
+#playerCard .profileMeta{font-family:var(--small);line-height:1.16}
+#playerCard .profileMeta [hidden],#playerCard .profileHonours [hidden]{display:none}
+.profileFlag{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px #ffffff40}
+#players [aria-haspopup=dialog]:focus-visible,#players [aria-haspopup=dialog]:hover{filter:drop-shadow(0 0 6px #ffdd77)}
+#players .plate[aria-haspopup=dialog],#players .slot.up[aria-haspopup=dialog],#players .plate[aria-haspopup=dialog] .jersey{cursor:pointer;pointer-events:auto}
+#teamRoster{position:fixed;inset:0;margin:auto;padding:23px 18px;width:min(92vw,460px);height:min(84dvh,700px);max-height:90dvh;background:linear-gradient(147deg,#122f57,#06162d 70%);color:#fff;border:1px solid #ffdb8a;border-radius:21px;box-shadow:0 0 0 4px #091b33,0 30px 100px #000a;overflow:hidden}
+#teamRoster[open]{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#teamRoster::backdrop{background:#000a1eca;backdrop-filter:blur(6px)}
+#teamRoster #closeRoster{position:absolute;top:15px;right:15px;width:34px;height:34px;background:#082046;border:1px solid #8eb7ed99;border-radius:50%;font:24px/1 Arial;display:grid;place-items:center}
+#teamRoster #rosterTitle{font:400 clamp(24px,6.4vw,32px)/1.2 var(--display);margin:0 36px 0 1px;text-align:left;letter-spacing:.015em!important}
+#rosterPeriod{color:#ffdf97;text-transform:uppercase;letter-spacing:.11em;font-size:15px}
+#rosterSearch{display:block;box-sizing:border-box;width:100%;border-radius:10px;margin:6px 0 2px;border:1px solid #80b2eb70;background:#04132c;color:white;font:400 16px/1.2 "Segoe UI",Arial,sans-serif;padding:10px 13px}
+#rosterSearch::placeholder{color:#b0c7e9}
+#rosterRows{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#55749a transparent;flex-grow:1}
+#rosterRows h3{margin:14px 2px 7px;text-transform:uppercase;font:700 14px var(--small);color:#91b9f3;letter-spacing:.125em}
+#rosterRows button{width:100%;text-align:left;min-height:45px;height:auto;display:grid;grid-template-columns:36px 1fr auto 12px;gap:8px;align-items:center;padding:10px 8px;color:white;background:#253f6490;border:1px solid transparent;border-radius:9px;font:700 clamp(16px,4.5vw,19px)/1.12 var(--small);margin-bottom:4px;transform:none}
+#rosterRows button:hover,#rosterRows button:focus-visible{background:#244d85;border-color:#ffdb8a}
+#rosterRows button span:first-child,#rosterRows button span:last-child{color:#ffdf97;text-align:center}
+#rosterRows button span:nth-child(3){color:#c0d6ef;font-size:.82em;text-align:right}
+#rosterRows button span:last-child{font-size:24px;line-height:.6}
+#app #seeRoster,.rinkActions #seeRoster{display:none}
+#app[data-phase=preview] .action #start{left:4%;width:44%}
+#app[data-phase=preview] #seeRoster{display:flex;align-items:center;justify-content:center;pointer-events:auto;position:absolute;top:86%;height:8%;right:4%;width:45%;font:400 min(3.8cqw,3.3cqh)/1 var(--display,Anton);background:linear-gradient(#183565,#07162b);border:2px solid #ffdc92;box-shadow:0 3px 0 #281608,0 6px 12px #28160870;border-radius:.28em;color:#ffdc92;letter-spacing:.035em}
+#app[data-phase=preview] #seeRoster:hover,.browsingIce .rinkActions #seeRoster:hover{filter:brightness(1.23)}
+.rinkActions{display:flex;align-items:baseline;gap:min(3vw,2.7svh);justify-content:center}
+.browsingIce .rinkActions #seeRoster,.browsingIce .rinkActions #show{width:min(40vw,25svh);font:400 min(2.65svh,4.8vw)/1 QuizTitle,Impact,sans-serif;letter-spacing:.03em;padding:0}
+.browsingIce .rinkActions #seeRoster{display:flex;align-self:end;transform:skew(-7deg);height:min(8svh,82px);min-height:36px;border:2px solid #7cdcff;background:linear-gradient(#143b69,#071f40);color:#c1f4ff;box-shadow:0 5px 0 #2979a5,0 12px 28px #0006}
+@media(max-height:480px) and (min-width:640px){#playerCard .profileClub{max-width:94%;flex-wrap:wrap}#playerCard .profileDetails{padding:24px 22px 13px}#playerCard #profileName{margin:0 17px}}
+
+/* Portraits scale together. The size variables are relative to the original Chelsea pitch. */
+#players .waitingForFace{animation:none!important;opacity:0!important;pointer-events:none!important}
+#players.preparingFaces:after{
+ content:"Loading portraits…";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+ padding:9px 16px;font:700 16px/1.2 QuizText,Arial,sans-serif;letter-spacing:.04em;
+ background:#091c39ed;color:#ffde96;border:1px solid #fdd289;border-radius:20px;white-space:nowrap;
+ animation:revealHint .2s .25s backwards;
+}
+@keyframes revealHint{from{opacity:0}to{opacity:1}}
+#players .lineupPhoto{
+ display:block;position:relative;flex:none;overflow:hidden;container-type:inline-size;
+ box-sizing:border-box;width:var(--photo-w);height:var(--photo-h);
+ background:white;border:1.5px solid #fee6ab;border-radius:13% / 10%;
+ box-shadow:0 0 0 1.5px #041d3b,0 3px 7px #00192b80;cursor:pointer;
+}
+#players .lineupPhoto img,#playerCard .portraitPhoto img{
+ display:block;position:absolute;top:0;left:0;width:100%;height:100%;
+ max-width:none;max-height:none;border-radius:0;object-fit:cover;object-position:50% 38%;pointer-events:none;
+}
+#players .lineupPhoto .chelseaSheet,#playerCard .portraitPhoto img.chelseaSheet{
+ width:400%;height:200%;object-fit:fill;transform:translate(var(--tile-x),var(--tile-y));
+}
+#players .lineupPhoto .photoTag{
+ position:absolute;right:0;bottom:5px;background:#051c3bf5;color:#ffe199;
+ padding:.17em .32em .15em;border:1px solid #ffdb85;border-right:0;border-radius:.28em 0 0 .28em;
+ font:400 clamp(10px,17cqw,21px)/1 QuizTitle,Impact,sans-serif!important;letter-spacing:.025em;
+}
+#playerCard .portraitPair .portraitPhoto{width:min(47%,23dvh)}
+#playerCard .portraitPhoto>span{position:relative;width:100%;aspect-ratio:3/4;border-radius:10%;background:white}
+#playerCard .portraitPhoto img[hidden]{display:none}
+#playerCard .portraitPair .profileShirt{max-width:44%;flex-basis:44%}
+#playerCard .portraitPhoto figcaption{font-size:clamp(9px,2.35vw,12px);letter-spacing:.06em}
+#playerCard [data-status=working] .portraitPhoto>span{background:#122d51}
+#players .lineupPhoto.jerseyFallback{
+ display:grid;place-items:center;background:radial-gradient(ellipse at center,#486c90,#112d4f);
+}
+#players .lineupPhoto.jerseyFallback>svg{
+ display:block;position:static;width:94%;height:auto;max-height:95%;transform:none;
+}
+#players .lineupPhoto.jerseyFallback>b{display:block;font-size:24cqw;top:40%}
+
+#playerCard .portraitPair{
+ display:flex;align-items:center;justify-content:center;width:100%;
+ gap:clamp(6px,2vw,14px);margin:12px auto 4px;min-width:0;
+}
+#playerCard .portraitPair .profileShirt{
+ display:block;margin:0;flex:0 1 47%;width:47%;max-width:47%;height:auto;
+ max-height:24dvh;min-width:0;overflow:visible
+}
+#playerCard .portraitPhoto{position:relative;display:grid;justify-items:center;width:min(38%,20dvh);margin:0;padding:0;flex:0 0 auto}
+#playerCard .portraitPhoto>span{
+ display:grid;place-items:center;width:100%;aspect-ratio:3/4;overflow:hidden;
+ box-sizing:border-box;border-radius:10%;border:3px solid #ffe29c;
+ background:white;box-shadow:0 0 0 3px #081532,0 8px 24px #03112677;
+}
+#playerCard .portraitPhoto img{display:block;width:100%;height:100%;border-radius:0;object-fit:cover}
+#playerCard .portraitPhoto img[hidden]{display:none}
+#playerCard .portraitPhoto figcaption{
+ font:700 clamp(10px,2.7vw,12px)/1.1 QuizText,Arial,sans-serif;
+ letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#ffe29c;
+ position:absolute;bottom:-3px;padding:4px 10px;border:1px solid #ffdb7b;border-radius:7px;background:#061a38;
+}
+#playerCard [data-status=working] .portraitPhoto>span:before{
+ content:"";display:block;width:34%;aspect-ratio:1;border-radius:50%;
+ border:3px solid #a1dbff38;border-top-color:#ffdf91;animation:portraitWait .78s linear infinite;
+}
+#playerCard [data-status=missing] .portraitPhoto{display:none}
+#playerCard [data-status=missing] .profileShirt{max-width:60%;flex-basis:60%}
+@keyframes portraitWait{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#playerCard [data-status=working] .portraitPhoto>span:before{animation:none}}
+
+@media(min-height:535px){
+ body main:has(#players .shirt){--w:min(46svh,78vw)}
+ body.browsingIce main:has(#players .shirt){--w:min(47svh,86vw)}
+ body:not(.browsingIce) main:has(#players .shirt) .stage{margin-right:min(13vw,9svh)}
+ body.browsingIce .stage{margin-right:0}
+}
+@media(min-width:601px) and (max-height:960px){body.browsingIce .eyebrow{visibility:hidden}}
+#rink:has(.slot .shirt){height:max(calc(var(--w)*1.35),calc(var(--three-rows,0px) + var(--w)*.344 + 18px))}
+#rink:has(.last+.last){height:max(calc(var(--w)*1.35),calc(var(--three-rows,0px) + var(--w)*.422 + 18px))}
+#players .slot:is([data-pos=LW],[data-pos=C],[data-pos=RW]){top:17%}
+#players .slot:is([data-pos=LD],[data-pos=RD]){top:49%}
+#players .slot[data-pos=G]{top:81%}
+#players .shirt.hasPortrait{width:var(--photo-w);height:var(--photo-h);margin:0 auto -1.4cqw;flex:none}
+#players .shirt.hasPortrait>svg,#players .shirt.hasPortrait>b{display:none}
+#players .shirt .lineupPhoto{border-color:#d3f5ff}
+#players .shirt .lineupPhoto .photoTag{bottom:6%;color:#e7faff;border-color:#bcf0ff}
+#players .slot .plate{z-index:1}
+.stage #result{top:98%}
+@media(max-width:600px){.stage #result{font-size:min(2.45svh,4.35vw)}}
+
+#rosterRows button{grid-template-columns:35px minmax(0,1fr) auto 12px;gap:8px}
+#rosterRows .rosterIdentity{display:block;line-height:1.1;overflow-wrap:anywhere;white-space:normal}
+#rosterRows .rosterIdentity small{display:block;margin-top:4px;font:600 14px/1.15 var(--small);color:#b9cfe9;text-transform:none;letter-spacing:normal}
+#rosterRows .rosterIdentity em{white-space:nowrap;font-style:normal;color:#ffdf97}
+#rosterRows .rosterIdentity em:before{content:" · "}
+#rosterRows .peakRating{font:700 20px/1.25 var(--small);text-align:center;font-variant-numeric:tabular-nums;min-width:36px;border:1px solid #79efd445;border-radius:6px;background:#4fe2bf17;color:#98f8d7}
+#rosterRows [data-ovr=""] .peakRating{background:none;border-color:transparent;color:#aac2df}
+
+/* Scale names to 85% of the NBA court size, including the room reserved for navigation
+   and the buttons below a squad. Long names are fitted horizontally. */
+#players{
+ --view-h:100svh;
+ --court-h:max(530px,var(--view-h));
+ --lineup-h:calc(var(--court-h)*.772);
+ --name-width-limit:5.3vw;
+}
+body.browsingIce #players{--lineup-h:calc(var(--court-h)*.772*.91)}
+@media(max-aspect-ratio:13/10),(max-width:900px){
+ #players{--court-h:calc(max(530px,var(--view-h)) - 52px)}
+}
+@media(max-aspect-ratio:102/100){
+ body:not(.browsingIce) #players{--name-width-limit:calc(5.3vw*.861)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #players{--court-h:max(410px,var(--view-h))}
+}
+#players .slot .plate .last{
+ font-size:clamp(10px,calc(.85 * min(var(--lineup-h)*.0395,var(--name-width-limit))),27.2px);
+ line-height:1.06;letter-spacing:normal;text-indent:0;text-transform:none;
+}
+
+#playerCard .profileBirth{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;color:white;font:700 clamp(15px,2.2dvh,18px)/1.2 var(--small);font-variant-numeric:tabular-nums}
+#playerCard .profileBirth[hidden]{display:none}
+#playerCard .profileBirth span{color:var(--trim);font-size:.8em;letter-spacing:.12em}
+#playerCard .profileHonours{margin-top:clamp(9px,1.6dvh,14px)}
