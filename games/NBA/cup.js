@@ -13,11 +13,14 @@
     const b=node('button',label,cls);b.onclick=action;return b;
   }
   function text(id,val){$(id).textContent=val}
-  let data={level:0,saves:{},book:{cups:0,played:0,wins:0,best:0,badges:[],high:{},history:[]}};
+  const pro=R.tiers.indexOf('Pro');
+  let data={level:pro,saves:{},book:{cups:0,played:0,wins:0,best:0,badges:[],high:{},history:[]}};
   try {
     const stored=JSON.parse(localStorage.getItem(key));
     if(stored?.book && stored.saves)data=stored;
   } catch {$('cupWarning').hidden=false}
+  // Migrate the previous Rookie default without changing saved runs or later choices.
+  if(data.level===0 && !data.levelChosen)data.level=pro;
   const {book,saves}=data;
   function save(){
     try{localStorage.setItem(key,JSON.stringify(data))}
@@ -165,8 +168,9 @@
           button('Discard',()=>{delete saves[mode];save();dialog.close();home()}),button('Keep playing',()=>dialog.close(),'textAction')),'textAction'));
     }
     else modal('Cup difficulty',...R.tiers.map((level,i)=>{
-      const b=button(level,()=>{data.level=i;save();dialog.close();home()},'tierChoice');
+      const b=button(level,()=>{data.level=i;data.levelChosen=true;save();dialog.close();home()},'tierChoice');
       b.append(node('small',['Featured teams · 45s opener','All 30 teams · 35s opener','Tougher rivals · 28s opener'][i]));
+      b.autofocus=data.level===i;
       b.setAttribute('aria-pressed',String(data.level===i));return b;
     }));
   };
