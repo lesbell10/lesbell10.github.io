@@ -24,7 +24,10 @@
     catch{$('cupWarning').hidden=false}
   }
 
-  let mode='cup',run=null,fixture=null,screen='home',timer=0,lastTick=0;
+  const navigation=performance.getEntriesByType('navigation')[0];
+  const freshVisit=!navigation||navigation.type==='navigate';
+  let focusCupOnPlay=freshVisit;
+  let mode=freshVisit?'cup':'career',run=null,fixture=null,screen='home',timer=0,lastTick=0;
   const music=new Audio('assets/audio/kickoff.mp3');
   music.loop=true;music.volume=.24;
   function syncSound(){
@@ -47,7 +50,15 @@
       if(button.id===active)button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     }
-    if(focus)$(active).focus({preventScroll:true});
+    if(focus)focusNav(active);
+  }
+  function focusNav(active){
+    let target=$(active);
+    if(active==='cupPlay' && focusCupOnPlay){
+      focusCupOnPlay=false;
+      if(mode==='cup')target=document.querySelector('[data-mode="cup"]');
+    }
+    target.focus({preventScroll:true});
   }
   function view(name){
     screen=name;hub.dataset.view=name;
@@ -95,7 +106,7 @@
   }
   for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>home(b.dataset.mode);
   $('cupBrowse').onclick=()=>window.browseTeams();
-  $('cupPlay').onclick=()=>home();
+  $('cupPlay').onclick=()=>{home();focusNav('cupPlay')};
   $('cupRecords').onclick=records;
   new MutationObserver(()=>{
     if($('game').dataset.stage==='home'){
@@ -408,7 +419,7 @@
       el.append(line(row.stage,detail,node('b',(row.won?'+':'')+fmt(row.points)+' pts',row.won?'hit':'miss')));
     }
   }
-  home('career');
+  home();
   selectNav('cupBrowse',true);
   document.addEventListener('DOMContentLoaded',()=>{
     const sports=$('sportNav').cloneNode(true);
@@ -417,7 +428,6 @@
     $('browseSports').prepend(sports);
 
     // Open squads on a fresh visit. A refresh leaves the home menu visible.
-    const navigation=performance.getEntriesByType('navigation')[0];
-    if(!navigation||navigation.type==='navigate')$('cupBrowse').click();
+    if(freshVisit)$('cupBrowse').click();
   },{once:true});
 })();
