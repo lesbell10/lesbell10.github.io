@@ -3,14 +3,15 @@ import { readFile, writeFile } from "node:fs/promises";
 const API_KEY = process.env.YOUTUBE_API_KEY;
 const CHANNEL_ID = "UCAC3-d9xkkivdGzKZeNV4QQ";
 const API_BASE = "https://www.googleapis.com/youtube/v3";
+const PUBLISHED_CATALOG = "https://lesbell10.github.io/videos.json";
+const FULL_REFRESH_MS = 6 * 60 * 60 * 1000;
+const event = process.env.GITHUB_EVENT_NAME;
 
-if (!API_KEY) {
-  throw new Error(
-    "Missing YOUTUBE_API_KEY. Add it under Repository Settings > Secrets and variables > Actions."
-  );
-}
+// Only recover from upstream failures. Programming and file errors should fail the build.
+class RefreshError extends Error {}
 
 async function youtubeRequest(endpoint, params) {
+  if (!API_KEY) throw new RefreshError("Missing YOUTUBE_API_KEY");
   const url = new URL(`${API_BASE}/${endpoint}`);
 
   Object.entries({ ...params, key: API_KEY }).forEach(([key, value]) => {
@@ -19,12 +20,23 @@ async function youtubeRequest(endpoint, params) {
     }
   });
 
-  const response = await fetch(url);
-  const data = await response.json().catch(() => ({}));
-
+  let response, data;
+  try {
+    response = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    data = await response.json();
+  } catch {
+    // Fetch errors can contain the URL with its private API key.
+    throw new RefreshError(`YouTube ${endpoint} unavailable or invalid JSON`);
+  }
   if (!response.ok) {
-    const message = data?.error?.message || `YouTube API request failed (${response.status})`;
-    throw new Error(message);
+    const error = data?.error;
+    const quota = response.status === 429 || /quota|rateLimit|dailyLimit/i.test(
+      `${error?.errors?.[0]?.reason} ${error?.message}`
+    );
+    throw new RefreshError(quota ? "YouTube quota exhausted" : `YouTube ${endpoint} failed (HTTP ${response.status})`);
+  }
+  if (!Array.isArray(data?.items)) {
+    throw new RefreshError(`Invalid YouTube ${endpoint} response`);
   }
 
   return data;
@@ -80,19 +92,40 @@ function normalizeTitle(title) {
     });
 }
 
-async function loadStoredVideos() {
+function validCatalog(catalog) {
+  const videos = catalog?.videos;
+  return catalog?.channelId === CHANNEL_ID && !catalog.starterOnly &&
+    Number.isFinite(Date.parse(catalog.generatedAt)) &&
+    Array.isArray(videos) && videos.length > 0 && videos.length === catalog.videoCount &&
+    videos.every(v => typeof v?.id === "string" && /^[\w-]{11}$/.test(v.id) && typeof v.title === "string" &&
+      v.title.trim() && ["short", "long"].includes(v.format)) &&
+    new Set(videos.map(v => v.id)).size === videos.length &&
+    videos.some(v => v.format === "long");
+}
+
+async function loadCatalog() {
+  let stored;
   try {
-    const stored = JSON.parse(await readFile("videos.json", "utf8"));
-    if (stored.channelId && stored.channelId !== CHANNEL_ID) {
-      throw new Error("The stored video catalog belongs to a different channel.");
-    }
-    const videos = Array.isArray(stored) ? stored : stored.videos;
-    if (!Array.isArray(videos)) throw new Error("The stored video catalog has no videos array.");
-    return new Map(videos.filter((video) => video?.id).map((video) => [video.id, video]));
+    const local = JSON.parse(await readFile("videos.json", "utf8"));
+    if (validCatalog(local)) stored = local;
   } catch (error) {
-    if (error.code === "ENOENT") return new Map();
-    throw error;
+    if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
   }
+
+  // Each Pages build starts with a clean checkout. The last deployment can be newer.
+  if (event) {
+    try {
+      const response = await fetch(PUBLISHED_CATALOG, {
+        signal: AbortSignal.timeout(15000), cache: "no-store", redirect: "error"
+      });
+      const live = response.ok && await response.json();
+      if (!validCatalog(live)) throw new RefreshError("Invalid published catalog");
+      if (!stored || Date.parse(live.generatedAt) > Date.parse(stored.generatedAt)) return live;
+    } catch {
+      console.warn("::warning::Could not validate the last Pages catalog. Checking the repository copy.");
+    }
+  }
+  return stored;
 }
 
 function chooseThumbnail(snippet, videoId) {
@@ -113,11 +146,13 @@ async function getUploadsPlaylistId() {
   });
 
   const playlistId = data.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
-  if (!playlistId) throw new Error("Could not find the channel uploads playlist.");
+  if (!playlistId) throw new RefreshError("Could not find the channel uploads playlist");
   return playlistId;
 }
 
-async function getAllPlaylistItems(playlistId) {
+const videoId = item => item?.contentDetails?.videoId || item?.snippet?.resourceId?.videoId;
+
+async function getPlaylistItems(playlistId, recentCatalog) {
   const items = [];
   let pageToken = "";
 
@@ -129,15 +164,26 @@ async function getAllPlaylistItems(playlistId) {
       pageToken,
     });
 
-    if (!Array.isArray(data.items)) {
-      throw new Error("YouTube returned an invalid uploads playlist response; catalog unchanged.");
+    if (!data.items.length || data.items.some(item => !videoId(item) || !item.snippet?.title)) {
+      throw new RefreshError("YouTube returned an empty or incomplete playlist");
+    }
+    // Reuse the tail only if the new page overlaps the old head in exactly the same
+    // order. Reordering, removals near the front or a big upload batch force a full sync.
+    if (!pageToken && recentCatalog && data.nextPageToken && data.items.length === 50) {
+      const ids = data.items.map(videoId);
+      const start = ids.indexOf(recentCatalog.videos[0].id);
+      if (start >= 0 && start <= 40 &&
+          data.pageInfo?.totalResults === recentCatalog.videoCount + start &&
+          ids.slice(start).every((id, i) => id === recentCatalog.videos[i]?.id)) {
+        return { items: data.items, tail: recentCatalog.videos.slice(ids.length - start) };
+      }
     }
     items.push(...data.items);
     pageToken = data.nextPageToken || "";
     console.log(`Collected ${items.length} playlist items...`);
   } while (pageToken);
 
-  return items;
+  return { items };
 }
 
 async function getDetailsById(videoIds) {
@@ -150,7 +196,10 @@ async function getDetailsById(videoIds) {
       id: batch.join(","),
     });
 
-    for (const item of data.items || []) details.set(item.id, item);
+    for (const item of data.items) {
+      if (!item?.id) throw new RefreshError("Invalid YouTube video details");
+      details.set(item.id, item);
+    }
     console.log(`Loaded details for ${Math.min(index + 50, videoIds.length)} videos...`);
   }
 
@@ -206,7 +255,7 @@ async function getFormatsById(videoIds) {
         try {
           const response = await fetch(
             `https://i.ytimg.com/vi/${videoId}/oar2.jpg`,
-            { headers: { Range: "bytes=0-65535" } }
+            { headers: { Range: "bytes=0-65535" }, signal: AbortSignal.timeout(10000) }
           );
 
           if (response.status === 404) {
@@ -236,90 +285,98 @@ async function getFormatsById(videoIds) {
   return formats;
 }
 
-const storedById = await loadStoredVideos();
-const uploadsPlaylistId = await getUploadsPlaylistId();
-const playlistItems = await getAllPlaylistItems(uploadsPlaylistId);
-const videoIds = [...new Set(playlistItems
-  .map((item) => item.contentDetails?.videoId || item.snippet?.resourceId?.videoId)
-  .filter(Boolean))];
-if (!videoIds.length && storedById.size) {
-  throw new Error("YouTube returned an empty uploads playlist; existing catalog unchanged.");
-}
-const detailsById = await getDetailsById(videoIds);
-const formatsById = new Map(
-  videoIds
-    .filter((id) => ["short", "long"].includes(storedById.get(id)?.format))
-    .map((id) => [id, storedById.get(id).format])
-);
-const detectedFormats = await getFormatsById(videoIds.filter((id) => !formatsById.has(id)));
-for (const [id, format] of detectedFormats) formatsById.set(id, format);
-
-const seenIds = new Set();
-const videos = playlistItems
-  .filter((item) => !["Private video", "Deleted video"].includes(item.snippet?.title))
-  .map((item) => {
-    const snippet = item.snippet || {};
-
-    const id =
-      item.contentDetails?.videoId ||
-      snippet.resourceId?.videoId ||
-      "";
-
-    const stored = storedById.get(id) || {};
-    const details = detailsById.get(id) || {};
-    const title = normalizeTitle(
-      snippet.title || stored.title || "Untitled video"
-    );
-
-    const durationSeconds = details.contentDetails?.duration
-      ? parseISODuration(details.contentDetails.duration)
-      : Number(stored.durationSeconds || 0);
-
-    return {
-      id,
-      title,
-      publishedAt: item.contentDetails?.videoPublishedAt || stored.publishedAt || snippet.publishedAt || "",
-      thumbnail: chooseThumbnail(snippet, id),
-      duration: details.contentDetails?.duration || stored.duration || "PT0S",
-      durationSeconds,
-      format: formatsById.get(id) || (durationSeconds > 180 ? "long" : "short"),
-      viewCount: Number(details.statistics?.viewCount ?? stored.viewCount ?? 0),
-      ...(stored.world ? { world: stored.world } : {}),
-      ...(stored.sport ? { sport: stored.sport } : {}),
-    };
-  })
-  .filter((video) => {
-    if (!video.id || seenIds.has(video.id) || ["Private video", "Deleted video"].includes(video.title)) {
-      return false;
-    }
-    seenIds.add(video.id);
-    return true;
-  });
-
-const longVideoCount = videos.filter(
-  (video) => video.format === "long"
-).length;
-
-console.log(`Long-form videos found: ${longVideoCount}`);
-
-if (longVideoCount === 0) {
-  throw new Error(
-    "No long-form videos were detected. YouTube duration data was not loaded."
+async function refreshCatalog(previous) {
+  const storedById = new Map(previous?.videos.map(v => [v.id, v]));
+  const fullAt = previous?.lastFullRefreshAt || previous?.generatedAt;
+  const age = Date.now() - Date.parse(fullAt);
+  const recent = event === "schedule" && age >= 0 && age < FULL_REFRESH_MS;
+  const playlistId = await getUploadsPlaylistId();
+  const { items: playlistItems, tail } = await getPlaylistItems(playlistId, recent && previous);
+  const videoIds = [...new Set(playlistItems.map(videoId))];
+  const detailsById = await getDetailsById(videoIds);
+  const formatsById = new Map(
+    videoIds
+      .filter((id) => ["short", "long"].includes(storedById.get(id)?.format))
+      .map((id) => [id, storedById.get(id).format])
   );
+  const detectedFormats = await getFormatsById(videoIds.filter((id) => !formatsById.has(id)));
+  for (const [id, format] of detectedFormats) formatsById.set(id, format);
+
+  const seenIds = new Set();
+  const videos = playlistItems
+    .filter((item) => !["Private video", "Deleted video"].includes(item.snippet?.title))
+    .map((item) => {
+      const snippet = item.snippet || {};
+
+      const id = videoId(item);
+      const stored = storedById.get(id) || {};
+      const details = detailsById.get(id) || {};
+      const title = normalizeTitle(
+        snippet.title || stored.title || "Untitled video"
+      );
+
+      const durationSeconds = details.contentDetails?.duration
+        ? parseISODuration(details.contentDetails.duration)
+        : Number(stored.durationSeconds || 0);
+
+      return {
+        id,
+        title,
+        publishedAt: item.contentDetails?.videoPublishedAt || stored.publishedAt || snippet.publishedAt || "",
+        thumbnail: chooseThumbnail(snippet, id),
+        duration: details.contentDetails?.duration || stored.duration || "PT0S",
+        durationSeconds,
+        format: formatsById.get(id) || (durationSeconds > 180 ? "long" : "short"),
+        viewCount: Number(details.statistics?.viewCount ?? stored.viewCount ?? 0),
+        ...(stored.world ? { world: stored.world } : {}),
+        ...(stored.sport ? { sport: stored.sport } : {}),
+      };
+    })
+    .filter((video) => {
+      if (!video.id || seenIds.has(video.id) || ["Private video", "Deleted video"].includes(video.title)) {
+        return false;
+      }
+      seenIds.add(video.id);
+      return true;
+    });
+  if (tail) videos.push(...tail);
+
+  const generatedAt = new Date().toISOString();
+  const catalog = {
+    generatedAt,
+    lastFullRefreshAt: tail ? fullAt : generatedAt,
+    starterOnly: false,
+    channelId: CHANNEL_ID,
+    videoCount: videos.length,
+    videos,
+  };
+  if (!validCatalog(catalog)) throw new RefreshError("Incomplete YouTube catalog");
+  console.log(tail ? "Updated the newest uploads." : "Completed a full YouTube refresh.");
+  return catalog;
 }
 
-const output = {
-  generatedAt: new Date().toISOString(),
-  starterOnly: false,
-  channelId: CHANNEL_ID,
-  videoCount: videos.length,
-  videos,
-};
+async function buildCatalog() {
+  const previous = await loadCatalog();
+  // Code pushes deploy immediately. Scheduled and manual builds handle YouTube.
+  if (event === "push" && previous) {
+    console.log(`Reusing the catalog from ${previous.generatedAt} for this push.`);
+    return previous;
+  }
+  try {
+    return await refreshCatalog(previous);
+  } catch (error) {
+    if (!(error instanceof RefreshError) || !previous) throw error;
+    console.warn(`::warning::${error.message}. Deploying ${previous.videoCount} saved videos from ${previous.generatedAt}.`);
+    return previous;
+  }
+}
 
+// A failed refresh never writes partial pages or advances the catalog timestamp.
+const output = await buildCatalog();
 const json = JSON.stringify(output, null, 2);
 // Escape characters that can terminate inline scripts if this data is embedded later.
 const browserJson = json.replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 await writeFile("videos.json", `${json}\n`, "utf8");
 await writeFile("videos-data.js", `window.LINEUPS10_VIDEO_LIBRARY = ${browserJson};\n`, "utf8");
 
-console.log(`Wrote ${videos.length} videos to videos.json and videos-data.js.`);
+console.log(`Wrote ${output.videoCount} videos to videos.json and videos-data.js.`);

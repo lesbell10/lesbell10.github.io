@@ -69,14 +69,9 @@ Open:
 Actions → Update YouTube videos and deploy Pages → Run workflow
 ```
 
-The workflow will:
+Manual runs request a complete YouTube refresh. Scheduled runs check for new uploads twice an hour. They reuse older entries when the first page and video count agree with the previous catalog, and refresh the entire library at least every six hours when YouTube is available.
 
-1. Retrieve all public Lineups10 uploads.
-2. Create a complete `videos.json` file.
-3. Categorise them in the website.
-4. Deploy the site to GitHub Pages.
-
-The workflow also refreshes the deployed video library every six hours.
+Pushes deploy the latest valid catalog without using YouTube quota. Each run compares the published `videos.json` with the repository copy and uses the newer valid snapshot for this channel. If YouTube is unavailable or the quota is exhausted, the build logs a warning and keeps that snapshot with its original timestamp. A build with neither a working API nor a valid snapshot fails to avoid publishing an empty library.
 
 ## GitHub Pages address
 
@@ -92,9 +87,9 @@ For a repository named `YOUR-USERNAME.github.io`, the address is:
 https://YOUR-USERNAME.github.io/
 ```
 
-## Starter data
+## Video catalog
 
-The included `videos.json` contains a small starter selection so the navigation works immediately. The first successful workflow run replaces it in the deployed website with the complete channel library.
+The build writes `videos.json` for the website and `videos-data.js` for offline browsing from the same data. These files are deployed with Pages. Scheduled runs do not commit them back to Git. Run `node --test scripts/fetch-videos.test.mjs` to check refresh and fallback behavior offline.
 
 ## Common errors
 
