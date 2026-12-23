@@ -11426,8 +11426,8 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
       competition:grouped?'Position groups':all?'Best XI':'Archive XI'});
   }
   window.sportBrowser={
-    trigger:'globe',second:'browseNow',years:quizEras,label:y=>y,groupName:'Clubs and nations',
-    groups:{clubs:'Clubs',nations:'Nations'},
+    trigger:'globe',second:'browseNow',years:quizEras,label:window.SquadBrowser.label,
+    groups:{clubs:'Popular Clubs',nations:'Popular Nations'},
     list(y,g,q,showAllNations=false){
       const ok=id=>nationalIds.has(id)?g!=='clubs'&&nationEras.get(id)?.has(y||'all'):g!=='nations';
       const key=fold(q);
@@ -11464,7 +11464,7 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
         person.rank=Math.min(person.rank,termRank);
         if(person.teams.some(t=>t.id===p.id))return;
         const team=labels[p.id]||teamDirectory.get(p.id).name;
-        person.teams.push({id:p.id,key:target,score,detail:team+' · '+(era||'Since 2005')});
+        person.teams.push({id:p.id,key:target,score,detail:team+' · '+(window.SquadBrowser.label(era)||'Since 2005')});
       }
       for(const p of ratedIndex){
         if(!ok(p.id)||!(p.mask&mask)||!matchesPlayer(p))continue;
@@ -11518,7 +11518,7 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
 
       const eras=nationEras.get(id);
       $('pitchYear').replaceChildren(new Option('Since 2005','all'),...quizEras.map(d=>{
-        const option=new Option(d,d);
+        const option=new Option(this.label(d),d);
         option.disabled=!!eras&&!eras.has(d);
         return option;
       }));
@@ -11609,7 +11609,7 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
     const chosen=fixedArchive(candidates);
     const period=chosen?[yearOf(chosen)]:dates.filter(y=>matchesEra(y,choice));
     selectedSquad=null;$('seeRoster').disabled=true;$('pitchName').textContent=team.name;
-    $('pitchInfo').textContent='Loading '+choice+'…';showPitch(null);
+    $('pitchInfo').textContent='Loading '+window.SquadBrowser.label(choice)+'…';showPitch(null);
     const leagues=team.groups.filter(g=>!selectedGroup||g.slug===selectedGroup);
     for(const year of period)for(const g of leagues.sort((a,b)=>Number(b.slug===chosen?.league)-Number(a.slug===chosen?.league))){
       const s=currentArchive(chosen||await seasonData(g,team.id,year,()=>token===visit));
@@ -11617,9 +11617,9 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
       if(!validXI(s))continue;
       if(!indexedSquads.has(s)){addNames(team.id,s,year);indexedSquads.add(s)}
       selectedSquad=recordedMatch({...s,year:yearOf(s),period:choice,era:eraOf(yearOf(s)),team:team.name,competition:g.name,badge:''});
-      $('pitchInfo').textContent=selectedSquad.era+' · '+(s.formation||'Position groups')+(s.source?' · FIFAIndex'+(s.selection?' roster':' XI'):'');
+      $('pitchInfo').textContent=window.SquadBrowser.label(selectedSquad.era)+' · '+(s.formation||'Position groups')+(s.source?' · FIFAIndex'+(s.selection?' roster':' XI'):'');
       $('seeRoster').disabled=false;showPitch(selectedSquad.players.length?selectedSquad:null);
-      if(!selectedSquad.players.length)$('pitchInfo').textContent=selectedSquad.era+' · Roster only';
+      if(!selectedSquad.players.length)$('pitchInfo').textContent=window.SquadBrowser.label(selectedSquad.era)+' · Roster only';
       return;
     }
     if(visit===token)$('pitchInfo').textContent='No XI for this era. Try another era.';
@@ -11630,7 +11630,7 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
     $('roster').hidden=false;$('directory').hidden=true;
     $('backToList').textContent='← Back to pitch';
     $('clubName').textContent=s.team;
-    $('clubInfo').textContent=s.competition+' · '+s.era+' · '+(s.full?.length||11)+' players';
+    $('clubInfo').textContent=s.competition+' · '+window.SquadBrowser.label(s.era)+' · '+(s.full?.length||11)+' players';
     const list=$('squadList');list.replaceChildren();
     const roster=s.full||s.players.map(p=>[p[4],p[0]]);
     const labels=lineupLabels(roster.map(([id,name])=>[id,name]));
@@ -11642,7 +11642,7 @@ function createWorld({ read, write, shuffle, showPitch, leavePitch }) {
       return {id,name,role,i,peak};
     }).sort((a,b)=>(b.peak?.ovr||0)-(a.peak?.ovr||0)||a.i-b.i);
     const rated=!!ranked[0]?.peak?.ovr;
-    if(rated)$('clubInfo').textContent=(s.league==='ratings'?'':s.competition+' · ')+s.era+' · '+ranked.length+' players · Peak OVR';
+    if(rated)$('clubInfo').textContent=(s.league==='ratings'?'':s.competition+' · ')+window.SquadBrowser.label(s.era)+' · '+ranked.length+' players · Peak OVR';
     ranked.forEach(({id,name,role,i,peak})=>{
       const text=labels[i];
       const available=hasPlayerCard(s,id,name);

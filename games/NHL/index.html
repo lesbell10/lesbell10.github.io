@@ -24,6 +24,7 @@
   <script defer src="career.js"></script>
   <script defer src="cup.js"></script>
   <link rel="stylesheet" href="career.css">
+  <link rel="stylesheet" href="../arcade-links.css">
 </head><body data-league="nhl">
   <div id="rink" hidden><div id="players"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -92,8 +93,8 @@
           });
         </script>
         <nav id="cupNav" aria-label="Game">
-          <button id="cupBrowse" aria-current="page"><svg class="ci"><use href="#c-kit"/></svg>All Squads</button>
-          <button id="cupPlay"><svg><use href="#play"/></svg>Play</button>
+          <button id="cupBrowse"><svg class="ci"><use href="#c-kit"/></svg>All Squads</button>
+          <button id="cupPlay" aria-current="page"><svg><use href="#play"/></svg>Play</button>
           <button id="cupRecords"><svg class="ci"><use href="#c-stats"/></svg>Records</button>
         </nav>
         <div id="cupStage" hidden></div>
@@ -127,6 +128,11 @@
         <div class="modeRow" role="group" aria-label="Game mode">
           <button data-mode="cup"><svg class="ci"><use href="#c-trophy"/></svg><span>Cup run<small>7 games</small></span></button>
           <button data-mode="career"><svg class="ci" viewBox="0 0 24 24"><path d="M3 4.5 12 2l9 2.5V11q0 6-9 11-9-5-9-11Z"/><path d="m12 6 1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L7 9.7l3.4-.5Z"/></svg><span>Career<small>League &amp; playoffs</small></span></button>
+          <a class="arcade-link" href="../arcade/index.html?sport=NHL">
+            <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8c2.8 0 4.1 2.2 4.7 5l1.1 5.3c.6 3-2.2 4.5-4.2 2.4L15 16H9l-2.6 2.7c-2 2.1-4.8.6-4.2-2.4L3.3 11C3.9 8.2 5.2 6 8 6Z"/><path d="M6 11h4m-2-2v4m7-1.1h.1m2.2-2.3h.1"/></svg>
+            <span>Arcade<small>5 new games</small></span>
+            <svg class="ci arcade-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </section>

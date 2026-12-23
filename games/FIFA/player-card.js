@@ -178,7 +178,7 @@ window.PlayerCard=(()=>{
   }
   function list(team,era,entries,starters,code){
     byId('rosterTitle').textContent=team;
-    byId('rosterPeriod').textContent=(era==='all'?'Since 2005':year(era))+'  ·  '+entries.length+' players';
+    byId('rosterPeriod').textContent=(era==='all'?'Since 2005':era==='2026-27'?'LIVE':year(era))+'  ·  '+entries.length+' players';
     const input=byId('rosterSearch'),body=byId('rosterRows');input.value='';
     function draw(){
       body.replaceChildren();

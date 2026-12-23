@@ -1,23 +1,6 @@
 (()=>{
 const cfg=window.sportBrowser;
 const trigger=document.getElementById(cfg.trigger);
-const panel=document.createElement('dialog');panel.id='browseSports';
-panel.innerHTML='<div class="sHead"><strong>Browse all squads</strong><button type="button" class="sReset">Reset filters</button><button class="sClose" aria-label="Close">×</button></div><p>Choose a club or nation, or search for a player.</p><input type="search" aria-label="Search teams or players" placeholder="Search clubs, nations or players"><div class="sPeriod"><div class="sPeriodTitle">Era or season</div><div class="sYears" role="group" aria-label="Era or season"></div></div><div class="sGroups" role="group" aria-label="Squad type"></div><div class="sTeams"></div>';
-document.body.append(panel);
-const find=s=>panel.querySelector(s),search=find('input');
-let year='',group='',selected='',resume=false,showAllNations=false;
-const nationToggle=document.createElement('button');
-nationToggle.type='button';nationToggle.className='sNationToggle';
-nationToggle.setAttribute('aria-controls','squadResults');
-find('.sTeams').id='squadResults';
-panel.append(nationToggle);
-nationToggle.onclick=()=>{
- showAllNations=!showAllNations;
- render();find('.sTeams').scrollTop=0;
-};
-function chip(box,label,on,fn){
- const b=document.createElement('button');b.textContent=label;b.type='button';b.setAttribute('aria-pressed',String(on));b.onclick=fn;box.append(b);return b;
-}
 // Index the same players as the full roster, once per team and period.
 const plain=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  .replace(/[Łł]/g,'l').replace(/[Øø]/g,'o').replace(/[Đđ]/g,'d').replace(/ß/g,'ss');
@@ -37,7 +20,7 @@ function roster(team,period){
   p.terms=[full,fold(p.alias),fold(last),fold(p.name[0]+last),...(cfg.nicknames[full]||[])].filter(Boolean);
  }
  for(const p of people){
-  p.extra=counts.get(p.terms[0])>1?[p.role,p.number!=null?'#'+p.number:'',p.season!==period?p.season:''].filter(Boolean).join(' · '):'';
+  p.extra=counts.get(p.terms[0])>1?[p.role,p.number!=null?'#'+p.number:'',p.season!==period?cfg.label(p.season):''].filter(Boolean).join(' · '):'';
  }
  index.set(key,people);
  return people;
@@ -48,12 +31,12 @@ cfg.list=(year,group,q,expanded=false)=>{
  const nations=group==='clubs'?[]:cfg.nations(year,expanded||!!query);
  for(const {team,label,aliases,eligible} of [...clubs,...nations]){
   if(!query||[label,team,...aliases].some(term=>fold(term).includes(query)))teams.push([team,label]);
-  if(!query||(!group&&team.startsWith('nation:')))continue;
+  if(!query)continue;
   for(const p of roster(team,period)){
    if(eligible&&!eligible.has(p.id))continue;
    if(!p.terms.some(term=>term.includes(query)))continue;
    const rank=p.terms.includes(query)?0:p.terms.some(term=>term.startsWith(query))?1:2;
-   const detail=label+' · '+(year||'Since 2005');
+   const detail=label+' · '+(cfg.label(year)||'Since 2005');
    const title=p.name+(p.extra?' · '+p.extra:'');
    hits.push({id:p.id,rank,ovr:p.ovr||0,key:team+'|'+p.id,label:title+' · '+detail,name:p.name,extra:p.extra,detail});
   }
@@ -71,109 +54,7 @@ cfg.list=(year,group,q,expanded=false)=>{
  }
  return teams;
 };
-// The open lineup keeps its team and filter even if the search dialog is edited.
-const teamEra=document.getElementById('pitchYear');
-const teamTitle=document.getElementById('pitchName');
-document.getElementById('pitchBack').onclick=open;
-teamEra.addEventListener('keydown',event=>event.stopPropagation());
-function showTeam(key,label){
- const filter=group;
- const options=['',...cfg.years].map(period=>{
-  const option=new Option(period?cfg.label(period):'Since 2005',period||'all');
-  option.disabled=!cfg.available(key,period);
-  return option;
- });
- teamTitle.textContent=label;
- teamEra.replaceChildren(...options);
- teamEra.value=year||'all';
- teamEra.onchange=()=>{
-  if(teamEra.selectedOptions[0]?.disabled)return;
-  year=teamEra.value==='all'?'':teamEra.value;
-  selected=key;
-  group=filter;
-  cfg.open(key,year,filter);
- };
- cfg.open(key,year,filter);
-}
-function render(){
- const years=find('.sYears'),types=find('.sGroups'),list=find('.sTeams');
- years.replaceChildren();types.replaceChildren();list.replaceChildren();
- find('.sPeriodTitle').textContent=year?(year==='2026-27'?'Season':'Era')+' · '+cfg.label(year):'Era or season';
- chip(years,'Since 2005',!year,()=>{selected='';year='';render()});
- for(const y of cfg.years)chip(years,cfg.label(y),year===y,()=>{selected='';year=year===y?'':y;render()});
- for(const [id,name] of Object.entries({'':'All',...cfg.groups})){
-  chip(types,name,group===id,()=>{
-   selected='';group=id;showAllNations=false;
-   render();list.scrollTop=0;
-  });
- }
- const q=search.value.trim().toLowerCase();
- nationToggle.hidden=group!=='nations'||!!q;
- nationToggle.textContent=showAllNations?'Show featured nations':'Show all nations';
- nationToggle.setAttribute('aria-expanded',String(showAllNations));
- const choices=cfg.list(year,group,q,showAllNations);
- function choose(key,label){
-  selected=key;resume=false;panel.close();showTeam(key,label);
- }
- // Keep search open behind the card so closing it restores focus and filters.
- function playerButton(box,label,key){
-  const button=document.createElement('button');
-  button.type='button';button.textContent=label;
-  button.setAttribute('aria-haspopup','dialog');
-  button.onclick=()=>cfg.openPlayer(key,year);
-  box.append(button);
-  return button;
- }
- let limit=0;
- function page(){
-  const end=Math.min(choices.length,limit+100);
-  for(const [key,name,player] of choices.slice(limit,end)){
-   if(!player){chip(list,name,selected===key,()=>choose(key,name));continue}
-   const entry=document.createElement('div');entry.className='sEntry';list.append(entry);
-   const main=player.teams[0];
-   const b=playerButton(entry,player.name,main.key);
-   b.className='sPlayer';
-   if(main.extra){
-    const extra=document.createElement('small');extra.className='sFact';extra.textContent=main.extra;b.append(extra);
-   }
-   const detail=document.createElement('small');detail.textContent=main.detail;b.append(detail);
-   if(player.teams.length>1){
-    const others=document.createElement('details'),toggle=document.createElement('summary');
-    const n=player.teams.length-1;
-    toggle.textContent=n+(n===1?' more team':' more teams');
-    others.append(toggle);entry.append(others);
-    for(const team of player.teams){
-     if(team!==main)playerButton(others,team.detail,team.key);
-    }
-   }
-  }
-  limit=end;
-  if(limit<choices.length){
-   const more=document.createElement('button');more.type='button';more.className='sMore';
-   more.textContent='Show more results';more.onclick=()=>{more.remove();page()};list.append(more);
-  }
- }
- page();
- if(!choices.length)list.textContent='No matches. Try another era or reset filters.';
-}
-function open(){
- resume=cfg.pause?.()||false;
- if(!cfg.isPreview()){selected='';showAllNations=false}
- render();panel.showModal();find('.sClose').focus();
-}
-trigger.onclick=open;trigger.setAttribute('aria-controls',panel.id);
-if(cfg.second)document.getElementById(cfg.second).onclick=open;
-find('.sClose').onclick=()=>panel.close();
-find('.sReset').onclick=()=>{showAllNations=false;year=group=selected=search.value='';if(cfg.isPreview())cfg.reset();panel.querySelectorAll('details').forEach(d=>d.open=false);render()};
-search.oninput=()=>{selected='';render();find('.sTeams').scrollTop=0};
-panel.addEventListener('click',event=>{
- if(event.target!==panel)return;
- const r=panel.getBoundingClientRect();
- if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)panel.close();
-});
-panel.addEventListener('close',()=>{if(resume)cfg.resume();resume=false});
-panel.addEventListener('keydown',e=>e.stopPropagation());
-window.browseTeams=open;
+window.SquadBrowser.mount(cfg);
 if(cfg.music){
  const music=new Audio('kickoff.mp3');music.volume=.68;music.preload="auto";music.loop=true;
  document.body.append(music);music.id="nbaMusic";

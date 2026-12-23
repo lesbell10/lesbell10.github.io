@@ -1,0 +1,263 @@
+.draft-wrap {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:clamp(14px,2vw,26px);
+  align-items:start;
+  color:#f7fbff;
+}
+.draft-field {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  height:clamp(475px,69vh,615px);
+  box-shadow:0 12px 32px #0003,inset 0 0 52px #0011276b;
+  container-type:size;
+}
+.draft-FIFA {
+  color:#d3fff766;
+  background:
+    linear-gradient(20deg,#00101669,transparent 52%),
+    repeating-linear-gradient(0deg,transparent 0 7.14%,#d4ffd10a 7.14% 14.28%),
+    radial-gradient(ellipse at 50% 10%,#248662,#124a41 96%);
+}
+.draft-NHL {
+  color:#10356c75;
+  background:
+    radial-gradient(ellipse at 50% 10%,#e5fcffb5,transparent 70%),
+    repeating-linear-gradient(145deg,transparent 0 17px,#75add636 17.6px,transparent 18px 24px),
+    repeating-linear-gradient(55deg,transparent 0 12px,#fff3 12.6px,transparent 13px 21px),
+    linear-gradient(45deg,#83a8cb,#c2e6fe 55%,#93bad5);
+}
+.draft-NBA {
+  color:#ffeed5ae;
+  background:
+    linear-gradient(18deg,#2b0d0c85,transparent 55%,#46181025),
+    repeating-linear-gradient(90deg,transparent 0 2.65%,#0002 2.7% 2.8%,#fff1 2.9% 5.65%,#0002 5.7% 5.8%),
+    repeating-linear-gradient(90deg,#6724080a 0px 4px,#f2a45d10 4px 7px),
+    radial-gradient(ellipse at 65% 28%,#c78148,#85412b 97%);
+}
+.draft-field.draft-FIFA .draft-spot {--size:min(clamp(40px,13.5cqw,74px),calc(19cqh - 25px))}
+.draft-field svg.draft-lines {
+  display:block;
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  pointer-events:none;
+  fill:none;
+}
+.draft-field .draft-spot {
+  --size:clamp(52px,14cqw,74px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:23%;
+  height:calc(var(--size) + 18px);
+  margin:0;
+  padding:0;
+  background:none;
+  box-shadow:none;
+  color:white;
+  border:0;
+  border-radius:10px;
+  gap:0;
+  transition:transform .15s;
+  line-height:1;
+}
+.draft-NHL .draft-spot,.draft-NBA .draft-spot {--size:clamp(63px,18cqw,92px); width:28%}
+.draft-field button.draft-spot {cursor:pointer}
+.draft-field .draft-spot b {
+  position:relative;
+  max-width:100%;
+  min-width:40%;
+  border:1px solid #fff3;
+  border-radius:6px;
+  padding:4px 5px;
+  margin-top:-3px;
+  background:#071324;
+  box-shadow:0 4px 8px #06172d42;
+  color:#fff;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  font-size:clamp(12px,3.4cqw,17px);
+  font-weight:800;
+  z-index:1;
+}
+.draft-field .draft-spot .face,.draft-field .draft-spot i {
+  display:grid;
+  place-items:center;
+  flex:none;
+  height:var(--size);
+  width:var(--size);
+  border:2px solid #eaf6ffb5;
+  border-radius:22% 22% 12% 12%;
+  font:800 clamp(20px,5cqw,30px)/1 var(--font);
+  background-color:#16324b;
+  box-shadow:0 8px 13px #06142651;
+}
+.draft-field .draft-spot i {
+  border:1.5px dashed #f4fbffc7;
+  background:#091c2ea8;
+  color:#e0f5ff;
+}
+.draft-field .draft-spot.is-current b {
+  background:var(--accent);
+  color:var(--ink);
+  border-color:var(--accent);
+}
+.draft-field .draft-spot.is-current :is(i,.face) {
+  border:2px solid var(--accent);
+  background-color:#0d2038;
+  color:var(--accent);
+  box-shadow:0 0 0 4px #08132766,0 0 25px #fff4;
+}
+.draft-field .draft-spot em {
+  position:absolute;
+  top:-4px;
+  left:calc(50% - var(--size) * .59);
+  color:var(--ink);
+  background:var(--accent);
+  border:1px solid #142137;
+  border-radius:5px;
+  padding:3px;
+  font-style:normal;
+  font-size:clamp(11px,3.3cqw,16px);
+  font-weight:900;
+}
+.draft-wrap .draft-room {
+  display:grid;
+  align-content:start;
+  gap:14px;
+  padding:clamp(14px,2vw,24px);
+}
+.draft-wrap .draft-room h2 {
+  font:800 clamp(25px,2.7vw,36px)/1.06 var(--display);
+  margin:0;
+  text-transform:uppercase;
+}
+.draft-wrap .draft-room p {
+  font-size:16px;
+  line-height:1.36;
+  color:var(--muted);
+  margin:0;
+}
+.draft-wrap .draft-room p b {color:#f2f7ff}
+.draft-wrap .draft-room p.draft-note {font-size:14px}
+.draft-wrap .draft-room small {display:block;color:var(--muted);font-size:14px;line-height:1.28}
+.draft-head,.draft-score,.draft-recap,.draft-call,.draft-bracket {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:9px;
+}
+.draft-head .btn {white-space:nowrap;min-height:38px;padding:6px 12px;font-size:15px}
+.draft-head .btn[aria-pressed=true] {background:var(--accent);color:var(--ink)}
+.draft-metrics {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-bottom:15px;
+  border-bottom:1px solid var(--line);
+}
+.draft-metrics div {padding:0 5px;text-align:center}
+.draft-metrics div+div {border-left:1px solid var(--line)}
+.draft-wrap .draft-metrics small,.draft-bracket span {
+  font-weight:700;
+  font-size:clamp(11px,1.15vw,14px);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.draft-metrics strong,.draft-score strong,.draft-call strong {
+  display:block;
+  font:800 clamp(22px,2.2vw,30px)/1.15 var(--display);
+  color:white;
+  white-space:nowrap;
+}
+.draft-metrics div:nth-child(2) strong,.draft-call strong {color:var(--accent)}
+.draft-offers,.draft-list {display:grid;gap:7px;min-width:0}
+.draft-offers button,.draft-list button {
+  background:linear-gradient(115deg,#87c1ff14,#547ab509);
+  color:white;
+  border:1px solid #b6d9ff2b;
+  border-radius:12px;
+  cursor:pointer;
+  text-align:left;
+  padding:9px 12px;
+  width:100%;
+  min-width:0;
+  font:inherit;
+}
+.draft-offers .draft-offer {
+  display:grid;
+  grid-template-columns:auto auto minmax(0,1fr) auto;
+  gap:clamp(8px,1.1vw,14px);
+  align-items:center;
+}
+.draft-offers .face {width:clamp(44px,4.5vw,60px);height:clamp(44px,4.5vw,60px);border-radius:10px}
+.draft-quality,.draft-price {
+  font:800 clamp(19px,2vw,25px)/1.09 var(--display);
+  color:var(--accent);
+  text-align:center;
+}
+.draft-price {text-align:right;color:white}
+.draft-wrap .draft-price small {color:#78e5b3}
+.draft-wrap .draft-quality small,.draft-wrap .draft-price small {font:800 13px/1.18 var(--font)}
+.draft-bio b,.draft-call b {font-size:clamp(18px,1.6vw,21px);line-height:1.1;overflow-wrap:anywhere}
+.draft-bio small {margin-top:3px}
+.draft-offers button:disabled:not(.is-signed) {opacity:.64;cursor:default}
+.draft-offers button:disabled:not(.is-signed) .draft-price small {color:#ffb8aa}
+.draft-offers .is-signed {border-color:#6adaae;cursor:default}
+.draft-list button {display:flex;align-items:center;padding:5px 12px;gap:10px;font-size:16px;border-radius:7px}
+.draft-list span {min-width:28px;color:var(--accent)}
+.draft-list span:last-child {margin-left:auto;text-align:right}
+.draft-bracket span {flex:1;padding-bottom:7px;border-bottom:2px solid var(--line);color:var(--muted);text-align:center}
+.draft-bracket .is-current {color:var(--accent);border-color:currentColor}
+.draft-score {text-align:center;padding:6px 0}
+.draft-score b {flex:1;overflow-wrap:anywhere}
+.draft-score strong {font-size:clamp(30px,3.4vw,44px)}
+.draft-call strong {font-size:30px}
+.draft-wrap:has(.draft-call[data-val="0"]:is(:hover,:focus-visible)) .draft-unit-0 .face,
+.draft-wrap:has(.draft-call[data-val="1"]:is(:hover,:focus-visible)) .draft-unit-1 .face,
+.draft-wrap:has(.draft-call[data-val="2"]:is(:hover,:focus-visible)) .draft-unit-2 .face {
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px #061224a1,0 0 24px var(--accent);
+}
+.draft-recap {padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.draft-recap strong {white-space:nowrap;color:var(--accent)}
+@media(hover:hover){
+  .draft-field button.draft-spot:hover {transform:translate(-50%,-53%) scale(1.04)}
+  .draft-offers button:hover:not(:disabled),.draft-list button:hover {background:#7bc4ff1a;border-color:var(--accent)}
+}
+@media(max-width:900px) {
+  .draft-wrap {grid-template-columns:minmax(0,.91fr) minmax(0,1.1fr);gap:12px}
+  .draft-wrap .draft-room {gap:10px;padding:12px}
+  .draft-offers button {padding:8px}
+  .draft-wrap .draft-room small {font-size:12px}
+  .draft-wrap .draft-metrics small {font-size:11px;letter-spacing:.01em}
+}
+@media(max-width:730px) {
+  .draft-wrap {grid-template-columns:minmax(0,1fr)}
+  .draft-field {height:clamp(335px,88vw,440px);border-radius:14px}
+  .draft-field .draft-spot {--size:clamp(39px,11.5cqw,56px)}
+  .draft-NBA .draft-spot,.draft-NHL .draft-spot {--size:clamp(49px,16cqw,74px)}
+  .draft-field .draft-spot b {padding:3px 4px;font-size:clamp(12px,3.3cqw,15px)}
+  .draft-metrics {padding-bottom:10px}
+  .draft-wrap .draft-room p {font-size:15px}
+  .draft-wrap .draft-room .draft-head h2 {font-size:24px}
+  .draft-head .btn {min-height:35px;padding:5px 10px}
+  .draft-list button {min-height:39px}
+}
+@media(max-width:399px) {
+  .draft-wrap .draft-room {padding:10px 8px}
+  .draft-wrap .draft-metrics small {font-size:10px}
+  .draft-wrap .draft-offer {gap:6px;padding:7px 6px}
+  .draft-offer .face {width:37px;height:37px}
+  .draft-wrap .draft-bio b {font-size:16px}
+  .draft-quality,.draft-price {font-size:18px}
+  .draft-wrap .draft-price small {font-size:11px}
+}

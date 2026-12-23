@@ -1,0 +1,42 @@
+/* Entry points on the sports hub and football home screen. */
+#cupHub #cupHome .modeRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cupHub #cupHome .modeRow .quiz-xi{
+  --icon:#d7ff65;background:linear-gradient(120deg,#18543e,#133c39);border-color:#97e751; color:#ebffd3
+}
+#cupHub #cupHome .quiz-xi small{color:#bdedc6}
+#cupHub #cupHome .modeRow .quiz-xi:hover{background:#25684e}
+.featured-quiz{
+  display:flex;align-items:center;gap:18px;margin-top:clamp(22px,2.6vw,36px);
+  border-radius:16px;padding:16px clamp(18px,2vw,32px);color:white;
+  background:linear-gradient(107deg,#061c1b 25%,#0f3e37df 56%,#073634b3),url(../assets/art/stadium.webp) center 54%/cover;
+}
+.featured-quiz h2{font:400 27px/1.2 var(--display);text-transform:uppercase;margin-bottom:4px}
+.featured-quiz em{font-style:normal;color:#c5fa42}
+.featured-quiz span{font-size:14px;color:#c4dfd7}
+.featured-quiz strong{display:flex;align-items:center;justify-content:center;gap:18px;background:#c5fa42;color:#061c1b;font-weight:800;border-radius:9px;padding:14px 24px;margin-left:auto}
+.featured-quiz:hover strong{background:white}
+.featured-quiz svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.featured-quiz+.arcade-strip{margin-top:14px}
+@media(max-width:1080px){
+  #cupHome .modeRow .arcade-link{padding-inline:5%}
+  #cupHome .modeRow .arcade-chevron{display:none}
+  #cupHome .modeRow button{padding-inline:5%;gap:7px}
+}
+@media(max-width:850px){
+  #cupHub #cupHome .modeRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .featured-quiz{padding:14px;gap:12px;border-radius:12px}
+  .featured-quiz img{width:43px;height:43px}
+  .featured-quiz h2{font-size:21px}
+  .featured-quiz span{font-size:12px;line-height:1.3;display:block}
+  .featured-quiz strong{padding:12px;gap:6px;font-size:14px}
+  .featured-quiz svg{width:16px}
+}
+@media(max-width:380px){.featured-quiz img{display:none}}
+@media(max-height:535px) and (min-width:620px){
+  #cupHub #cupHome .modeRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #cupHub #cupHome .modeRow :is(button,a){gap:4px;padding:4px 9px;font-size:15px}
+  #cupHub #cupHome .modeRow :is(button,a) svg{display:none}
+  #cupHub #cupHome .modeRow :is(button,a) small{font-size:11px}
+}

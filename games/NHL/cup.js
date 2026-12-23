@@ -125,9 +125,9 @@
     $('original').querySelector('iframe')?.remove();
     $('original').hidden=true;
     hub.hidden=false;home();
-    selectNav(tab,true);
+    if(tab)selectNav(tab,true);
   }
-  $('menuBack').onclick=()=>exitSquads('cupBrowse');
+  $('menuBack').onclick=()=>exitSquads();
   $('menuPlay').onclick=()=>exitSquads('cupPlay');
   window.addEventListener('message',event=>{
     const frame=$('original').querySelector('iframe');
@@ -427,14 +427,14 @@
     }
   }
   home();
-  selectNav('cupBrowse',true);
   document.addEventListener('DOMContentLoaded',()=>{
     const sports=$('sportNav').cloneNode(true);
     sports.id='squadSports';
     sports.querySelector('[aria-current]').onclick=event=>event.preventDefault();
     document.querySelector('#original .squadActions').after(sports);
 
-    // Open squads on a fresh visit. A refresh leaves the home menu visible.
-    if(freshVisit)$('cupBrowse').click();
+    // Carry the picker across sports only when switching inside it.
+    for(const link of sports.querySelectorAll('a:not([aria-current])'))link.hash='squads';
+    if(freshVisit && location.hash==='#squads')$('cupBrowse').click();
   },{once:true});
 })();

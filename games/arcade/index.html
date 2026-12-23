@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lineups10 | Sports Arcade</title>
+<meta name="description" content="Draft an all-era squad, call the plays, solve a roster grid, scout a mystery star or take the final shot.">
+<link rel="icon" href="../../lineups/mark.svg">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="draft.css">
+<link rel="stylesheet" href="tactics.css">
+<link rel="stylesheet" href="grid.css">
+<link rel="stylesheet" href="scout.css">
+<link rel="stylesheet" href="shots.css">
+<script defer src="arcade.js"></script>
+<script defer src="draft.js"></script>
+<script defer src="tactics.js"></script>
+<script defer src="grid.js"></script>
+<script defer src="scout.js"></script>
+<script defer src="shots.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to games</a>
+<header class="top"><div class="wrap bar">
+  <a href="../index.html" class="brand" aria-label="Lineups10 Games"><svg viewBox="0 0 42 34" aria-hidden="true"><path fill="currentColor" d="M7 3h5L5 31H0zm9 0h5l-7 28H9zm9 0h5l-7 28h-5zm3 0 14 14-21 14h-2l12-14-7-14z"/></svg>lineups<b>10</b></a>
+  <nav id="sports" aria-label="Sport"></nav>
+  <div class="tools"><button id="records" class="icon" title="Arcade records" aria-label="Arcade records"></button><button id="sound" class="icon" title="Sound" aria-label="Sound"></button></div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <div id="intro"><p class="eyebrow">Lineups10 Arcade</p><h1>Loading games…</h1></div>
+  <div id="play"></div>
+  <noscript>Enable JavaScript to play the games.</noscript>
+</main>
+<dialog id="modal" aria-labelledby="modalName"><div id="sheet"></div></dialog>
+<div role="status" class="notice" id="status"></div>
+</body>
+</html>

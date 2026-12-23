@@ -3,12 +3,8 @@
 #browseSports .sHead{display:flex;align-items:center;gap:8px}#browseSports strong{font-size:clamp(17px,4vw,25px);margin-right:auto}#browseSports p{color:#aec3dd;font:inherit;font-size:13px;margin:0}
 #browseSports input,#browseSports button,#browseSports summary{box-sizing:border-box;background:#132c48;color:white;border:1px solid #325273;border-radius:9px;padding:10px;font:inherit;min-height:39px;height:auto;transform:none;letter-spacing:normal;cursor:default}
 #browseSports summary{color:#a9eaff}#browseSports button:hover{background:#264766}#browseSports button[aria-pressed=true]{color:#092339;background:#96eeff}#browseSports .sClose{font-size:22px;padding:1px 12px}#browseSports .sReset{font-size:13px}
-#browseSports .sTeams,#browseSports .sGroups,#browseSports .sYears{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;align-content:start;min-height:0}
+#browseSports .sTeams,#browseSports .sYears{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;align-content:start;min-height:0}
 #browseSports .sYears{grid-template-columns:repeat(3,1fr)}#browseSports .sTeams{flex:1}
-#browseSports .sGroups{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:12px;background:#061225}
-#browseSports .sGroups button{cursor:pointer;min-height:34px;padding:6px;border:0}
-#browseSports .sGroups button[aria-pressed=false]:not(:hover){background:transparent;color:#c0d9f1}
-#browseSports .sGroups button[aria-pressed=true]{background:#96eeff;color:#092339}
 #browseSports .sBirthplace{flex:none;color-scheme:dark;background:#132c48;color:#c0eaff;border:0;outline:0;box-shadow:none;border-radius:9px;padding:8px;font:inherit;width:100%;cursor:pointer}
 #browseSports .sBirthplace[hidden]{display:none}
 #browseSports details[hidden]{display:none}#browseSports button{font-size:14px}

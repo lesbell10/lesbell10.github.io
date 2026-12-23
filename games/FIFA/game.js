@@ -266,7 +266,7 @@ function hasPlayerCard(squad,id,name){return !!squad && !!name}
     round=null;
     if (!squad) return;
     round={squad,count:0,points:[]};createSquad();showPlayers(round.reveals.length,true);
-    $('spoken').textContent=squad.team+' '+squad.era;
+    $('spoken').textContent=squad.team+' '+window.SquadBrowser.label(squad.era);
   }
   function leavePitch() {
     SportsFaces.prime([]);

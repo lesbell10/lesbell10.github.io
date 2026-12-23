@@ -125,7 +125,7 @@ window.PlayerCard=(()=>{
   }
   function list(team,era,entries,code,targetId=null){
     byId('rosterTitle').textContent=team;
-    byId('rosterPeriod').textContent=(era==='all'?'Since 2005':year(era))+' · '+entries.length+(entries.length===1?' player':' players')+' · Peak OVR';
+    byId('rosterPeriod').textContent=(era==='all'?'Since 2005':era==='2026-27'?'LIVE':year(era))+' · '+entries.length+(entries.length===1?' player':' players')+' · Peak OVR';
     const input=byId('rosterSearch'),body=byId('rosterRows');input.value='';
     const part=(tag,value,cls='')=>{
       const el=document.createElement(tag);el.textContent=value;el.className=cls;return el;

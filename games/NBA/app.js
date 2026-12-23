@@ -204,7 +204,7 @@ function addPlayer(entry,preview=false) {
 function lineup() {
   for(const entry of state.round.reveals) addPlayer(entry,state.phase==='preview');
   el('result').textContent=state.round.label||state.round.team;
-  el('season').textContent=state.round.season;
+  el('season').textContent=window.SquadBrowser.label(state.round.season);
 }
 function makeChoice(team,index) {
   const button=document.createElement('button');
@@ -228,7 +228,7 @@ function start() {
   state.round.reveals=courtOrder(state.round);SportsFaces.prime(state.round.reveals.map(e=>basketProfile(e.player,state.round.team)));
   state.correct=state.round.correct;
   el('roundLabel').textContent='TEAM #'+(++roundNumber);
-  el('season').textContent=state.round.season;
+  el('season').textContent=window.SquadBrowser.label(state.round.season);
   window.track('start');phase('options');
   state.round.options.forEach(makeChoice);
   // The four-second preview includes the staggered A-D entrances.
@@ -279,8 +279,8 @@ function finish(reason) {
 const modal=el('filters');
 window.sportBrowser={
  trigger:'filterButton',music:true,playing:()=>!el('pause').disabled&&!state.paused,
- years:Quiz.eras,label:y=>y,reset,isPreview:()=>state.phase==='preview',
- groups:{clubs:'Clubs',nations:'Nations'},nations:Quiz.nations,
+ years:Quiz.eras,label:window.SquadBrowser.label,reset,isPreview:()=>state.phase==='preview',
+ groups:{clubs:'NBA Teams',nations:'Popular Nations'},nations:Quiz.nations,
  available(team,period){
   const choices=team.startsWith('nation:')?this.nations(period,true):this.clubs(period);
   return choices.some(c=>c.team===team);

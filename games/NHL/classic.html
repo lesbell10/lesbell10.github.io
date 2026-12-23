@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="img-src data:; object-src 'none'; connect-src blob: https://a.espncdn.com https://www.hockeydb.com https://hockeydb.com; worker-src blob:">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>WHO'S YOUR SQUAD SINCE 2005? | NHL</title><link rel="stylesheet" href="style.css?v=steady-answers"><link rel="stylesheet" href="controls.css"><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>WHO'S YOUR SQUAD SINCE 2005? | NHL</title><link rel="stylesheet" href="style.css?v=steady-answers"><link rel="stylesheet" href="controls.css"><link rel="stylesheet" href="../squad-browser.css"><style>
 #gameLoad{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9999;background:radial-gradient(ellipse at center,#113558,#041025 70%);transition:opacity .22s ease,visibility .22s}
 #gameLoad.done{opacity:0;visibility:hidden}
 #gameLoad.inGame{background:radial-gradient(circle,#041327bb,transparent 58%)}
@@ -77,7 +77,7 @@
 <div id="caption"></div>
 </main>
 <dialog id="settings"><form method="dialog"><button class="close" aria-label="Close filters">×</button></form><h2>FILTERS</h2>
-<label>Era<select id="era"><option value="">Since 2005</option><option>2005-2010</option><option>2010-2015</option><option>2015-2020</option><option>2020-2027</option><option>2026-27</option></select></label>
+<label>Era<select id="era"><option value="">Since 2005</option><option>2005-2010</option><option>2010-2015</option><option>2015-2020</option><option>2020-2027</option><option value="2026-27">LIVE</option></select></label>
 <label>Player birthplace<select id="country"><option value="">Worldwide</option></select></label>
 <button id="random">PLAY RANDOM TEAM</button><h3>Explore a team</h3><div id="clubs"></div></dialog>
 <script src="arena.js?v=names-only"></script><script src="data.js?v=positions"></script><script src="ratings.js"></script>
@@ -87,6 +87,7 @@
 <script src="portraits/catalog.js"></script>
 <script src="portraits/client.js"></script>
 <script src="birthdays.js"></script>
+<script src="../squad-browser.js"></script>
 <script src="player-card.js"></script>
 <script src="game.js?v=direct-reset"></script><script src="controls.js"></script><script src="classic-bridge.js"></script></body></html>
 

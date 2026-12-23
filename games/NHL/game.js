@@ -356,7 +356,7 @@ for(const {name,label} of featuredPools)country.add(new Option(label,nationCodes
 
 window.sportBrowser={
  trigger:'filter',music:true,playing:()=>!pauseBtn.disabled&&!paused,
- years:quizEras,label:y=>y,groups:{clubs:'Clubs',nations:'Nations'},
+ years:quizEras,label:window.SquadBrowser.label,groups:{clubs:'NHL Teams',nations:'Popular Nations'},
  birthplaces:country.options,nationCodes,
  nations(y,all=true){
   return (all?allPools:featuredPools).filter(n=>n.periods.has(y||'all'));
@@ -402,7 +402,7 @@ window.sportBrowser={
   const r=this.rows(y,g).find(r=>r[0]===t);
   if(!r)return;
   build(r,true,y||'all');
-  result.textContent=teams[t]+(y?'  '+y:'');
+  result.textContent=teams[t]+(y?'  '+this.label(y):'');
   if(!y)caption.textContent=g?'SINCE 2005 · '+countries[g]:'BEST SINCE 2005';
  }
 

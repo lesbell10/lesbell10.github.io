@@ -108,13 +108,16 @@
     $('cupFlecks').append(flake);
   }
   for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>home(b.dataset.mode);
-  $('cupBrowse').onclick=()=>window.browseTeams();
+  $('cupBrowse').onclick=event=>{
+    // Do not let the native dialog restore focus to All Squads on close.
+    event.currentTarget.blur();
+    window.browseTeams();
+  };
   $('cupPlay').onclick=()=>{home();focusNav('cupPlay')};
   $('cupRecords').onclick=records;
   new MutationObserver(()=>{
     if($('game').dataset.stage==='home'){
       home();
-      if(!document.querySelector('dialog[open]'))selectNav('cupBrowse',true);
     }
   }).observe($('game'),{attributes:true,attributeFilter:['data-stage']});
 
@@ -294,7 +297,7 @@
   // Closing a pitch also queues its home-screen observer. Restore the requested tab after it.
   function exitSquads(tab){
     leave();
-    queueMicrotask(()=>selectNav(tab,true));
+    if(tab)queueMicrotask(()=>selectNav(tab,true));
   }
   $('pitchPlay').onclick=()=>exitSquads('cupPlay');
   // Each native modal makes the rest of the document inert.
@@ -305,7 +308,7 @@
       if(panel.matches('#browseSports,#world,#playerCard')){
         const actions=node('nav','','squadActions');
         actions.setAttribute('aria-label','Squad navigation');
-        shortcut.onclick=()=>exitSquads('cupBrowse');
+        shortcut.onclick=()=>exitSquads();
         const playLink=button('',()=>exitSquads('cupPlay'),'homeKey squadPlay');
         playLink.innerHTML='<svg aria-hidden="true"><use href="#play"/></svg><span>Play</span>';
         actions.append(shortcut,playLink);
@@ -424,14 +427,14 @@
     }
   }
   home();
-  selectNav('cupBrowse',true);
   document.addEventListener('DOMContentLoaded',()=>{
     const sports=$('sportNav').cloneNode(true);
     sports.id='squadSports';
     sports.querySelector('[aria-current]').onclick=event=>event.preventDefault();
     $('browseSports').prepend(sports);
 
-    // Open squads on a fresh visit. A refresh leaves the home menu visible.
-    if(freshVisit)$('cupBrowse').click();
+    // Carry the picker across sports only when switching inside it.
+    for(const link of sports.querySelectorAll('a:not([aria-current])'))link.hash='squads';
+    if(freshVisit && location.hash==='#squads')$('cupBrowse').click();
   },{once:true});
 })();
