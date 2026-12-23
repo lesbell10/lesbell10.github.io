@@ -6,68 +6,6 @@ h1 {
 }
 h1 span { display: inline-block; color: var(--red) }
 main p { margin-top: 14px; color: var(--muted); font-size: clamp(15px, 1.35vw, 19px) }
-.arcade-strip {
-  margin-top: clamp(22px, 2.6vw, 36px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: clamp(16px, 1.5vw, 24px) clamp(18px, 2vw, 32px);
-  color: white;
-  background: linear-gradient(115deg, transparent 47%, #ffffff08 47% 49%, transparent 49% 51%, #ffffff08 51% 53%, transparent 53%),
-              linear-gradient(102deg, #0c182c, #183354);
-  border-radius: 16px;
-}
-.arcade-label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 16px;
-  align-items: center;
-}
-.arcade-strip svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-.arcade-label svg { width: 48px; color: #a6ddff; grid-row: span 2 }
-.arcade-label h2 { font: 400 26px/1.1 var(--display); text-transform: uppercase }
-.arcade-label span { margin-top: 4px; font-size: 14px; color: #c9dff6 }
-.arcade-sports {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 16px);
-  width: min(52%, 580px);
-}
-.arcade-sports a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 clamp(12px, 1.5vw, 23px);
-  min-height: 48px;
-  background: #ffda43;
-  color: #081326;
-  font: 400 20px/1 var(--display);
-  border-radius: 9px;
-}
-.arcade-sports a:nth-child(2) { background: #90e3ff }
-.arcade-sports a:nth-child(3) { background: #ffaf6b }
-.arcade-sports a:hover { background: white }
-.arcade-sports a:focus-visible { outline-color: white }
-.arcade-sports svg { width: 21px; stroke-width: 2.3 }
-.arcade-strip + .posters { margin-top: var(--gap) }
-@media (max-width: 680px) {
-  .arcade-strip { display: grid; gap: 14px; padding: 15px; border-radius: 12px }
-  .arcade-label { column-gap: 12px }
-  .arcade-label svg { width: 39px }
-  .arcade-label h2 { font-size: 21px }
-  .arcade-label span { font-size: 13px; margin-top: 1px }
-  .arcade-sports { width: 100% }
-  .arcade-sports a { padding: 0 10px; font-size: 17px; min-height: 44px; gap: 3px }
-  .arcade-sports svg { width: 17px }
-}
 .posters a { aspect-ratio: 1 }
 @media (max-width: 780px) {
   .posters a { aspect-ratio: .82 }
